@@ -10,6 +10,12 @@ name: club1964-ios
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: macOS runner image (xcode-27 is upstream's; macos-latest is the fallback when it has no capacity)
+        type: choice
+        default: macos-latest
+        options: [macos-latest, xcode-27, macos-26]
 
 permissions:
   contents: write
@@ -20,7 +26,7 @@ concurrency:
 
 jobs:
   ios:
-    runs-on: xcode-27
+    runs-on: ${{ inputs.runner || 'macos-latest' }}
     steps:
       - uses: actions/checkout@v4
         with:
