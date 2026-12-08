@@ -599,140 +599,140 @@
         }
       }
     },
-    "Open OpenStrap and sync your band.": {
+    "Open Club 1964 and sync your band.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffne OpenStrap und synchronisiere dein Band."
+            "value": "Öffne Club 1964 und synchronisiere dein Band."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre OpenStrap y sincroniza tu banda."
+            "value": "Abre Club 1964 y sincroniza tu banda."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez OpenStrap et synchronisez votre bracelet."
+            "value": "Ouvrez Club 1964 et synchronisez votre bracelet."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap खोलें और अपना बैंड सिंक करें।"
+            "value": "Club 1964 खोलें और अपना बैंड सिंक करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Откройте OpenStrap и синхронизируйте браслет."
+            "value": "Откройте Club 1964 и синхронизируйте браслет."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิด OpenStrap แล้วซิงค์สายรัดของคุณ"
+            "value": "เปิด Club 1964 แล้วซิงค์สายรัดของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 OpenStrap 并同步你的手环。"
+            "value": "打开 Club 1964 并同步你的手环。"
           }
         }
       }
     },
-    "OpenStrap · HRV not measured": {
+    "Club 1964 · HRV not measured": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · HRV nicht gemessen"
+            "value": "Club 1964 · HRV nicht gemessen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · VFC no medida"
+            "value": "Club 1964 · VFC no medida"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · VFC non mesurée"
+            "value": "Club 1964 · VFC non mesurée"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · HRV नहीं मापा गया"
+            "value": "Club 1964 · HRV नहीं मापा गया"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · ВСР не измерена"
+            "value": "Club 1964 · ВСР не измерена"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · ยังไม่ได้วัด HRV"
+            "value": "Club 1964 · ยังไม่ได้วัด HRV"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · 未测量 HRV"
+            "value": "Club 1964 · 未测量 HRV"
           }
         }
       }
     },
-    "OpenStrap · no recent data": {
+    "Club 1964 · no recent data": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · keine aktuellen Daten"
+            "value": "Club 1964 · keine aktuellen Daten"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · sin datos recientes"
+            "value": "Club 1964 · sin datos recientes"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · aucune donnée récente"
+            "value": "Club 1964 · aucune donnée récente"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · हाल का कोई डेटा नहीं"
+            "value": "Club 1964 · हाल का कोई डेटा नहीं"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · нет свежих данных"
+            "value": "Club 1964 · нет свежих данных"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · ไม่มีข้อมูลล่าสุด"
+            "value": "Club 1964 · ไม่มีข้อมูลล่าสุด"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · 暂无最新数据"
+            "value": "Club 1964 · 暂无最新数据"
           }
         }
       }

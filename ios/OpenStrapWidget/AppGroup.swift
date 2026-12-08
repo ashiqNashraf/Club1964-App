@@ -3,6 +3,6 @@ import Foundation
 enum AppGroup {
   static let identifier: String = {
     Bundle.main.object(forInfoDictionaryKey: "OpenStrapAppGroupIdentifier") as? String
-      ?? "group.com.example.openstrap"
+      ?? "group.com.club1964.app"
   }()
 }

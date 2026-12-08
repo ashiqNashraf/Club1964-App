@@ -185,140 +185,140 @@
         }
       }
     },
-    "Ask OpenStrap for today's recovery.": {
+    "Ask Club 1964 for today's recovery.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Frag OpenStrap nach deiner heutigen Erholung."
+            "value": "Frag Club 1964 nach deiner heutigen Erholung."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pregunta a OpenStrap por tu recuperación de hoy."
+            "value": "Pregunta a Club 1964 por tu recuperación de hoy."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demandez à OpenStrap votre récupération du jour."
+            "value": "Demandez à Club 1964 votre récupération du jour."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap से आज की रिकवरी पूछें।"
+            "value": "Club 1964 से आज की रिकवरी पूछें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Узнайте у OpenStrap сегодняшнее восстановление."
+            "value": "Узнайте у Club 1964 сегодняшнее восстановление."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ถาม OpenStrap เรื่องการฟื้นตัวของวันนี้"
+            "value": "ถาม Club 1964 เรื่องการฟื้นตัวของวันนี้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "向 OpenStrap 查询今天的恢复。"
+            "value": "向 Club 1964 查询今天的恢复。"
           }
         }
       }
     },
-    "Ask OpenStrap for today's strain.": {
+    "Ask Club 1964 for today's strain.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Frag OpenStrap nach deinem heutigen Strain."
+            "value": "Frag Club 1964 nach deinem heutigen Strain."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pregunta a OpenStrap por tu esfuerzo de hoy."
+            "value": "Pregunta a Club 1964 por tu esfuerzo de hoy."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demandez à OpenStrap votre effort du jour."
+            "value": "Demandez à Club 1964 votre effort du jour."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap से आज का स्ट्रेन पूछें।"
+            "value": "Club 1964 से आज का स्ट्रेन पूछें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Узнайте у OpenStrap сегодняшнюю нагрузку."
+            "value": "Узнайте у Club 1964 сегодняшнюю нагрузку."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ถาม OpenStrap เรื่องความหนักของวันนี้"
+            "value": "ถาม Club 1964 เรื่องความหนักของวันนี้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "向 OpenStrap 查询今天的消耗。"
+            "value": "向 Club 1964 查询今天的消耗。"
           }
         }
       }
     },
-    "Ask OpenStrap how you slept.": {
+    "Ask Club 1964 how you slept.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Frag OpenStrap, wie du geschlafen hast."
+            "value": "Frag Club 1964, wie du geschlafen hast."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pregunta a OpenStrap cómo dormiste."
+            "value": "Pregunta a Club 1964 cómo dormiste."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demandez à OpenStrap comment vous avez dormi."
+            "value": "Demandez à Club 1964 comment vous avez dormi."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap से पूछें कि आप कैसे सोए।"
+            "value": "Club 1964 से पूछें कि आप कैसे सोए।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Узнайте у OpenStrap, как вы спали."
+            "value": "Узнайте у Club 1964, как вы спали."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ถาม OpenStrap ว่าคุณนอนเป็นอย่างไร"
+            "value": "ถาม Club 1964 ว่าคุณนอนเป็นอย่างไร"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "问问 OpenStrap 你睡得怎么样。"
+            "value": "问问 Club 1964 你睡得怎么样。"
           }
         }
       }
@@ -691,48 +691,48 @@
         }
       }
     },
-    "I don't have today's numbers yet. Open OpenStrap and sync your band.": {
+    "I don't have today's numbers yet. Open Club 1964 and sync your band.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ich habe die heutigen Werte noch nicht. Öffne OpenStrap und synchronisiere dein Band."
+            "value": "Ich habe die heutigen Werte noch nicht. Öffne Club 1964 und synchronisiere dein Band."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todavía no tengo los datos de hoy. Abre OpenStrap y sincroniza tu banda."
+            "value": "Todavía no tengo los datos de hoy. Abre Club 1964 y sincroniza tu banda."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je n'ai pas encore les chiffres d'aujourd'hui. Ouvrez OpenStrap et synchronisez votre bracelet."
+            "value": "Je n'ai pas encore les chiffres d'aujourd'hui. Ouvrez Club 1964 et synchronisez votre bracelet."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "मेरे पास आज के आँकड़े अभी नहीं हैं। OpenStrap खोलें और अपना बैंड सिंक करें।"
+            "value": "मेरे पास आज के आँकड़े अभी नहीं हैं। Club 1964 खोलें और अपना बैंड सिंक करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "У меня пока нет сегодняшних данных. Откройте OpenStrap и синхронизируйте браслет."
+            "value": "У меня пока нет сегодняшних данных. Откройте Club 1964 и синхронизируйте браслет."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ยังไม่มีตัวเลขของวันนี้ เปิด OpenStrap แล้วซิงค์สายรัดของคุณ"
+            "value": "ยังไม่มีตัวเลขของวันนี้ เปิด Club 1964 แล้วซิงค์สายรัดของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "我还没有今天的数据。打开 OpenStrap 并同步你的手环。"
+            "value": "我还没有今天的数据。打开 Club 1964 并同步你的手环。"
           }
         }
       }
@@ -921,48 +921,48 @@
         }
       }
     },
-    "Recovery, HRV, resting heart rate, sleep and strain from OpenStrap's latest sync, as JSON for your own Shortcuts. A number that isn't there is null.": {
+    "Recovery, HRV, resting heart rate, sleep and strain from Club 1964's latest sync, as JSON for your own Shortcuts. A number that isn't there is null.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erholung, HRV, Ruhepuls, Schlaf und Strain aus der letzten Synchronisierung von OpenStrap, als JSON für deine eigenen Kurzbefehle. Ein fehlender Wert ist null."
+            "value": "Erholung, HRV, Ruhepuls, Schlaf und Strain aus der letzten Synchronisierung von Club 1964, als JSON für deine eigenen Kurzbefehle. Ein fehlender Wert ist null."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recuperación, VFC, frecuencia cardiaca en reposo, sueño y esfuerzo de la última sincronización de OpenStrap, en JSON para tus propios Atajos. Un dato que no existe es null."
+            "value": "Recuperación, VFC, frecuencia cardiaca en reposo, sueño y esfuerzo de la última sincronización de Club 1964, en JSON para tus propios Atajos. Un dato que no existe es null."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Récupération, VFC, fréquence cardiaque au repos, sommeil et effort issus de la dernière synchronisation d'OpenStrap, en JSON pour vos propres Raccourcis. Une valeur absente vaut null."
+            "value": "Récupération, VFC, fréquence cardiaque au repos, sommeil et effort issus de la dernière synchronisation d'Club 1964, en JSON pour vos propres Raccourcis. Une valeur absente vaut null."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap के आख़िरी सिंक से रिकवरी, HRV, विश्राम हृदय गति, नींद और स्ट्रेन, आपके अपने शॉर्टकट के लिए JSON में। जो संख्या मौजूद नहीं है वह null है।"
+            "value": "Club 1964 के आख़िरी सिंक से रिकवरी, HRV, विश्राम हृदय गति, नींद और स्ट्रेन, आपके अपने शॉर्टकट के लिए JSON में। जो संख्या मौजूद नहीं है वह null है।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Восстановление, ВСР, пульс в покое, сон и нагрузка из последней синхронизации OpenStrap в формате JSON для ваших быстрых команд. Отсутствующее значение равно null."
+            "value": "Восстановление, ВСР, пульс в покое, сон и нагрузка из последней синхронизации Club 1964 в формате JSON для ваших быстрых команд. Отсутствующее значение равно null."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "การฟื้นตัว HRV อัตราการเต้นหัวใจขณะพัก การนอน และความหนักจากการซิงค์ล่าสุดของ OpenStrap เป็น JSON สำหรับคำสั่งลัดของคุณเอง ค่าที่ไม่มีจะเป็น null"
+            "value": "การฟื้นตัว HRV อัตราการเต้นหัวใจขณะพัก การนอน และความหนักจากการซิงค์ล่าสุดของ Club 1964 เป็น JSON สำหรับคำสั่งลัดของคุณเอง ค่าที่ไม่มีจะเป็น null"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "来自 OpenStrap 最近一次同步的恢复、HRV、静息心率、睡眠和消耗，以 JSON 形式供你自己的快捷指令使用。缺失的数值为 null。"
+            "value": "来自 Club 1964 最近一次同步的恢复、HRV、静息心率、睡眠和消耗，以 JSON 形式供你自己的快捷指令使用。缺失的数值为 null。"
           }
         }
       }
@@ -1151,48 +1151,48 @@
         }
       }
     },
-    "Start a guided resonance-breathing session in OpenStrap.": {
+    "Start a guided resonance-breathing session in Club 1964.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Starte in OpenStrap eine geführte Resonanzatmung."
+            "value": "Starte in Club 1964 eine geführte Resonanzatmung."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inicia en OpenStrap una sesión guiada de respiración de resonancia."
+            "value": "Inicia en Club 1964 una sesión guiada de respiración de resonancia."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Démarrez une séance guidée de respiration en résonance dans OpenStrap."
+            "value": "Démarrez une séance guidée de respiration en résonance dans Club 1964."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap में गाइडेड रेज़ोनेंस-ब्रीदिंग सत्र शुरू करें।"
+            "value": "Club 1964 में गाइडेड रेज़ोनेंस-ब्रीदिंग सत्र शुरू करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Начните в OpenStrap сессию резонансного дыхания с подсказками."
+            "value": "Начните в Club 1964 сессию резонансного дыхания с подсказками."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เริ่มเซสชันหายใจแบบเรโซแนนซ์พร้อมคำแนะนำใน OpenStrap"
+            "value": "เริ่มเซสชันหายใจแบบเรโซแนนซ์พร้อมคำแนะนำใน Club 1964"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 OpenStrap 中开始一次引导式共振呼吸练习。"
+            "value": "在 Club 1964 中开始一次引导式共振呼吸练习。"
           }
         }
       }
@@ -1519,48 +1519,48 @@
         }
       }
     },
-    "Turn on tomorrow's alarm at whatever time you already set for that weekday in OpenStrap.": {
+    "Turn on tomorrow's alarm at whatever time you already set for that weekday in Club 1964.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schalte den Wecker für morgen zu der Uhrzeit ein, die du in OpenStrap für diesen Wochentag schon eingestellt hast."
+            "value": "Schalte den Wecker für morgen zu der Uhrzeit ein, die du in Club 1964 für diesen Wochentag schon eingestellt hast."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activa la alarma de mañana a la hora que ya configuraste para ese día de la semana en OpenStrap."
+            "value": "Activa la alarma de mañana a la hora que ya configuraste para ese día de la semana en Club 1964."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activez l'alarme de demain à l'heure déjà réglée pour ce jour de la semaine dans OpenStrap."
+            "value": "Activez l'alarme de demain à l'heure déjà réglée pour ce jour de la semaine dans Club 1964."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "कल का अलार्म उसी समय पर चालू करें जो आपने OpenStrap में उस दिन के लिए पहले से रखा है।"
+            "value": "कल का अलार्म उसी समय पर चालू करें जो आपने Club 1964 में उस दिन के लिए पहले से रखा है।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Включите будильник на завтра на время, уже заданное для этого дня недели в OpenStrap."
+            "value": "Включите будильник на завтра на время, уже заданное для этого дня недели в Club 1964."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิดนาฬิกาปลุกของพรุ่งนี้ตามเวลาที่คุณตั้งไว้แล้วสำหรับวันนั้นใน OpenStrap"
+            "value": "เปิดนาฬิกาปลุกของพรุ่งนี้ตามเวลาที่คุณตั้งไว้แล้วสำหรับวันนั้นใน Club 1964"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "按照你在 OpenStrap 中为该星期几设置的时间开启明天的闹钟。"
+            "value": "按照你在 Club 1964 中为该星期几设置的时间开启明天的闹钟。"
           }
         }
       }
@@ -1611,48 +1611,48 @@
         }
       }
     },
-    "Vitals only is on, so OpenStrap isn't showing scores.": {
+    "Vitals only is on, so Club 1964 isn't showing scores.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "„Nur Vitalwerte“ ist aktiv, daher zeigt OpenStrap keine Scores an."
+            "value": "„Nur Vitalwerte“ ist aktiv, daher zeigt Club 1964 keine Scores an."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solo vitales está activado, así que OpenStrap no muestra puntuaciones."
+            "value": "Solo vitales está activado, así que Club 1964 no muestra puntuaciones."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vitaux uniquement est activé : OpenStrap n'affiche pas de scores."
+            "value": "Vitaux uniquement est activé : Club 1964 n'affiche pas de scores."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "केवल जीवन संकेत चालू है, इसलिए OpenStrap स्कोर नहीं दिखा रहा।"
+            "value": "केवल जीवन संकेत चालू है, इसलिए Club 1964 स्कोर नहीं दिखा रहा।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Включён режим «Только показатели», поэтому OpenStrap не показывает оценки."
+            "value": "Включён режим «Только показатели», поэтому Club 1964 не показывает оценки."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิดโหมดเฉพาะสัญญาณชีพอยู่ OpenStrap จึงไม่แสดงคะแนน"
+            "value": "เปิดโหมดเฉพาะสัญญาณชีพอยู่ Club 1964 จึงไม่แสดงคะแนน"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已开启“仅生命体征”，所以 OpenStrap 不显示评分。"
+            "value": "已开启“仅生命体征”，所以 Club 1964 不显示评分。"
           }
         }
       }

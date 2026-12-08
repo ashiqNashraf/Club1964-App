@@ -48,6 +48,19 @@ class C {
   static const pink = Color(0xFFEC4899);
   static const indigo = Color(0xFF6366F1);
 
+  /// Club 1964 "Gold Night": the brand gold. Titles and the Today accent.
+  static const gold = Color(0xFFE8B84B);
+  static const goldDeep = Color(0xFF8A5E12);
+
+  /// Gold Night surfaces: the navy night sky the dark theme is painted on.
+  static const navyBg = Color(0xFF050A33);
+  static const navyCard = Color(0xFF151A40);
+  static const navyCard2 = Color(0xFF1B2045);
+  static const navyLine = Color(0xFF22274F);
+  static const navyInk = Color(0xFFF4F1EA);
+  static const navyInk2 = Color(0xFFAEB5DA);
+  static const navyInk3 = Color(0xFF8E95BF);
+
   /// Two light blues the ramps need and nothing else does: the light-sleep
   /// lane sits between REM and deep, and zone 1 sits below `blue`. They live
   /// here rather than inside the painters because a palette that is partly in
@@ -110,7 +123,7 @@ class C {
   /// Each domain owns an accent — the mental map is colour-coded, and the map
   /// is the point. Today, Sleep, Activity and Health are the four tabs; food
   /// and mind keep their accents as sections inside Activity and Health.
-  static const domHome = green;
+  static const domHome = gold;
   static const domSleep = indigo;
   static const domHealth = blue;
   static const domFood = orange;
@@ -121,6 +134,7 @@ class C {
   /// adding it here means it ships unverified.
   static const all = <Color>[
     green, greenD, blue, purple, orange, red, teal, yellow, pink, indigo,
+    gold,
     sky, blueSoft,
     domHome, domSleep, domHealth, domFood, domMove, domMind,
   ];
@@ -135,24 +149,28 @@ class P {
 
   static P of(BuildContext c) => P(Theme.of(c).brightness == Brightness.dark);
 
-  Color get bg => dark ? const Color(0xFF0B1017) : C.n50;
-  Color get card => dark ? const Color(0xFF151C26) : C.white;
-  Color get card2 => dark ? const Color(0xFF1D2632) : C.n100;
-  Color get line => dark ? const Color(0xFF232D3B) : C.n200;
-  Color get track => dark ? const Color(0xFF232D3B) : C.n200;
+  Color get bg => dark ? C.navyBg : C.n50;
+  Color get card => dark ? C.navyCard : C.white;
+  Color get card2 => dark ? C.navyCard2 : C.n100;
+  Color get line => dark ? C.navyLine : C.n200;
+  Color get track => dark ? C.navyLine : C.n200;
 
   /// The colour an elevated surface casts. Black in the dark theme: a navy
   /// shadow is lighter than the dark page and reads as a glow, not a shadow.
   Color get shadow => dark ? const Color(0xFF000000) : C.n900;
 
-  Color get ink => dark ? const Color(0xFFF1F5F9) : C.n900;
-  Color get ink2 => dark ? const Color(0xFF94A3B8) : C.n600;
+  Color get ink => dark ? C.navyInk : C.n900;
+  Color get ink2 => dark ? C.navyInk2 : C.n600;
+
+  /// Screen and section titles: gold on the night sky, a deep gold on paper.
+  /// Both clear AA on every surface (dark 8.5:1 on card2, light 5.2:1 on n100).
+  Color get title => dark ? C.gold : C.goldDeep;
 
   /// The muted caption ink. Hand-solved to clear 4.5:1 on [card2], the darkest
   /// (light theme) / lightest (dark theme) surface it can sit on — so it is
   /// legible on every surface, not just the one it was eyeballed against.
   /// The values it replaces measured 4.34:1 and 3.21:1 respectively.
-  Color get ink3 => dark ? const Color(0xFF7F8DA0) : const Color(0xFF627188);
+  Color get ink3 => dark ? C.navyInk3 : const Color(0xFF627188);
 
   /// The ink that goes on top of a [fill]. White by construction — [fill]
   /// darkens the accent until white clears AA on it.

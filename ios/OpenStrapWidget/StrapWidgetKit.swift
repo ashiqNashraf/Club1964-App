@@ -43,8 +43,8 @@ enum SW {
       good: c(0x1A7A48), warn: c(0xA5521D), bad: c(0xB9393E),
       sleep: c(0x2F66C0), move: c(0x734FCF))
     static let dark = Pal(
-      card: c(0x151C26), ink: c(0xF1F5F9), ink2: c(0x94A3B8),
-      ink3: c(0x7F8DA0), track: c(0x232D3B),
+      card: c(0x151A40), ink: c(0xF4F1EA), ink2: c(0xAEB5DA),
+      ink3: c(0x8E95BF), track: c(0x22274F),
       good: c(0x22C55E), warn: c(0xF87E28), bad: c(0xF07374),
       sleep: c(0x689EF7), move: c(0xA988F7))
   }
@@ -57,9 +57,10 @@ enum SW {
 
   /// The app mirrors its own resolved appearance into `theme_dark` (including
   /// an in-app override of the OS), so the widget follows the app rather than
-  /// the system.
+  /// the system. Club 1964 falls back to the Gold Night (dark) palette, matching the app's default,
+  /// when the shared flag is missing (a sideloaded build may not get its App Group).
   static var pal: Pal {
-    (UserDefaults(suiteName: appGroup)?.object(forKey: "theme_dark") as? Bool ?? false)
+    (UserDefaults(suiteName: appGroup)?.object(forKey: "theme_dark") as? Bool ?? true)
       ? .dark : .light
   }
 
@@ -537,16 +538,16 @@ enum SW {
       case .accessoryRectangular:
         VStack(alignment: .leading, spacing: 2) {
           Text("No recent data").font(.system(size: 13, weight: .bold)).widgetAccentable()
-          Text("Open OpenStrap and sync your band.")
+          Text("Open Club 1964 and sync your band.")
             .font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(2)
         }
       case .accessoryInline:
-        Text("OpenStrap · no recent data")
+        Text("Club 1964 · no recent data")
       default:
         VStack(spacing: 6) {
           Image(systemName: "bolt.heart").font(.system(size: 22)).foregroundStyle(p.ink3)
           Text("No recent data").font(.system(size: 14, weight: .semibold)).foregroundStyle(p.ink)
-          Text("Open OpenStrap and sync your band.")
+          Text("Open Club 1964 and sync your band.")
             .font(.system(size: 11)).multilineTextAlignment(.center).foregroundStyle(p.ink3)
         }
         .padding(12)

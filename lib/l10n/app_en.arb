@@ -18,7 +18,7 @@
   "@whoopFirmwareWarningDetails": {
     "description": "Prominent WHOOP firmware warning shared by connection and pairing screens."
   },
-  "appTitle": "OpenStrap",
+  "appTitle": "Club 1964",
   "@appTitle": {
     "description": "App name shown in the OS task switcher / MaterialApp title."
   },
@@ -4886,7 +4886,7 @@
   "@coachNotSetUp": {
     "description": "Coach screen: subtitle shown wherever the coach has no model configured yet"
   },
-  "coachNotSetUpBody": "Pick a model on your own computer, or any OpenAI-compatible provider with your own key. Nothing goes through OpenStrap either way.",
+  "coachNotSetUpBody": "Pick a model on your own computer, or any OpenAI-compatible provider with your own key. Nothing goes through Club 1964 either way.",
   "@coachNotSetUpBody": {
     "description": "Coach screen: body text explaining how to set up the coach and its privacy stance"
   },
@@ -9988,7 +9988,7 @@
       }
     }
   },
-  "workoutDeleteBodyOwn": "It disappears from OpenStrap. A copy in {storeName}, if there is one, stays where it is.",
+  "workoutDeleteBodyOwn": "It disappears from Club 1964. A copy in {storeName}, if there is one, stays where it is.",
   "@workoutDeleteBodyOwn": {
     "description": "Confirm-delete dialog body for a session this band recorded",
     "placeholders": {
@@ -12683,11 +12683,11 @@
   "@bandStatusBluetoothDeniedTitle": {
     "description": "BandStatus card title: app-level Bluetooth permission denied"
   },
-  "bandStatusBluetoothDeniedReason": "The phone isn’t letting OpenStrap use Bluetooth, so nothing can connect. Allow Bluetooth for OpenStrap in your phone’s settings.",
+  "bandStatusBluetoothDeniedReason": "The phone isn’t letting Club 1964 use Bluetooth, so nothing can connect. Allow Bluetooth for Club 1964 in your phone’s settings.",
   "@bandStatusBluetoothDeniedReason": {
     "description": "BandStatus card body: app-level Bluetooth permission denied"
   },
-  "bandStatusBluetoothDeniedFix": "Open Settings → OpenStrap and allow Bluetooth",
+  "bandStatusBluetoothDeniedFix": "Open Settings → Club 1964 and allow Bluetooth",
   "@bandStatusBluetoothDeniedFix": {
     "description": "BandStatus fix action: app-level Bluetooth permission denied"
   },
@@ -14100,7 +14100,7 @@
   "@supplementALowConfidenceOverlayA9fbabe": {
     "description": "Presentation-only text for existing interface, exports or notifications."
   },
-  "supplementAMinuteOfNotesTonightac2cf6": "A minute of notes tonight teaches OpenStrap what actually moves your recovery.",
+  "supplementAMinuteOfNotesTonightac2cf6": "A minute of notes tonight teaches Club 1964 what actually moves your recovery.",
   "@supplementAMinuteOfNotesTonightac2cf6": {
     "description": "Presentation-only text for existing interface, exports or notifications."
   },
@@ -14969,7 +14969,7 @@
   "@supplementG54fd17": {
     "description": "Presentation-only text for existing interface, exports or notifications."
   },
-  "supplementIOSCanOnlyShowThe2139b2": "iOS shows the pairing sheet only before the app has used Bluetooth. Close OpenStrap completely, then reopen it to see the sheet.",
+  "supplementIOSCanOnlyShowThe2139b2": "iOS shows the pairing sheet only before the app has used Bluetooth. Close Club 1964 completely, then reopen it to see the sheet.",
   "@supplementIOSCanOnlyShowThe2139b2": {
     "description": "Presentation-only text for existing interface, exports or notifications."
   },
@@ -15838,9 +15838,9 @@
   "@devicePickerBlurbMiscale2": {
     "description": "Device picker blurb under this device category."
   },
-  "iosUninstallUnpairsWarning": "On iOS, deleting OpenStrap also unpairs every band and sensor paired here from the phone, so other apps, including the maker's own, lose them too.",
+  "iosUninstallUnpairsWarning": "On iOS, deleting Club 1964 also unpairs every band and sensor paired here from the phone, so other apps, including the maker's own, lose them too.",
   "@iosUninstallUnpairsWarning": {
-    "description": "iOS only: AccessorySetupKit pairings are removed by iOS for all apps when OpenStrap is deleted."
+    "description": "iOS only: AccessorySetupKit pairings are removed by iOS for all apps when Club 1964 is deleted."
   },
   "logFoodEditTitle": "Edit this entry",
   "@logFoodEditTitle": {
@@ -16916,7 +16916,7 @@
       }
     }
   },
-  "notifSyncStaleBody": "No new data for about {hours} hours. Open OpenStrap to reconnect — background sync may have stalled.",
+  "notifSyncStaleBody": "No new data for about {hours} hours. Open Club 1964 to reconnect — background sync may have stalled.",
   "@notifSyncStaleBody": {
     "description": "OS notification body when the band has not synced for several hours.",
     "placeholders": {
@@ -17664,7 +17664,7 @@
   "@bandStatusFirmwareLockedTitle": {
     "description": "BandStatus card title: band firmware 50.43 withholds all data until a WHOOP membership token is on it"
   },
-  "bandStatusFirmwareLockedReason": "This band runs WHOOP firmware 50.43, which can connect and answer the app but send no recordings or live heart rate until a WHOOP-signed membership token is on it. That is one possible reason no data is arriving. OpenStrap cannot issue that token. Everything already saved here is safe.",
+  "bandStatusFirmwareLockedReason": "This band runs WHOOP firmware 50.43, which can connect and answer the app but send no recordings or live heart rate until a WHOOP-signed membership token is on it. That is one possible reason no data is arriving. Club 1964 cannot issue that token. Everything already saved here is safe.",
   "@bandStatusFirmwareLockedReason": {
     "description": "BandStatus card body: band firmware 50.43 withholds all data until a WHOOP membership token is on it"
   },
@@ -18489,7 +18489,7 @@
   },
   "importSourceOpenStrapBackup": "OpenStrap backup",
   "@importSourceOpenStrapBackup": {
-    "description": "Import report source: an OpenStrap backup file."
+    "description": "Import report source: an Club 1964 backup file."
   },
   "importSourceRawSensor": "Raw sensor export",
   "@importSourceRawSensor": {
@@ -19533,7 +19533,7 @@
   "@notifMorningBriefVitalsBody": {
     "description": "Morning briefing reminder body in Vitals only."
   },
-  "notifJournalVitalsBody": "A minute of notes tonight helps OpenStrap spot patterns in your vitals.",
+  "notifJournalVitalsBody": "A minute of notes tonight helps Club 1964 spot patterns in your vitals.",
   "@notifJournalVitalsBody": {
     "description": "Journal reminder body in Vitals only."
   },
@@ -19751,7 +19751,7 @@
   "@guideCoachDataTitle": {
     "description": "Footer card title of the AI coach guide: where the data is sent."
   },
-  "guideCoachDataBody": "With a model on your own computer, your questions and the rows the coach reads go over your Wi-Fi to that computer. If that model is a cloud model served through Ollama or LM Studio, they go on to its provider. With ChatGPT or a cloud provider, they go straight to that provider, never through OpenStrap. **{sent}** in the coach's menu shows the data sent for the current briefing.",
+  "guideCoachDataBody": "With a model on your own computer, your questions and the rows the coach reads go over your Wi-Fi to that computer. If that model is a cloud model served through Ollama or LM Studio, they go on to its provider. With ChatGPT or a cloud provider, they go straight to that provider, never through Club 1964. **{sent}** in the coach's menu shows the data sent for the current briefing.",
   "@guideCoachDataBody": {
     "description": "Footer card body. {sent} is the coach menu row that shows what was sent.",
     "placeholders": {

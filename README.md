@@ -1,3 +1,5 @@
+> **Club 1964** is a personal, modified build of [OpenStrap Edge](https://github.com/OpenStrap/edge), renamed and re-themed ("Gold Night": navy surfaces, gold titles, new icon). It is not an official OpenStrap release and is not endorsed by OpenStrap or WHOOP. Licensed under AGPL-3.0 like the original; the changes are in this repository's `club1964` branch.
+
 > [!WARNING]
 > **WHOOP users: do not reconnect to the official WHOOP app.**
 >

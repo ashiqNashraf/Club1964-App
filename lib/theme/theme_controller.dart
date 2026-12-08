@@ -56,8 +56,9 @@ class ThemeController extends ChangeNotifier {
 
   static AppThemeChoice _parse(String? s) => switch (s) {
         'light' => AppThemeChoice.light,
-        'dark' => AppThemeChoice.dark,
-        _ => AppThemeChoice.system,
+        'system' => AppThemeChoice.system,
+        // Club 1964 opens on the Gold Night (dark) theme until the user picks.
+        _ => AppThemeChoice.dark,
       };
 
   AppThemeChoice get choice => _choice;

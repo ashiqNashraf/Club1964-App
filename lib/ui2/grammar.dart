@@ -865,7 +865,7 @@ class Section extends StatelessWidget {
               Flexible(
                 child: Text(
                   title,
-                  style: F.head.copyWith(color: p.ink),
+                  style: F.head.copyWith(color: p.title),
                   maxLines: wrapTitle ? null : 2,
                   overflow: wrapTitle
                       ? TextOverflow.visible
@@ -2726,7 +2726,7 @@ class ScreenTitle extends StatelessWidget {
           Expanded(
             child: Text(
               title,
-              style: F.t1.copyWith(color: p.ink),
+              style: F.t1.copyWith(color: p.title),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -3431,7 +3431,7 @@ class NavBar extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: F.head.copyWith(color: p.ink),
+                  style: F.head.copyWith(color: p.title),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),

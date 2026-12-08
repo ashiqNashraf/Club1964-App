@@ -918,7 +918,7 @@ class _SleepDetailState extends State<SleepDetail> with RevisionReload {
       // side by side as alternatives, never merged.
       if (d.deviceNights.isNotEmpty) ...[
         DeviceFilter(
-          allLabel: 'OpenStrap',
+          allLabel: 'Club 1964',
           showWithOne: true,
           options: [
             for (final dn in d.deviceNights)
