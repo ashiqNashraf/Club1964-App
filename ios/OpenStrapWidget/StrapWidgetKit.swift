@@ -373,7 +373,7 @@ enum SW {
   /// nothing here re-derives a stage colour. Empty when missing or malformed.
   static func stageArcs(_ raw: String) -> [StageArc] {
     guard !raw.isEmpty else { return [] }
-    let dark = UserDefaults(suiteName: appGroup)?.object(forKey: "theme_dark") as? Bool ?? false
+    let dark = UserDefaults(suiteName: appGroup)?.object(forKey: "theme_dark") as? Bool ?? true
     var out: [StageArc] = []
     for part in raw.split(separator: ";") {
       let f = part.split(separator: ",")

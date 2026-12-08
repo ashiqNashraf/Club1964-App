@@ -938,7 +938,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Récupération, VFC, fréquence cardiaque au repos, sommeil et effort issus de la dernière synchronisation d'Club 1964, en JSON pour vos propres Raccourcis. Une valeur absente vaut null."
+            "value": "Récupération, VFC, fréquence cardiaque au repos, sommeil et effort issus de la dernière synchronisation de Club 1964, en JSON pour vos propres Raccourcis. Une valeur absente vaut null."
           }
         },
         "hi": {

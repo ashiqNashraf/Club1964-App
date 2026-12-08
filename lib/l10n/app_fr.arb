@@ -1992,7 +1992,7 @@
   "workoutMaxHrStatLabel": "FC max",
   "workoutNoReadingValue": "Aucune mesure",
   "workoutConfirmDeleteTitle": "Supprimer cette séance de {activity} ?",
-  "workoutDeleteBodyOwn": "Elle disparaît d'Club 1964. Une copie dans {storeName}, si elle existe, reste où elle est.",
+  "workoutDeleteBodyOwn": "Elle disparaît de Club 1964. Une copie dans {storeName}, si elle existe, reste où elle est.",
   "workoutDeleteBodyImported": "Elle disparaît d'OpenStrap et ne sera pas réimportée. L'original dans {storeName} reste en place.",
   "workoutWhenToday": "Aujourd'hui, {time}",
   "workoutWhenYesterday": "Hier, {time}",

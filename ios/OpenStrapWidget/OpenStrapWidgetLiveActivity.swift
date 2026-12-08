@@ -80,7 +80,7 @@ private struct Pal {
                                  Color(0xEF, 0x73, 0x73)],
                          isDark: true)
   static var current: Pal {
-    (UserDefaults(suiteName: kAppGroup)?.object(forKey: "theme_dark") as? Bool ?? false)
+    (UserDefaults(suiteName: kAppGroup)?.object(forKey: "theme_dark") as? Bool ?? true)
       ? .dark : .light
   }
 }

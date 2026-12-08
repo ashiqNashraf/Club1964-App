@@ -56,7 +56,7 @@ private struct BreathingPal {
                                   inkMuted: Color(0x7F, 0x8D, 0xA0),
                                   onMind: Color(0x14, 0xB8, 0xA6), isDark: true)
   static var current: BreathingPal {
-    (UserDefaults(suiteName: kAppGroup)?.object(forKey: "theme_dark") as? Bool ?? false)
+    (UserDefaults(suiteName: kAppGroup)?.object(forKey: "theme_dark") as? Bool ?? true)
       ? .dark : .light
   }
 }

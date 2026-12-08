@@ -58,13 +58,39 @@ jobs:
       - name: Strip Watch companion
         run: rm -rf "build/ios/iphoneos/Runner.app/Watch"
 
-      - name: Check name and bundle id
+      # `--no-codesign` leaves the app with NO entitlements, and Sideloadly / AltStore decide which
+      # capabilities to provision from the entitlements the app already carries. Without this step
+      # the re-signed app has no HealthKit (nothing reaches Apple Health) and no App Group (the
+      # widgets never see the app's data). Ad-hoc sign the widget extension, then the app, with the
+      # project's own entitlements files, the App Group variable resolved from the xcconfig.
+      - name: Embed entitlements (HealthKit, App Group) for the sideload signer
         run: |
-          plist=build/ios/iphoneos/Runner.app/Info.plist
+          group=$(awk -F' = ' '/^APP_GROUP_IDENTIFIER/ {print $2}' ios/Config/Signing.defaults.xcconfig | tr -d '\r ')
+          echo "App Group: $group"
+          test -n "$group"
+          sed "s/\$(APP_GROUP_IDENTIFIER)/$group/" ios/Runner/Runner.entitlements > "$RUNNER_TEMP/runner.entitlements"
+          sed "s/\$(APP_GROUP_IDENTIFIER)/$group/" ios/OpenStrapWidgetExtension.entitlements > "$RUNNER_TEMP/widget.entitlements"
+          app=build/ios/iphoneos/Runner.app
+          for ext in "$app"/PlugIns/*.appex; do
+            codesign --force --sign - --entitlements "$RUNNER_TEMP/widget.entitlements" "$ext"
+          done
+          codesign --force --sign - --entitlements "$RUNNER_TEMP/runner.entitlements" "$app"
+
+      - name: Check name, bundle id and entitlements
+        run: |
+          app=build/ios/iphoneos/Runner.app
+          plist=$app/Info.plist
           for k in CFBundleDisplayName CFBundleIdentifier CFBundleShortVersionString; do
             echo "$k = $(/usr/libexec/PlistBuddy -c "Print :$k" "$plist")"
           done
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$plist")" = "Club 1964"
+          codesign -d --entitlements :- "$app" > "$RUNNER_TEMP/app.ent.plist"
+          cat "$RUNNER_TEMP/app.ent.plist"
+          grep -q "com.apple.developer.healthkit" "$RUNNER_TEMP/app.ent.plist"
+          grep -q "group.com.club1964.app" "$RUNNER_TEMP/app.ent.plist"
+          for ext in "$app"/PlugIns/*.appex; do
+            codesign -d --entitlements :- "$ext" | grep -q "group.com.club1964.app"
+          done
 
       - name: Package unsigned IPA
         id: ipa

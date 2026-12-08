@@ -18489,7 +18489,7 @@
   },
   "importSourceOpenStrapBackup": "OpenStrap backup",
   "@importSourceOpenStrapBackup": {
-    "description": "Import report source: an Club 1964 backup file."
+    "description": "Import report source: a Club 1964 backup file."
   },
   "importSourceRawSensor": "Raw sensor export",
   "@importSourceRawSensor": {
