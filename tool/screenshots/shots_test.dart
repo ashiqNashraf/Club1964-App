@@ -92,12 +92,40 @@ Map<String, Widget Function()> _screens() {
           ),
         ),
     'health': () => HealthScreen(
-          data: HealthData(charts: {
-            'hrv': _daily([
-              for (var i = 0; i < 30; i++) 62.0 + (i % 7) * 2.5 - (i % 3) * 1.5
-            ]),
-            'rhr': _daily([for (var i = 0; i < 30; i++) 53.0 + (i % 5) * .8]),
-          }),
+          data: HealthData(
+            today: const {
+              'daily': {
+                'resting_hr': {
+                  'value': 54, 'unit': 'bpm', 'confidence': .9, 'tier': 'high'
+                },
+              },
+              'hrv': {'rmssd': 71, 'confidence': .9, 'tier': 'high'},
+              'sleep': {
+                'duration_min': {'value': 452, 'confidence': .9, 'tier': 'high'},
+              },
+              'stress': {
+                'value': 28, 'confidence': .8, 'tier': 'high',
+                'score': 28, 'level': 'low',
+              },
+              'resp': {
+                'value': 15.2, 'unit': 'rpm', 'confidence': .9, 'tier': 'high'
+              },
+            },
+            daysWithData: 30,
+            charts: {
+              'hrv': _daily([
+                for (var i = 0; i < 30; i++) 62.0 + (i % 7) * 2.5 - (i % 3) * 1.5
+              ]),
+              'resting_hr':
+                  _daily([for (var i = 0; i < 30; i++) 53.0 + (i % 5) * .8]),
+              'sleep': _daily([
+                for (var i = 0; i < 30; i++) 420.0 + (i % 6) * 9 - (i % 4) * 6
+              ]),
+              'stress': _daily([for (var i = 0; i < 30; i++) 25.0 + (i % 5) * 4]),
+              'resp_rate':
+                  _daily([for (var i = 0; i < 30; i++) 15.0 + (i % 3) * .2]),
+            },
+          ),
         ),
     'sleep': () => SleepDetail(
           data: SleepData(
@@ -135,7 +163,7 @@ Map<String, Widget Function()> _screens() {
           ),
         ),
     'heart-rate': () => MetricDetail(
-          'rhr',
+          'resting_hr',
           data: MetricData(
             daysAvailable: 30,
             series: _daily([
