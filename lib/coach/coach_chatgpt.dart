@@ -38,7 +38,7 @@ const _tokenUrl = '$kChatGptIssuer/api/accounts/oauth/token';
 const _revokeUrl = '$kChatGptIssuer/api/accounts/oauth/revoke';
 const _scopes =
     'openid profile email offline_access resource.invoke $kChatGptPlanScope';
-const _agentName = 'OpenStrap Edge';
+const _agentName = 'Club 1964';
 
 /// True for the iOS/macOS errSecDuplicateItem shape the plugin surfaces when
 /// its own check-then-act (containsKey -> update, else add) still lands on

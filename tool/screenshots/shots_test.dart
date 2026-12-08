@@ -200,6 +200,7 @@ void main() {
       t.view.physicalSize = const Size(390 * 3, 844 * 3);
       t.view.devicePixelRatio = 3;
       addTearDown(t.view.reset);
+      // ignore: invalid_use_of_visible_for_testing_member
       final app = AppState.forTesting();
       addTearDown(app.dispose);
       const key = ValueKey('shot');
