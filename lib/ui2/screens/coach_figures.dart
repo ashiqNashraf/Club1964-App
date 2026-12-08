@@ -485,7 +485,10 @@ class CoachFigure extends StatelessWidget {
     final inks = [C.blue, C.orange, C.teal, C.purple, C.green];
     final grid = LayoutBuilder(
       builder: (_, box) {
-        final w = (box.maxWidth - S.x3) / 2;
+        // Two across until the text is large enough that half a phone can no
+        // longer hold a number and its unit; then one card per row.
+        final big = MediaQuery.textScalerOf(c).scale(16) / 16 >= 2;
+        final w = big ? box.maxWidth : (box.maxWidth - S.x3) / 2;
         return Wrap(
           spacing: S.x3,
           runSpacing: S.x3,

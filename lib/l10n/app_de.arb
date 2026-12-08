@@ -1607,7 +1607,7 @@
       }
     }
   },
-  "homeSleepPctDefaultTight": "{pct} % von {target} (Standard)",
+  "homeSleepPctDefaultTight": "{pct} % vom Standard {target}",
   "@homeSleepPctDefaultTight": {
     "description": "Tightest sleep caption when the target is the default: still names the target as the default.",
     "placeholders": {

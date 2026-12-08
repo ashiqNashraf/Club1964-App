@@ -1676,12 +1676,20 @@ class _ActivitySummaryState extends State<ActivitySummary> {
           ]),
         ],
         const SizedBox(height: S.x3),
-        Row(children: [
-          Text(l?.activitySummaryRpeVeryEasy ?? '1 · very easy',
-              style: F.over.copyWith(color: p.ink3)),
-          const Spacer(),
-          Text(l?.activitySummaryRpeMaximal ?? '10 · maximal',
-              style: F.over.copyWith(color: p.ink3)),
+        Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+          Flexible(
+            child: Text(l?.activitySummaryRpeVeryEasy ?? '1 · very easy',
+                style: F.over.copyWith(color: p.ink3)),
+          ),
+          const SizedBox(width: S.x3),
+          Flexible(
+            child: Text(l?.activitySummaryRpeMaximal ?? '10 · maximal',
+                textAlign: TextAlign.end,
+                style: F.over.copyWith(color: p.ink3)),
+          ),
         ]),
         const SizedBox(height: S.x2),
         Align(
