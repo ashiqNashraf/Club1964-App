@@ -50,6 +50,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../tool/wger_weightlifting_selection.dart';
+import 'support/lexend.dart';
 
 // ── deterministic fixtures ─────────────────────────────────────────────────
 
@@ -137,7 +138,7 @@ Future<void> _loadType() async {
       .listSync()
       .whereType<File>()
       .where((f) => f.path.endsWith('.ttf'));
-  for (final family in const ['Manrope', '.SF Pro Text']) {
+  await loadLexendForTest(); for (final family in const ['Manrope', '.SF Pro Text']) {
     final loader = FontLoader(family);
     for (final f in files) {
       loader.addFont(f

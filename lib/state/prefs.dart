@@ -24,6 +24,18 @@ class Prefs {
     } catch (_) {/* reads fall back to defaults */}
   }
 
+  /// Club 1964 defaults, applied once at startup (never in tests, which call
+  /// [ensureLoaded] alone). Clear naps are logged automatically unless the
+  /// user has turned that off: a key that is absent was never chosen, while
+  /// 0 is the switch turned off and is left alone.
+  static void applyClubDefaults() {
+    final sp = _sp;
+    if (sp == null) return;
+    if (!sp.containsKey(napAutoLogSinceSec)) {
+      sp.setInt(napAutoLogSinceSec, DateTime.now().millisecondsSinceEpoch ~/ 1000);
+    }
+  }
+
   /// Refresh the synchronous cache after a backup restores settings.
   static Future<void> reload() async {
     _sp = await SharedPreferences.getInstance();

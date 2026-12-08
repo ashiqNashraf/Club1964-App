@@ -804,6 +804,14 @@ class Surface extends StatelessWidget {
           borderRadius: R.rLg,
           boxShadow: p.el(elevation),
         ),
+        // Club 1964: a hairline edge on dark cards, where shadows vanish into
+        // the navy. Painted in front, so it never changes the layout.
+        foregroundDecoration: p.dark
+            ? BoxDecoration(
+                borderRadius: R.rLg,
+                border: Border.all(color: p.line.withValues(alpha: .9)),
+              )
+            : null,
         child: child,
       )),
     );

@@ -278,7 +278,8 @@ class P {
 /// the golden tests render the same shapes the design was drawn in rather than
 /// silently landing on Roboto.
 class F {
-  static const _f = '.SF Pro Text';
+  // Club 1964: Lexend everywhere; Manrope covers scripts Lexend lacks.
+  static const _f = 'Lexend';
   static const _fb = ['Manrope'];
   static const _tab = [FontFeature.tabularFigures()];
 
@@ -316,7 +317,7 @@ class F {
       fontFamilyFallback: _fb,
       fontSize: 15,
       height: 22 / 15,
-      letterSpacing: -.1);
+      letterSpacing: 0);
   static const cap = TextStyle(
       fontFamily: _f, fontFamilyFallback: _fb, fontSize: 13, height: 18 / 13);
   static const over = TextStyle(
@@ -383,9 +384,10 @@ class S {
 
 /// ── RADII ─────────────────────────────────────────────────────────────────
 class R {
-  static const sm = 8.0;
-  static const md = 12.0;
-  static const lg = 16.0;
+  // Club 1964: softer corners, cards at 20.
+  static const sm = 10.0;
+  static const md = 14.0;
+  static const lg = 20.0;
   static const xl = 24.0;
   static const xxl = 32.0;
   static const pill = 999.0;
@@ -522,7 +524,7 @@ ThemeData buildTheme(Brightness b) {
     scaffoldBackgroundColor: p.bg,
     colorScheme:
         ColorScheme.fromSeed(seedColor: C.green, brightness: b, surface: p.card),
-    fontFamily: '.SF Pro Text',
+    fontFamily: 'Lexend',
     fontFamilyFallback: const ['Manrope'],
     splashFactory: NoSplash.splashFactory,
     highlightColor: const Color(0x00000000),

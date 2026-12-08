@@ -19,6 +19,7 @@ import 'package:openstrap_edge/state/app_state.dart';
 import 'package:openstrap_edge/ui2/activity/day_strain.dart';
 import 'package:openstrap_edge/ui2/screens/screens.dart';
 import 'package:openstrap_edge/ui2/ui2.dart';
+import '../../test/support/lexend.dart';
 
 Future<void> _loadFonts() async {
   final manifest =
@@ -34,7 +35,7 @@ Future<void> _loadFonts() async {
       .listSync()
       .whereType<File>()
       .where((f) => f.path.endsWith('.ttf'));
-  for (final family in const ['Manrope', '.SF Pro Text', 'Roboto']) {
+  await loadLexendForTest(); for (final family in const ['Manrope', '.SF Pro Text', 'Roboto']) {
     final loader = FontLoader(family);
     for (final f in manrope) {
       loader.addFont(

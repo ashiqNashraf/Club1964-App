@@ -8099,6 +8099,9 @@ class DerivationEngine {
           // already declines it. One that could not be logged yet still asks.
           if (forceFinalize || !await activityStore.mayNotifyNew(suggestion)) continue;
           final nap = suggestion.kind == ActivityKind.nap;
+          // Club 1964: naps are never asked about. A clear one was logged
+          // just above; an unclear one waits quietly in Detected activities.
+          if (nap) continue;
           await NotificationCenter.instance.emit(NotificationEvent(
             dedupeKey: '${day.date}:activity:${suggestion.id}',
             category: NotifCategory.reminders, priority: NotifPriority.normal,
