@@ -1,4 +1,4 @@
-# Privacy Policy — Edge / OpenStrap
+# Privacy Policy — Zoop by Club 1964
 
 _Last updated: December 7, 2026_
 

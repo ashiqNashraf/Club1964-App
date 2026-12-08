@@ -24,14 +24,14 @@
   "coachChatgptUsingPlanShort": "กำลังใช้แพ็กเกจ ChatGPT",
   "coachChatgptSharingNotAllowed": "ลงชื่อเข้าใช้แล้ว แต่ไม่ได้อนุญาตให้ใช้แพ็กเกจ ChatGPT แตะ \"ดำเนินการต่อด้วย ChatGPT\" อีกครั้ง แล้วอนุญาตให้ใช้แพ็กเกจของคุณที่นี่",
   "coachChatgptSignedOut": "ออกจากระบบ ChatGPT แล้ว",
-  "coachChatgptSignOutUnconfirmed": "ออกจากระบบที่นี่แล้ว แต่ ChatGPT ไม่ได้ยืนยัน คุณยังยกเลิกการเชื่อมต่อ OpenStrap ได้ในการตั้งค่า ChatGPT",
+  "coachChatgptSignOutUnconfirmed": "ออกจากระบบที่นี่แล้ว แต่ ChatGPT ไม่ได้ยืนยัน คุณยังยกเลิกการเชื่อมต่อ Club 1964 ได้ในการตั้งค่า ChatGPT",
   "coachChatgptWelcomeTitle": "คุณกำลังใช้แพ็กเกจ ChatGPT ของคุณ",
   "coachChatgptWelcomeBody": "การใช้งานที่เข้าเกณฑ์ในแอปนี้จะใช้แพ็กเกจ ChatGPT ของคุณ จัดการการใช้งานได้ในการตั้งค่า ChatGPT",
   "coachChatgptGotIt": "เข้าใจแล้ว",
   "coachChatgptUseTitle": "ใช้แพ็กเกจ ChatGPT ของคุณ",
   "coachChatgptUsingTitle": "กำลังใช้แพ็กเกจ ChatGPT ของคุณ",
   "coachChatgptNotAllowedTitle": "ไม่ได้อนุญาตให้ใช้แพ็กเกจ",
-  "coachChatgptBlurb": "ทำคำขอ AI ที่เข้าเกณฑ์ในแอปนี้ด้วยปริมาณการใช้งานที่รวมอยู่ในแพ็กเกจ ChatGPT หรือยอดเครดิตของคุณ OpenStrap ไม่เคยเรียกเก็บเงินสำหรับส่วนนี้",
+  "coachChatgptBlurb": "ทำคำขอ AI ที่เข้าเกณฑ์ในแอปนี้ด้วยปริมาณการใช้งานที่รวมอยู่ในแพ็กเกจ ChatGPT หรือยอดเครดิตของคุณ Club 1964 ไม่เคยเรียกเก็บเงินสำหรับส่วนนี้",
   "coachChatgptCancelSignIn": "ยกเลิกการลงชื่อเข้าใช้",
   "coachChatgptContinue": "ดำเนินการต่อด้วย ChatGPT",
   "coachChatgptManageUsage": "จัดการการใช้งาน",
@@ -561,7 +561,7 @@
   "@dataImportFile": {
     "description": "Row title."
   },
-  "dataImportFileSub": "ข้อมูลสำรอง OpenStrap, CSV บันทึกประจำวัน, ข้อมูลเซ็นเซอร์ดิบ หรือ CSV จากผู้ผลิต จะไม่เขียนทับวันที่สายรัดวัดไว้แล้ว",
+  "dataImportFileSub": "ข้อมูลสำรอง Club 1964, CSV บันทึกประจำวัน, ข้อมูลเซ็นเซอร์ดิบ หรือ CSV จากผู้ผลิต จะไม่เขียนทับวันที่สายรัดวัดไว้แล้ว",
   "@dataImportFileSub": {
     "description": "Row sub."
   },
@@ -1019,7 +1019,7 @@
   "devicesFindItByFeel": "หาตำแหน่งจากแรงสั่น",
   "devicesInstallImage": "ติดตั้งอิมเมจ",
   "devicesInstallImageSub": "ใช้ด้วยความเสี่ยงของคุณเอง",
-  "flashWarning": "การติดตั้งอิมเมจที่คุณจัดหามาเองอาจทำให้สายรัดเสียหายถาวร หมดประกัน และใช้งานไม่ได้ และไม่สามารถยกเลิกได้จากแอปนี้ OpenStrap ไม่ได้จัด ตรวจสอบ หรือรับรองอิมเมจใด ๆ และ OpenStrap กับผู้ร่วมพัฒนาไม่รับผิดชอบต่อความสูญเสียหรือความเสียหายใด ๆ คุณทำสิ่งนี้ด้วยความเสี่ยงของคุณเองทั้งหมด",
+  "flashWarning": "การติดตั้งอิมเมจที่คุณจัดหามาเองอาจทำให้สายรัดเสียหายถาวร หมดประกัน และใช้งานไม่ได้ และไม่สามารถยกเลิกได้จากแอปนี้ Club 1964 ไม่ได้จัด ตรวจสอบ หรือรับรองอิมเมจใด ๆ และ Club 1964 กับผู้ร่วมพัฒนาไม่รับผิดชอบต่อความสูญเสียหรือความเสียหายใด ๆ คุณทำสิ่งนี้ด้วยความเสี่ยงของคุณเองทั้งหมด",
   "flashAccept": "ฉันเข้าใจและยอมรับความเสี่ยง",
   "flashFileInfo": "{name}\n{bytes} ไบต์\nsha256 {sha}",
   "flashChoose": "เลือกไฟล์อิมเมจ",
@@ -1481,7 +1481,7 @@
   "@welcomeBringMyHistoryFirst": {
     "description": "Button label: idle."
   },
-  "welcomeImportFooterNote": "ไฟล์เซ็นเซอร์ ข้อมูลสำรอง OpenStrap หรือ CSV จากผู้ผลิต วันที่นำเข้าช่วยสร้างช่วงปกติของคุณ และไม่เขียนทับวันที่สายรัดวัดไว้แล้ว",
+  "welcomeImportFooterNote": "ไฟล์เซ็นเซอร์ ข้อมูลสำรอง Club 1964 หรือ CSV จากผู้ผลิต วันที่นำเข้าช่วยสร้างช่วงปกติของคุณ และไม่เขียนทับวันที่สายรัดวัดไว้แล้ว",
   "@welcomeImportFooterNote": {
     "description": "Footer note about imports."
   },
@@ -9591,7 +9591,7 @@
       }
     }
   },
-  "workoutDeleteBodyImported": "จะหายไปจาก OpenStrap และไม่นำเข้าซ้ำ ต้นฉบับใน {storeName} ยังอยู่",
+  "workoutDeleteBodyImported": "จะหายไปจาก Club 1964 และไม่นำเข้าซ้ำ ต้นฉบับใน {storeName} ยังอยู่",
   "@workoutDeleteBodyImported": {
     "description": "Confirm-delete dialog body for an imported session",
     "placeholders": {
@@ -11575,7 +11575,7 @@
   "@settingsResetPairingKeyWarning": {
     "description": "Warning after reset when a sensor pairing key could not be removed from secure storage"
   },
-  "settingsResetChatGptWarning": "ลบข้อมูลแอปแล้ว แต่การลงชื่อเข้าใช้ ChatGPT อาจยังไม่ถูกลบออกทั้งหมด ให้ยกเลิกการเชื่อมต่อ OpenStrap ในการตั้งค่า ChatGPT เพื่อให้แน่ใจว่าสิทธิ์การเข้าถึงถูกเพิกถอนแล้ว การลบทั้งหมดอีกครั้งจะลองลบเฉพาะสิ่งที่ยังเหลืออยู่ในอุปกรณ์นี้เท่านั้น",
+  "settingsResetChatGptWarning": "ลบข้อมูลแอปแล้ว แต่การลงชื่อเข้าใช้ ChatGPT อาจยังไม่ถูกลบออกทั้งหมด ให้ยกเลิกการเชื่อมต่อ Club 1964 ในการตั้งค่า ChatGPT เพื่อให้แน่ใจว่าสิทธิ์การเข้าถึงถูกเพิกถอนแล้ว การลบทั้งหมดอีกครั้งจะลองลบเฉพาะสิ่งที่ยังเหลืออยู่ในอุปกรณ์นี้เท่านั้น",
   "@settingsResetChatGptWarning": {
     "description": "Warning after reset when the ChatGPT sign-in may not have been revoked or removed from secure storage"
   },
@@ -12466,7 +12466,7 @@
   "@profileRedditTitle": {
     "description": "Title of the Profile row linking to the project's subreddit."
   },
-  "profileRedditSub": "เข้าร่วม r/OpenStrap เพื่อโพสต์ความสำเร็จ คำถาม หรือเรื่องอื่น ๆ",
+  "profileRedditSub": "เข้าร่วม Reddit เพื่อโพสต์ความสำเร็จ คำถาม หรือเรื่องอื่น ๆ",
   "@profileRedditSub": {
     "description": "Subtitle of the Profile row linking to the project's subreddit."
   },
@@ -12490,7 +12490,7 @@
   "@nudgeDiscordTitle": {
     "description": "Title of the Home nudge card inviting the user to join Discord."
   },
-  "nudgeDiscordBody": "ผู้ใช้ OpenStrap พูดคุยกันบน Discord ทั้งบั๊ก ไอเดีย และคนที่ใช้สายรัดแบบเดียวกับคุณ",
+  "nudgeDiscordBody": "ผู้ใช้ Club 1964 พูดคุยกันบน Discord ทั้งบั๊ก ไอเดีย และคนที่ใช้สายรัดแบบเดียวกับคุณ",
   "@nudgeDiscordBody": {
     "description": "Body of the Home nudge card inviting the user to join Discord."
   },
@@ -12498,7 +12498,7 @@
   "@nudgeDiscordCta": {
     "description": "CTA button label of the Home nudge card inviting the user to join Discord."
   },
-  "nudgeDonateTitle": "ชอบ OpenStrap ไหม?",
+  "nudgeDonateTitle": "ชอบ Club 1964 ไหม?",
   "@nudgeDonateTitle": {
     "description": "Title of the Home nudge card inviting the user to sponsor the project."
   },
@@ -16610,8 +16610,8 @@
   "bandFirmwareLabel": "เฟิร์มแวร์ของสายรัด",
   "bandFirmwareUnavailable": "ไม่พร้อมใช้งาน",
   "whoopFirmwareWarningTitle": "ผู้ใช้ WHOOP: อย่าเชื่อมต่อกับแอป WHOOP อีก",
-  "whoopFirmwareWarningAction": "หากคุณใช้ OpenStrap หรือแอปโอเพนซอร์สอื่น หรือวางแผนจะเปลี่ยนไปใช้ในภายหลัง อย่าเชื่อมต่อสายรัดกับแอป WHOOP อย่างเป็นทางการอีก แอปอาจติดตั้งอัปเดตเฟิร์มแวร์โดยอัตโนมัติ ให้ถอนการติดตั้งหรือปิดใช้งานแอป WHOOP เพื่อไม่ให้แอปอัปเดตสายรัดของคุณ",
-  "whoopFirmwareWarningDetails": "มีรายงานเกี่ยวกับเฟิร์มแวร์ WHOOP 5.0 / MG เวอร์ชัน 50.43.1.0 และ 50.43.2.0 ว่าเข้าถึงข้อมูลไม่ได้ บลูทูธอาจยังเชื่อมต่อได้ OpenStrap ไม่สามารถออกโทเค็นสมาชิกที่ WHOOP ลงนามซึ่งจำเป็นต่อการปลดล็อกสายรัดที่ได้รับผลกระทบ เรากำลังหาทางแก้ไข แต่ยังไม่มีวิธีแก้ในตอนนี้",
+  "whoopFirmwareWarningAction": "หากคุณใช้ Club 1964 หรือแอปโอเพนซอร์สอื่น หรือวางแผนจะเปลี่ยนไปใช้ในภายหลัง อย่าเชื่อมต่อสายรัดกับแอป WHOOP อย่างเป็นทางการอีก แอปอาจติดตั้งอัปเดตเฟิร์มแวร์โดยอัตโนมัติ ให้ถอนการติดตั้งหรือปิดใช้งานแอป WHOOP เพื่อไม่ให้แอปอัปเดตสายรัดของคุณ",
+  "whoopFirmwareWarningDetails": "มีรายงานเกี่ยวกับเฟิร์มแวร์ WHOOP 5.0 / MG เวอร์ชัน 50.43.1.0 และ 50.43.2.0 ว่าเข้าถึงข้อมูลไม่ได้ บลูทูธอาจยังเชื่อมต่อได้ Club 1964 ไม่สามารถออกโทเค็นสมาชิกที่ WHOOP ลงนามซึ่งจำเป็นต่อการปลดล็อกสายรัดที่ได้รับผลกระทบ เรากำลังหาทางแก้ไข แต่ยังไม่มีวิธีแก้ในตอนนี้",
   "napAutoLogTitle": "บันทึกการงีบที่ชัดเจนโดยอัตโนมัติ",
   "napAutoLogSub": "การงีบที่ตรวจพบและมีหลักฐานชัดเจนจะถูกเพิ่มโดยไม่ถาม คุณยังแก้ไขหรือลบได้",
   "napAutoLogSaveFailed": "บันทึกการตั้งค่าไม่สำเร็จ ลองอีกครั้ง",
@@ -16755,7 +16755,7 @@
   "@pairTroubleDiscord": {
     "description": "Link to the project’s Discord."
   },
-  "pairTroubleDiscordSub": "ชุมชน OpenStrap",
+  "pairTroubleDiscordSub": "ชุมชน Club 1964",
   "@pairTroubleDiscordSub": {
     "description": "Line under the Discord link."
   },
@@ -17321,7 +17321,7 @@
   "helpAllGuides": "คู่มือทั้งหมด",
   "helpTopicEmpty": "ยังไม่มีคู่มือสำหรับแท็บนี้",
   "importSourceEncryptedBackup": "ข้อมูลสำรองที่เข้ารหัส",
-  "importSourceOpenStrapBackup": "ข้อมูลสำรอง OpenStrap",
+  "importSourceOpenStrapBackup": "ข้อมูลสำรอง Club 1964",
   "importSourceRawSensor": "ไฟล์ส่งออกข้อมูลดิบจากเซ็นเซอร์",
   "importSourceVendorCsv": "ไฟล์ CSV ที่ส่งออกจากผู้ผลิต",
   "importSourceJournalCsv": "CSV บันทึกประจำวัน",

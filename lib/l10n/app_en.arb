@@ -10,11 +10,11 @@
   "@whoopFirmwareWarningTitle": {
     "description": "Prominent WHOOP firmware warning shared by connection and pairing screens."
   },
-  "whoopFirmwareWarningAction": "If you use OpenStrap or another open-source app, or plan to switch to one later, do not connect your band to the official WHOOP app again. It can install firmware updates automatically. Uninstall or disable the WHOOP app to prevent it from updating your band.",
+  "whoopFirmwareWarningAction": "If you use Club 1964 or another open-source app, or plan to switch to one later, do not connect your band to the official WHOOP app again. It can install firmware updates automatically. Uninstall or disable the WHOOP app to prevent it from updating your band.",
   "@whoopFirmwareWarningAction": {
     "description": "Prominent WHOOP firmware warning shared by connection and pairing screens."
   },
-  "whoopFirmwareWarningDetails": "Reports on WHOOP 5.0 / MG firmware 50.43.1.0 and 50.43.2.0 describe blocked data access. Bluetooth may still connect. OpenStrap cannot issue the WHOOP-signed membership token needed to unlock affected bands. We are working on a solution, but no fix is available yet.",
+  "whoopFirmwareWarningDetails": "Reports on WHOOP 5.0 / MG firmware 50.43.1.0 and 50.43.2.0 describe blocked data access. Bluetooth may still connect. Club 1964 cannot issue the WHOOP-signed membership token needed to unlock affected bands. We are working on a solution, but no fix is available yet.",
   "@whoopFirmwareWarningDetails": {
     "description": "Prominent WHOOP firmware warning shared by connection and pairing screens."
   },
@@ -54,7 +54,7 @@
   "@coachChatgptSignedOut": {
     "description": "Coach, ChatGPT sign-in: shown while signing in or out with ChatGPT."
   },
-  "coachChatgptSignOutUnconfirmed": "Signed out here, but ChatGPT did not confirm it. You can also disconnect OpenStrap in ChatGPT settings.",
+  "coachChatgptSignOutUnconfirmed": "Signed out here, but ChatGPT did not confirm it. You can also disconnect Club 1964 in ChatGPT settings.",
   "@coachChatgptSignOutUnconfirmed": {
     "description": "Coach, ChatGPT sign-in: shown while signing in or out with ChatGPT."
   },
@@ -82,7 +82,7 @@
   "@coachChatgptNotAllowedTitle": {
     "description": "Coach, ChatGPT sign-in: shown while signing in or out with ChatGPT."
   },
-  "coachChatgptBlurb": "Complete eligible AI requests in this app with usage included in your ChatGPT plan or credits balance. OpenStrap never charges for this.",
+  "coachChatgptBlurb": "Complete eligible AI requests in this app with usage included in your ChatGPT plan or credits balance. Club 1964 never charges for this.",
   "@coachChatgptBlurb": {
     "description": "Coach, ChatGPT sign-in: shown while signing in or out with ChatGPT."
   },
@@ -683,7 +683,7 @@
   "@dataImportFile": {
     "description": "Row title."
   },
-  "dataImportFileSub": "An OpenStrap backup, a journal CSV, a raw sensor export or a vendor CSV. Days the band already measured are never overwritten",
+  "dataImportFileSub": "An Club 1964 backup, a journal CSV, a raw sensor export or a vendor CSV. Days the band already measured are never overwritten",
   "@dataImportFileSub": {
     "description": "Row sub."
   },
@@ -1200,7 +1200,7 @@
   "@devicesInstallImageSub": {
     "description": "Row sub: the user takes the risk."
   },
-  "flashWarning": "Installing an image you supply yourself can permanently damage your strap, void its warranty and stop it working. It cannot be undone from this app. OpenStrap does not provide, review or endorse any image, and OpenStrap and its contributors accept no responsibility or liability for any loss or damage. You do this entirely at your own risk.",
+  "flashWarning": "Installing an image you supply yourself can permanently damage your strap, void its warranty and stop it working. It cannot be undone from this app. Club 1964 does not provide, review or endorse any image, and Club 1964 and its contributors accept no responsibility or liability for any loss or damage. You do this entirely at your own risk.",
   "@flashWarning": {
     "description": "Install-an-image screen (WHOOP 5): Warning"
   },
@@ -1798,7 +1798,7 @@
   "@welcomeBringMyHistoryFirst": {
     "description": "Button label: idle."
   },
-  "welcomeImportFooterNote": "A sensor export, an OpenStrap backup or a vendor CSV. Imported days count toward your usual range, and never overwrite a day the band measured.",
+  "welcomeImportFooterNote": "A sensor export, an Club 1964 backup or a vendor CSV. Imported days count toward your usual range, and never overwrite a day the band measured.",
   "@welcomeImportFooterNote": {
     "description": "Footer note about imports."
   },
@@ -9997,7 +9997,7 @@
       }
     }
   },
-  "workoutDeleteBodyImported": "It disappears from OpenStrap and will not be re-imported. The original in {storeName} stays.",
+  "workoutDeleteBodyImported": "It disappears from Club 1964 and will not be re-imported. The original in {storeName} stays.",
   "@workoutDeleteBodyImported": {
     "description": "Confirm-delete dialog body for an imported session",
     "placeholders": {
@@ -12005,7 +12005,7 @@
   "@settingsResetPairingKeyWarning": {
     "description": "Warning after reset when a sensor pairing key could not be removed from secure storage"
   },
-  "settingsResetChatGptWarning": "App data deleted, but the ChatGPT sign-in may not be fully removed. Disconnect OpenStrap in ChatGPT settings to make sure its access is revoked. Deleting everything again only retries removing what is left on this device.",
+  "settingsResetChatGptWarning": "App data deleted, but the ChatGPT sign-in may not be fully removed. Disconnect Club 1964 in ChatGPT settings to make sure its access is revoked. Deleting everything again only retries removing what is left on this device.",
   "@settingsResetChatGptWarning": {
     "description": "Warning after reset when the ChatGPT sign-in may not have been revoked or removed from secure storage"
   },
@@ -12940,7 +12940,7 @@
   "@profileRedditTitle": {
     "description": "Title of the Profile row linking to the project's subreddit."
   },
-  "profileRedditSub": "Join r/OpenStrap — post your achievements, questions, anything",
+  "profileRedditSub": "Join Reddit — post your achievements, questions, anything",
   "@profileRedditSub": {
     "description": "Subtitle of the Profile row linking to the project's subreddit."
   },
@@ -12964,7 +12964,7 @@
   "@nudgeDiscordTitle": {
     "description": "Title of the Home nudge card inviting the user to join Discord."
   },
-  "nudgeDiscordBody": "Other OpenStrap users hang out on Discord — bugs, ideas, and people running the same band as you.",
+  "nudgeDiscordBody": "Other Club 1964 users hang out on Discord — bugs, ideas, and people running the same band as you.",
   "@nudgeDiscordBody": {
     "description": "Body of the Home nudge card inviting the user to join Discord."
   },
@@ -12972,7 +12972,7 @@
   "@nudgeDiscordCta": {
     "description": "CTA button label of the Home nudge card inviting the user to join Discord."
   },
-  "nudgeDonateTitle": "Enjoying OpenStrap?",
+  "nudgeDonateTitle": "Enjoying Club 1964?",
   "@nudgeDonateTitle": {
     "description": "Title of the Home nudge card inviting the user to sponsor the project."
   },
@@ -17266,7 +17266,7 @@
   "@pairTroubleDiscord": {
     "description": "Link to the project’s Discord."
   },
-  "pairTroubleDiscordSub": "The OpenStrap community",
+  "pairTroubleDiscordSub": "The Club 1964 community",
   "@pairTroubleDiscordSub": {
     "description": "Line under the Discord link."
   },
@@ -18487,7 +18487,7 @@
   "@importSourceEncryptedBackup": {
     "description": "Import report source: an encrypted backup file."
   },
-  "importSourceOpenStrapBackup": "OpenStrap backup",
+  "importSourceOpenStrapBackup": "Club 1964 backup",
   "@importSourceOpenStrapBackup": {
     "description": "Import report source: a Club 1964 backup file."
   },

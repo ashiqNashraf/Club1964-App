@@ -223,7 +223,7 @@ void main() {
 
       expect(app.backup, [path]);
       expect(app.noop, isEmpty, reason: 'this is the #606 refusal');
-      expect(out.source, contains('OpenStrap backup'));
+      expect(out.source, contains('Club 1964 backup'));
     });
 
     test('a renamed gzipped auto-backup goes to the backup importer',

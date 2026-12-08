@@ -672,7 +672,7 @@ class _DataScreenState extends State<DataScreen> {
                   SetRow(LucideIcons.upload, C.orange,
                       l?.dataImportFile ?? 'Import a file',
                       sub: l?.dataImportFileSub ??
-                          'An OpenStrap backup, a journal CSV, a raw sensor export or a vendor CSV. Days the band already measured are never overwritten',
+                          'An Club 1964 backup, a journal CSV, a raw sensor export or a vendor CSV. Days the band already measured are never overwritten',
                       onTap: _busy ? null : () => _run(() => _import(app))),
                   // Progressive disclosure: two health-store reads, each with
                   // its own consent and its own ceiling, behind one row rather

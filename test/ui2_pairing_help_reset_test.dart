@@ -129,7 +129,7 @@ void main() {
       expect(find.byKey(ValueKey('trouble-link-${kWhoopGen5.id}')), findsOneWidget);
       expect(find.byKey(const ValueKey('trouble-link-discord')), findsOneWidget);
       expect(find.text('Ask on Discord'), findsOneWidget);
-      expect(find.text('The OpenStrap community'), findsOneWidget);
+      expect(find.text('The Club 1964 community'), findsOneWidget);
       expect(find.byType(Dialog), findsNothing);
     });
 

@@ -1,0 +1,209 @@
+// Renders the README screenshots of the Gold Night design.
+//
+// Not part of the test suite (it lives outside test/). Run it with
+//   flutter test tool/screenshots/shots_test.dart --update-goldens
+// and the PNGs land in screenshots/. The club1964-screenshots workflow does
+// this on CI and commits the result.
+
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
+
+import 'package:openstrap_edge/l10n/app_localizations.dart';
+import 'package:openstrap_edge/models/metric.dart';
+import 'package:openstrap_edge/state/app_state.dart';
+import 'package:openstrap_edge/ui2/activity/day_strain.dart';
+import 'package:openstrap_edge/ui2/screens/screens.dart';
+import 'package:openstrap_edge/ui2/ui2.dart';
+
+Future<void> _loadFonts() async {
+  final manifest =
+      jsonDecode(await rootBundle.loadString('FontManifest.json')) as List;
+  for (final entry in manifest.cast<Map<String, dynamic>>()) {
+    final loader = FontLoader(entry['family'] as String);
+    for (final font in (entry['fonts'] as List).cast<Map<String, dynamic>>()) {
+      loader.addFont(rootBundle.load(font['asset'] as String));
+    }
+    await loader.load();
+  }
+  final manrope = Directory('assets/fonts/Manrope')
+      .listSync()
+      .whereType<File>()
+      .where((f) => f.path.endsWith('.ttf'));
+  for (final family in const ['Manrope', '.SF Pro Text', 'Roboto']) {
+    final loader = FontLoader(family);
+    for (final f in manrope) {
+      loader.addFont(
+          f.readAsBytes().then((b) => ByteData.sublistView(Uint8List.fromList(b))));
+    }
+    await loader.load();
+  }
+}
+
+Metric _m(num v) => Metric(value: v, confidence: .9, tier: MetricTier.high);
+
+DateTime get _today {
+  final n = DateTime.now();
+  return DateTime(n.year, n.month, n.day);
+}
+
+String _id(DateTime d) =>
+    '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+int _ts(DateTime d) => d.millisecondsSinceEpoch ~/ 1000;
+
+List<ChartPoint> _daily(List<double> v) => [
+      for (var i = 0; i < v.length; i++)
+        (
+          t: _ts(_today
+              .subtract(Duration(days: v.length - 1 - i))
+              .add(const Duration(hours: 12))),
+          v: v[i],
+        ),
+    ];
+
+Map<String, Widget Function()> _screens() {
+  final onset = _today.subtract(const Duration(minutes: 70));
+  final wake = _today.add(const Duration(hours: 6, minutes: 52));
+  final o = _ts(onset);
+  return {
+    'today': () => HomeScreen(
+          data: HomeData(
+            name: 'Ashiq',
+            dayId: _id(_today),
+            recoveryState: 'final',
+            readiness: _m(78),
+            sleepMin: _m(452),
+            sleepNeedMin: _m(470),
+            sleepStages:
+                const SleepStageMin(deep: 92, rem: 108, light: 228, awake: 24),
+            strain: _m(11.4),
+            strainTarget: const {'value': 12, 'low': 10, 'high': 14},
+            rhr: _m(54),
+            hrv: _m(71),
+            steps: _m(8420),
+            calories: _m(640),
+            caloriesTotal: _m(2310),
+            resp: _m(15.2),
+            spo2: _m(97),
+          ),
+        ),
+    'health': () => HealthScreen(
+          data: HealthData(charts: {
+            'hrv': _daily([
+              for (var i = 0; i < 30; i++) 62.0 + (i % 7) * 2.5 - (i % 3) * 1.5
+            ]),
+            'rhr': _daily([for (var i = 0; i < 30; i++) 53.0 + (i % 5) * .8]),
+          }),
+        ),
+    'sleep': () => SleepDetail(
+          data: SleepData(
+            day: _id(_today),
+            night: {
+              'duration_min': 452,
+              'in_bed_min': 482,
+              'efficiency': .94,
+              'onset_ts': o,
+              'wake_ts': _ts(wake),
+              'hypnogram': [
+                {'t': o, 'stage': 'light'},
+                {'t': o + 1500, 'stage': 'deep'},
+                {'t': o + 4200, 'stage': 'light'},
+                {'t': o + 6600, 'stage': 'rem'},
+                {'t': o + 8400, 'stage': 'light'},
+                {'t': o + 10800, 'stage': 'deep'},
+                {'t': o + 12600, 'stage': 'awake'},
+                {'t': o + 13200, 'stage': 'light'},
+                {'t': o + 16800, 'stage': 'rem'},
+                {'t': o + 19800, 'stage': 'light'},
+                {'t': o + 23400, 'stage': 'rem'},
+                {'t': _ts(wake), 'stage': 'awake'},
+              ],
+            },
+            timeline: {
+              'hr': [
+                for (var i = 0; i <= 28; i++)
+                  {'t': o + i * 960, 'v': 58 - (i < 14 ? i * .6 : (28 - i) * .4)},
+              ],
+              'resp': [
+                {'t': o + 14400, 'v': 15.2},
+              ],
+            },
+          ),
+        ),
+    'heart-rate': () => MetricDetail(
+          'rhr',
+          data: MetricData(
+            daysAvailable: 30,
+            series: _daily([
+              for (var i = 0; i < 30; i++) 52.0 + (i % 6) * .9 - (i % 4) * .5
+            ]),
+          ),
+        ),
+    'strain': () => DayStrainDetail(
+          data: DayStrainData(
+            day: _today,
+            curve: [
+              for (var m = 0; m < 1440; m++)
+                m > 400 && m < 1200 ? ((m - 400) / 70).clamp(0.0, 11.4).toDouble() : null,
+            ],
+            strain: 11.4,
+            zoneMin: const [184, 72, 31, 12, 3],
+            maxHrUsed: 188,
+            peakHr: 164,
+            wornMin: 1290,
+            coveragePct: 96,
+          ),
+        ),
+  };
+}
+
+void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await _loadFonts();
+  });
+
+  for (final e in _screens().entries) {
+    testWidgets('screenshot ${e.key}', (t) async {
+      t.view.physicalSize = const Size(390 * 3, 844 * 3);
+      t.view.devicePixelRatio = 3;
+      addTearDown(t.view.reset);
+      final app = AppState.forTesting();
+      addTearDown(app.dispose);
+      const key = ValueKey('shot');
+      await t.pumpWidget(RepaintBoundary(
+        key: key,
+        child: ChangeNotifierProvider<AppState>.value(
+          value: app,
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            locale: const Locale('en'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            theme: buildTheme(Brightness.dark),
+            darkTheme: buildTheme(Brightness.dark),
+            themeMode: ThemeMode.dark,
+            builder: (c, child) => MediaQuery(
+              data: MediaQuery.of(c).copyWith(
+                padding: const EdgeInsets.only(top: 47, bottom: 34),
+                viewPadding: const EdgeInsets.only(top: 47, bottom: 34),
+              ),
+              child: child!,
+            ),
+            home: e.value(),
+          ),
+        ),
+      ));
+      await t.pumpAndSettle();
+      await expectLater(
+        find.byKey(key),
+        matchesGoldenFile('../../screenshots/${e.key}.png'),
+      );
+    });
+  }
+}

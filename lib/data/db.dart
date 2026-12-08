@@ -12882,7 +12882,7 @@ class LocalDb {
       if (inflated == null ||
           await sniffFile(inflated) != ImportContainer.sqlite) {
         throw const ImportFormatException(
-          'That file unpacked to something that is not an OpenStrap database.',
+          'That file unpacked to something that is not an Club 1964 database.',
         );
       }
       return await _restoreFromDbFile(inflated, progress);

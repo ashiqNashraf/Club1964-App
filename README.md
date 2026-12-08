@@ -1,126 +1,81 @@
-> **Club 1964** is a personal, modified build of [OpenStrap Edge](https://github.com/OpenStrap/edge), renamed and re-themed ("Gold Night": navy surfaces, gold titles, new icon). It is not an official OpenStrap release and is not endorsed by OpenStrap or WHOOP. Licensed under AGPL-3.0 like the original; the changes are in this repository's `club1964` branch.
+<p align="center">
+  <img src="assets/images/icon.png" width="140" alt="Club 1964 logo">
+</p>
 
-> [!WARNING]
-> **WHOOP users: do not reconnect to the official WHOOP app.**
->
-> If you use OpenStrap or another open-source app, or plan to switch to one later,
-> do not connect your band to the WHOOP app again. It can install firmware updates
-> automatically.
-> Uninstall or disable the WHOOP app to prevent it from updating your band.
->
-> Users report blocked data access on WHOOP 5.0 / MG firmware **50.43.1.0** and
-> **50.43.2.0**. Bluetooth may still connect while history or live data is withheld.
-> OpenStrap cannot issue the WHOOP-signed membership token needed to unlock an
-> affected band. See [firmware compatibility](#whoop-firmware-compatibility)
-> for the evidence and its limits.
+<h1 align="center">Zoop by Club 1964</h1>
 
-<img width="1774" height="887" alt="OpenStrap Edge" src="https://github.com/user-attachments/assets/66653a25-ac97-4f8c-8be1-6c9fceeaf08b" />
+<p align="center">
+  A private health app for your WHOOP band on iPhone.<br>
+  No subscription. No account. Your data stays on your phone.
+</p>
 
-A health app for your wearables. No subscription, no fees, private by default.
+<p align="center">
+  <a href="https://github.com/ashiqNashraf/Club1964-App/releases/tag/club1964-latest"><img src="https://img.shields.io/badge/iPhone-Download%20IPA-E8B84B?style=for-the-badge&logo=apple&logoColor=050A33&labelColor=F4F1EA" alt="Download for iPhone"></a>
+</p>
 
-<a href="https://trendshift.io/repositories/51733?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-51733" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/51733" alt="OpenStrap%2Fedge | Trendshift" width="250" height="55"/></a>
-
-[![Download for Android](https://img.shields.io/badge/Android-Download%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/OpenStrap/edge/releases/latest)
-[![Download on TestFlight](https://img.shields.io/badge/iOS-TestFlight-0D96F6?style=for-the-badge&logo=apple&logoColor=white)](https://testflight.apple.com/join/2BVSwq65)
-
-As featured in [Hackaday](https://hackaday.com/2026/07/15/making-a-locked-down-wearable-work-without-a-subscription/) and [Adafruit](https://blog.adafruit.com/2026/07/15/openstrap-edge-makes-a-whoop-4-0-band-useful-without-a-subscription/).
-
-| <img src="screenshots/today.png" width="160" alt="Today"> | <img src="screenshots/health.png" width="160" alt="Health"> | <img src="screenshots/sleep.png" width="160" alt="Sleep"> | <img src="screenshots/heart-rate.png" width="160" alt="Resting heart rate"> | <img src="screenshots/workout.png" width="160" alt="Workout"> |
+| <img src="screenshots/today.png" width="170" alt="Today"> | <img src="screenshots/sleep.png" width="170" alt="Sleep"> | <img src="screenshots/health.png" width="170" alt="Health"> | <img src="screenshots/heart-rate.png" width="170" alt="Resting heart rate"> | <img src="screenshots/strain.png" width="170" alt="Strain"> |
 |:--:|:--:|:--:|:--:|:--:|
-| Today | Health | Sleep | Heart rate | Workout |
+| Today | Sleep | Health | Heart rate | Strain |
 
-## Devices
+## Gold Night design
 
-**Supported:** WHOOP 4.0, 5.0, MG, subject to the [firmware restrictions below](#whoop-firmware-compatibility).
+Deep navy screens, gold headings and the Club 1964 logo. Dark mode is the default;
+light mode is still in Settings. Home-screen and lock-screen widgets use the same colours.
 
-**Being built:** Oura Ring, Garmin, Pebble, Colmi, Ultrahuman, Mi Band and more.
+## What it does
 
-Full feature list: [docs/FEATURES.md](docs/FEATURES.md).
+- **Bands:** WHOOP 4.0, 5.0 and MG over Bluetooth, plus any standard Bluetooth heart-rate strap for workouts.
+- **Recovery and sleep:** recovery score, sleep stages (deep, REM, light, awake), sleep need, HRV, resting heart rate, respiratory rate.
+- **Strain and activity:** day strain, heart-rate zones, workouts with GPS routes, steps and calories.
+- **Apple Health:** writes sleep stages, heart rate, HRV, resting heart rate, respiratory rate, active energy and workouts.
+- **AI Coach:** ask questions about your own data. Agents can look things up in your history.
+- **Widgets:** recovery, sleep, overnight, vitals and battery widgets, plus Live Activities.
 
-## WHOOP firmware compatibility
+Everything is calculated on the phone.
 
-Research checked on **November 9, 2026**. These are community observations, not a
-complete list of affected firmware versions.
+## Install on iPhone
 
-| Device / firmware | Evidence |
-|---|---|
-| WHOOP 5.0, **50.43.1.0** | A [November 7 OpenStrap report](https://github.com/OpenStrap/edge/issues/673) describes successful Bluetooth connections and command replies, but no history or live HR. Data resumed after the official app installed a WHOOP-signed membership token. |
-| WHOOP 5.0 / MG, **50.43.2.0** | A [November 3 NOOP report](https://github.com/ryanbr/noop/issues/2890#issuecomment-6614654919) describes history stopping after the update while live HR and beat timing still worked. This is a reported sync failure; its token-related cause has not been established. |
-| WHOOP MG, **50.42.1.0** | A [November 1 report](https://github.com/ryanbr/noop/issues/2890) records certificate commands and a 45-day certificate counter. It does not establish when enforcement began. |
-| WHOOP 4.0 | These reports do not establish that the same signed-token restriction affects 4.0. Avoid reconnecting it to the official app too if you want to preserve open-source compatibility. |
+1. Download **Club1964-unsigned.ipa** from the [latest release](https://github.com/ashiqNashraf/Club1964-App/releases/tag/club1964-latest).
+2. Install it with [Sideloadly](https://sideloadly.io) or [AltStore](https://altstore.io) using your Apple ID.
+3. On the iPhone: **Settings → General → VPN & Device Management**, then trust your Apple ID.
+4. Open the app, allow Bluetooth and pair your band.
 
-The 50.43.1.0 report describes a device-bound token signed by WHOOP using ES256,
-a public/private-key signature scheme. The band checks WHOOP's signature;
-creating your own key pair cannot produce a token it will accept. The reported
-failure occurs after Bluetooth connects, when the band withholds sensor data.
-The reporter's token lasted about 45 days, but what happens at expiry or when
-membership ends remains unverified. OpenStrap cannot mint or renew these tokens.
+With a free Apple ID the app must be re-signed every 7 days.
 
-**Release timing:** [users reported receiving 50.43.1.0 on October 19,
-2026](https://www.reddit.com/r/whoop/comments/1xa1r58/firmware_update_available_504310/).
-[WHOOP's release-notes page](https://support.whoop.com/s/article/WHOOP-5-0-MG-Firmware-Release-Notes?language=en_US)
-is dated October 26, 2026 and lists 50.43.2.0 as current. WHOOP says updates are
-automatic and phased, but provides no release date for each version or mention
-of this restriction. **The exact rollout start and first enforcing version are
-unknown.** October 19 establishes that 50.43.1.0 was available by then; October 26
-is the page date, not a confirmed firmware release date.
+## Apple Health
 
-If your band has already updated, the version alone does not prove it is locked.
-If you plan to switch to OpenStrap later, keep your band off the official WHOOP
-app in the meantime. We are working on a solution, but no fix is available yet.
-These reports do not establish a reliable downgrade.
+In the app go to **Settings → Apple Health**, turn on **Write to Apple Health**, allow every
+category, then tap **Sync now**. iOS only lets apps write health data while the phone is
+unlocked, so new data appears the next time you open the phone.
 
-## Support
+## AI Coach
 
-OpenStrap has no company, no subscription and no paywall behind it. If it's useful to
-you, a tip helps keep it going.
+The coach is off until you pick a provider in **Settings → Coach**:
 
-**Bitcoin**
+- **OpenRouter** or **ChatGPT** sign-in (easiest)
+- any **OpenAI-compatible** provider with your own key and model
+- **Ollama / LM Studio** on your own computer (use its network IP and allow Local Network)
+- **Apple on-device** model: chat only, no agents
 
-```
-bc1qvtcch38dcwp967ar764uu6eetw7tf907844wfq
-```
+Agents need a model that supports tool calling.
 
-**EVM** (Ethereum, Base, Arbitrum, Optimism, Polygon)
+## WHOOP firmware warning
 
-```
-0x8310C89393366b7eBCD47ABa82e1dfB5ECeFFbD9
-```
-
-## Community
-
-[Discord](https://discord.gg/dUXds5MWkd) · [Reddit](https://www.reddit.com/r/OpenStrap/)
-
-## Guides
-
-- [Development: build and run from source](docs/DEVELOPMENT.md)
-- [Features](docs/FEATURES.md)
-- [iOS installation](guides/IOS_INSTALLATION.md)
-- [iOS sideload](guides/IOS_SIDELOAD.md)
-- [iOS Shortcuts](guides/IOS_SHORTCUTS.md)
-- [Apple Watch setup](guides/WATCH_SETUP.md)
-- [AI coach](guides/AI_COACH.md)
-- [Tasker integration](guides/TASKER_INTEGRATION.md)
-- [Buzz meanings](guides/BUZZ_MEANINGS.md)
-- [Writing a device adapter](docs/ADAPTERS.md)
-
-## Contributing
-
-Bug reports from real devices are the most useful thing you can send. PRs are welcome;
-read [CONTRIBUTING.md](CONTRIBUTING.md) first, which covers which repo a change belongs
-in. Security issues go through
-[SECURITY.md](SECURITY.md).
+Do not reconnect your band to the official WHOOP app. It can install firmware updates
+automatically, and reports on WHOOP 5.0 / MG firmware **50.43.1.0** and **50.43.2.0**
+describe blocked data access for third-party apps.
 
 ## Privacy
 
-Everything stays on your phone unless you opt in. Details in [PRIVACY.md](PRIVACY.md).
+Nothing leaves your phone unless you turn on a feature that needs it, such as Apple Health
+export or an AI Coach provider. Details in [PRIVACY.md](PRIVACY.md).
 
 ## Disclaimer
 
-OpenStrap is independent and not affiliated with or endorsed by WHOOP, Oura, Garmin or
-any device maker. Product names are trademarks of their owners and are used only to
-describe compatibility.
+Not a medical device. Not affiliated with or endorsed by WHOOP or any device maker.
+Product names are trademarks of their owners and are used only to describe compatibility.
 
 ## License
 
-AGPL-3.0. See [LICENSE](LICENSE). The OpenStrap name and logo: [TRADEMARKS.md](TRADEMARKS.md).
+AGPL-3.0, see [LICENSE](LICENSE). This is a modified version of open-source software;
+the original copyright and attribution notices are kept in [NOTICE](NOTICE).

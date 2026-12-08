@@ -482,7 +482,7 @@ Future<ImportOutcome> runImport(
       final partial = app.lastImportPartial;
       if (partial != null) fileErrors.add('${nameOf(p)}: $partial');
       if (ownDb.contains(p)) {
-        final s = l?.importSourceOpenStrapBackup ?? 'OpenStrap backup';
+        final s = l?.importSourceOpenStrapBackup ?? 'Club 1964 backup';
         if (!sources.contains(s)) sources.add(s);
       } else {
         final s = l?.importSourceEncryptedBackup ?? 'Encrypted backup';
@@ -803,7 +803,7 @@ class WelcomeView extends StatelessWidget {
               // the same rolling baselines. What IS true is the half that
               // protects data: no import overwrites a day this band measured.
               l?.welcomeImportFooterNote ??
-                  'A sensor export, an OpenStrap backup or a vendor CSV. Imported days count toward your usual range, and never overwrite a day the band measured.',
+                  'A sensor export, an Club 1964 backup or a vendor CSV. Imported days count toward your usual range, and never overwrite a day the band measured.',
               style: F.cap.copyWith(color: p.ink3),
             ),
             if (busy) ...[

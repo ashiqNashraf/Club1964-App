@@ -1205,7 +1205,7 @@ class ProfileHomeView extends StatelessWidget {
                   SetRow.brand(brandGlyph('assets/icons/reddit.svg'), C.orange,
                       l?.profileRedditTitle ?? 'Reddit',
                       sub: l?.profileRedditSub ??
-                          'Join r/OpenStrap — post your achievements, '
+                          'Join Reddit — post your achievements, '
                               'questions, anything',
                       external: true,
                       onTap: () => open3rdPartyLink(kRedditUrl)),
