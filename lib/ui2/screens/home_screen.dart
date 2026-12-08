@@ -3148,7 +3148,8 @@ class _HomeScreenState extends State<HomeScreen> with RevisionReload {
         const SizedBox(height: S.x3),
         const _RecoveryStallCard(),
         const DetectedActivitiesCard(),
-        const CommunityNudge(),
+        // Club 1964: no Discord / sponsor asks on Today. They pointed at the
+        // upstream project's community and donations, not this build's.
 
         // ── the rollup was withheld, not absent ──
         if (stale != null) ...[const SizedBox(height: S.x3), stale],

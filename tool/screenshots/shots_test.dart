@@ -73,7 +73,6 @@ Map<String, Widget Function()> _screens() {
   return {
     'today': () => HomeScreen(
           data: HomeData(
-            name: 'Ashiq',
             dayId: _id(_today),
             recoveryState: 'final',
             readiness: _m(78),
@@ -195,7 +194,7 @@ void main() {
               ),
               child: child!,
             ),
-            home: e.value(),
+            home: Scaffold(body: e.value()),
           ),
         ),
       ));
