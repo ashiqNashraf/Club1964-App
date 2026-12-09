@@ -26,10 +26,11 @@ void main() {
 
   test('time left waits for movement, then extrapolates the rate', () {
     final t0 = DateTime(2026, 12, 9, 8);
-    expect(syncEta(.1, t0, .11, t0.add(const Duration(minutes: 1))), isNull);
+    expect(syncEtaSeconds(.1, t0, .11, t0.add(const Duration(minutes: 1))),
+        isNull);
     // 20 % in 2 minutes → 60 % to go takes 6 minutes.
-    expect(syncEta(.2, t0, .4, t0.add(const Duration(minutes: 2))),
-        const Duration(minutes: 6));
+    expect(syncEtaSeconds(.2, t0, .4, t0.add(const Duration(minutes: 2))),
+        360);
   });
 
   test('vital status: usual within 1, watch to 2, out beyond', () {

@@ -97,14 +97,14 @@ double? syncFraction(int? oldestSec, int? newestSec, DateTime? lastRecordAt) {
   return (have / span).clamp(0.0, 1.0);
 }
 
-/// Time left at the rate seen so far: from [f0] at [t0] to [f] at [now].
+/// Seconds left at the rate seen so far: from [f0] at [t0] to [f] at [now].
 /// Null until enough has moved to say (2 % of the window).
-Duration? syncEta(double f0, DateTime t0, double f, DateTime now) {
+int? syncEtaSeconds(double f0, DateTime t0, double f, DateTime now) {
   final moved = f - f0;
   if (moved < 0.02) return null;
   final elapsed = now.difference(t0).inMilliseconds;
   if (elapsed <= 0) return null;
-  return Duration(milliseconds: (elapsed * (1 - f) / moved).round());
+  return (elapsed * (1 - f) / moved / 1000).round();
 }
 
 /// The band's battery bands, as the owner asked for them: green above half,
@@ -223,7 +223,7 @@ class _BandStatusCardState extends State<BandStatusCard> {
       if (f != null) {
         final now = DateTime.now();
         final start = _syncStart ??= (f, now);
-        final eta = syncEta(start.$1, start.$2, f, now);
+        final eta = syncEtaSeconds(start.$1, start.$2, f, now);
         progress = f;
         final pctText = '${(f * 100).round()}%';
         progressText = eta == null
@@ -346,8 +346,8 @@ class _BandStatusCardState extends State<BandStatusCard> {
   }
 }
 
-String _etaText(Duration d, AppLocalizations? l) {
-  final m = d.inMinutes;
+String _etaText(int seconds, AppLocalizations? l) {
+  final m = seconds ~/ 60;
   if (m < 1) return l?.homeBandSyncEtaUnderMinute ?? 'under a minute left';
   if (m < 60) return l?.homeBandSyncEtaMinutes(m) ?? 'about $m min left';
   final h = (m / 60).round();
