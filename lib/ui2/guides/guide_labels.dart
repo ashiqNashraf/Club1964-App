@@ -120,7 +120,7 @@ enum ScreenLabel implements GuideText {
         ScreenLabel.coachLmStudio => 'LM Studio',
         ScreenLabel.coachChatGpt => 'ChatGPT',
         ScreenLabel.coachOpenAi => 'OpenAI',
-        ScreenLabel.coachAnthropic => 'Anthropic',
+        ScreenLabel.coachAnthropic => 'Claude (Anthropic)',
         ScreenLabel.coachOpenRouter => 'OpenRouter',
         ScreenLabel.coachApiKeyLabel => l.coachApiKeyLabel,
         ScreenLabel.coachApiKeyLocalLabel => l.coachApiKeyLocalLabel,

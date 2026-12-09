@@ -19768,5 +19768,65 @@
   "activityDistanceSaveFailed": "Could not save the distance.",
   "@activityDistanceSaveFailed": {
     "description": "Snackbar on a finished treadmill ruck when the distance the user typed could not be written; the number on screen is left as it was"
+  },
+  "homeBandNotPaired": "No band paired",
+  "@homeBandNotPaired": {
+    "description": "Today band card: no band is paired yet"
+  },
+  "homeBandSyncing": "Syncing",
+  "@homeBandSyncing": {
+    "description": "Today band card: records are arriving from the band right now"
+  },
+  "homeBandConnected": "Connected",
+  "@homeBandConnected": {
+    "description": "Today band card: the band is connected"
+  },
+  "homeBandConnecting": "Connecting",
+  "@homeBandConnecting": {
+    "description": "Today band card: the app is scanning for or connecting to the band"
+  },
+  "homeBandOffline": "Not connected",
+  "@homeBandOffline": {
+    "description": "Today band card: the band is not connected right now"
+  },
+  "homeBandOnWrist": "On wrist",
+  "@homeBandOnWrist": {
+    "description": "Today band card: the band reports it is being worn"
+  },
+  "homeBandOffWrist": "Off wrist",
+  "@homeBandOffWrist": {
+    "description": "Today band card: the band reports it is not being worn"
+  },
+  "homeBandCharging": "Charging",
+  "@homeBandCharging": {
+    "description": "Today band card: the band is on its charger"
+  },
+  "homeBandChargeNow": "Charge now",
+  "@homeBandChargeNow": {
+    "description": "Today band card: battery under 20 percent, a prompt to charge it"
+  },
+  "homeBandOpenDetails": "Band details",
+  "@homeBandOpenDetails": {
+    "description": "Screen-reader label for the Today band card, which opens the band details"
+  },
+  "profileGroupYourBand": "Your band",
+  "@profileGroupYourBand": {
+    "description": "Profile group holding the band details, band settings and pairing"
+  },
+  "profilePairNewBand": "Pair a band",
+  "@profilePairNewBand": {
+    "description": "Profile row that opens band pairing"
+  },
+  "profilePairNewBandSub": "Connect a new band or re-pair this one",
+  "@profilePairNewBandSub": {
+    "description": "Subtitle of the Pair a band row"
+  },
+  "profileGroupAiAgent": "AI agent",
+  "@profileGroupAiAgent": {
+    "description": "Profile group holding the AI coach setup"
+  },
+  "profileAiAgentSub": "Claude, ChatGPT or a local model — your own key",
+  "@profileAiAgentSub": {
+    "description": "Subtitle of the AI coach row in Profile"
   }
 }

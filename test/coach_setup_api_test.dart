@@ -98,8 +98,8 @@ void main() {
     for (final entry in {
       'Ollama': CoachApi.chatCompletions,
       'LM Studio': CoachApi.chatCompletions,
+      'Claude (Anthropic)': CoachApi.chatCompletions,
       'OpenAI': CoachApi.responses,
-      'Anthropic': CoachApi.chatCompletions,
       'OpenRouter': CoachApi.chatCompletions,
     }.entries) {
       await _chooseApi(

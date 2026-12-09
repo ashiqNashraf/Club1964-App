@@ -935,8 +935,10 @@ List<_Preset> _presets(BuildContext c) {
   return <_Preset>[
     _Preset('Ollama', local, 'http://localhost:11434/v1', local: true),
     _Preset('LM Studio', local, 'http://localhost:1234/v1', local: true),
+    // Club 1964: Claude first among the cloud providers.
+    _Preset('Claude (Anthropic)', 'api.anthropic.com',
+        'https://api.anthropic.com/v1'),
     _Preset('OpenAI', 'api.openai.com', 'https://api.openai.com/v1'),
-    _Preset('Anthropic', 'api.anthropic.com', 'https://api.anthropic.com/v1'),
     _Preset('OpenRouter', 'openrouter.ai', 'https://openrouter.ai/api/v1'),
   ];
 }

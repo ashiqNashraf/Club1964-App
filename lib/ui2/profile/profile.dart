@@ -29,6 +29,7 @@ import '../skeleton/guide_plot.dart' show GuideDecoration;
 import '../ui2.dart';
 import '../guides/guide_catalogue.dart' show bandGenerationOf;
 import '../guides/help_screen.dart' show HelpScreen;
+import '../screens/coach.dart' show CoachSetup;
 import '../screens/home_screen.dart' show deviceBatteryOf;
 import 'devices.dart';
 import 'settings.dart';
@@ -1080,6 +1081,8 @@ class _ProfileHomeState extends State<ProfileHome> {
           version: _version,
           hasBand: c.select<AppState, bool>((a) => a.isPaired),
           onDevices: () => _open(c, const MyDevices()),
+          onPair: () => _open(c, const RePair()),
+          onAi: () => _open(c, const CoachSetup()),
           onSection: (sec) => _open(c, MoreSettings(section: sec)),
           onEdit: () => _open(c, const EditProfile()),
           onVersionTap: () => _tapVersion(c),
@@ -1098,7 +1101,7 @@ class ProfileHomeView extends StatelessWidget {
   /// A band is paired. Without one, Device settings holds only Android's
   /// background-sync rows, so on iOS the row is not drawn at all.
   final bool hasBand;
-  final VoidCallback? onDevices, onEdit, onHelp, onVersionTap;
+  final VoidCallback? onDevices, onEdit, onHelp, onVersionTap, onPair, onAi;
   final ValueChanged<SettingsSection>? onSection;
 
   const ProfileHomeView(
@@ -1107,6 +1110,8 @@ class ProfileHomeView extends StatelessWidget {
       this.version = '',
       this.hasBand = true,
       this.onDevices,
+      this.onPair,
+      this.onAi,
       this.onSection,
       this.onEdit,
       this.onHelp,
@@ -1131,7 +1136,9 @@ class ProfileHomeView extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(S.x4, 0, S.x4, S.x10),
               children: [
                 const SizedBox(height: S.x4),
-                settingsGroup(c, l?.profileTitle ?? 'Profile', [
+                // Club 1964: the band first — details and battery, its
+                // settings and pairing — then the AI agent, then the rest.
+                settingsGroup(c, l?.profileGroupYourBand ?? 'Your band', [
                   // The band's battery rides the devices row: Profile is
                   // where "is my band all right?" is asked from every tab.
                   Builder(builder: (c) {
@@ -1148,18 +1155,9 @@ class ProfileHomeView extends StatelessWidget {
                         ].join(' · '),
                         onTap: onDevices);
                   }),
-                  SetRow(LucideIcons.userPen, C.purple,
-                      l?.profileEditProfile ?? 'Edit profile',
-                      sub: l?.profileEditProfileSub ??
-                          'Sex, age, height, weight',
-                      onTap: onEdit),
-                ]),
-                // One page each; the old single Settings page, split. Language
-                // and Connected apps live in App settings now.
-                settingsGroup(c, l?.profileSettingsRow ?? 'Settings', [
                   // Always shown: Heart rate alert (any HR sensor) lives in
                   // this section even without a paired band.
-                  SetRow(LucideIcons.watch, C.blue,
+                  SetRow(LucideIcons.settings2, C.blue,
                         settingsSectionTitle(c, SettingsSection.band),
                         sub: hasBand
                             ? (l?.profileSettingsDeviceSub ??
@@ -1170,6 +1168,29 @@ class ProfileHomeView extends StatelessWidget {
                                 : (l?.settingsHrAlertRowTitle ??
                                     'Heart rate alert')),
                         onTap: () => onSection?.call(SettingsSection.band)),
+                  SetRow(LucideIcons.bluetooth, C.indigo,
+                      l?.profilePairNewBand ?? 'Pair a band',
+                      sub: l?.profilePairNewBandSub ??
+                          'Connect a new band or re-pair this one',
+                      onTap: onPair),
+                ]),
+                settingsGroup(c, l?.profileGroupAiAgent ?? 'AI agent', [
+                  SetRow(LucideIcons.sparkles, C.gold,
+                      l?.profileAiCoach ?? 'AI coach',
+                      sub: l?.profileAiAgentSub ??
+                          'Claude, ChatGPT or a local model — your own key',
+                      onTap: onAi),
+                ]),
+                settingsGroup(c, l?.profileTitle ?? 'Profile', [
+                  SetRow(LucideIcons.userPen, C.purple,
+                      l?.profileEditProfile ?? 'Edit profile',
+                      sub: l?.profileEditProfileSub ??
+                          'Sex, age, height, weight',
+                      onTap: onEdit),
+                ]),
+                // One page each; the old single Settings page, split. Language
+                // and Connected apps live in App settings now.
+                settingsGroup(c, l?.profileSettingsRow ?? 'Settings', [
                   SetRow(LucideIcons.smartphone, C.indigo,
                       settingsSectionTitle(c, SettingsSection.app),
                       sub: l?.profileSettingsAppSub ??
@@ -1193,36 +1214,6 @@ class ProfileHomeView extends StatelessWidget {
                       sub: l?.settingsTaskerShortcutsRowTitle ??
                           'Tasker and Shortcuts',
                       onTap: () => onSection?.call(SettingsSection.advanced)),
-                ]),
-                settingsGroup(c, l?.profileCommunityGroup ?? 'Community', [
-                  SetRow.brand(brandGlyph('assets/icons/github.svg'), C.n500,
-                      l?.profileGithubTitle ?? 'GitHub',
-                      sub: l?.profileGithubSub ??
-                          'Please star and show your support — it helps '
-                              'the project grow',
-                      external: true,
-                      onTap: () => open3rdPartyLink(kGithubUrl)),
-                  SetRow.brand(brandGlyph('assets/icons/reddit.svg'), C.orange,
-                      l?.profileRedditTitle ?? 'Reddit',
-                      sub: l?.profileRedditSub ??
-                          'Join Reddit — post your achievements, '
-                              'questions, anything',
-                      external: true,
-                      onTap: () => open3rdPartyLink(kRedditUrl)),
-                  SetRow.brand(brandGlyph('assets/icons/discord.svg'),
-                      C.indigo, l?.profileDiscordTitle ?? 'Discord',
-                      sub: l?.profileDiscordSub ??
-                          'Hang out with other users and the people '
-                              'building this',
-                      external: true,
-                      onTap: () => open3rdPartyLink(kDiscordUrl)),
-                  SetRow(LucideIcons.heartHandshake, C.pink,
-                      l?.profileSponsorTitle ?? 'Sponsor',
-                      sub: l?.profileSponsorSub ??
-                          'This is a free, open-source project — '
-                              'sponsoring keeps it going',
-                      external: true,
-                      onTap: () => open3rdPartyLink(kSponsorUrl)),
                 ]),
                 // Copied from Settings' About group, with Help. Seven taps on
                 // the version still unlock the Developer group (in Advanced).

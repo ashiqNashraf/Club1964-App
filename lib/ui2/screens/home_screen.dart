@@ -78,6 +78,7 @@ import '../profile/wearable_numbers.dart'
     show WearableCells, kHomeWearableRows;
 import '../ui2.dart';
 import '../guides/help_entry.dart';
+import 'band_status_card.dart';
 import 'ai_briefing.dart' show AiBriefingScreen;
 import 'coach.dart';
 import 'detected_activities.dart';
@@ -2856,13 +2857,9 @@ class _HomeScreenState extends State<HomeScreen> with RevisionReload {
         // Shown here TOO: a first run, a failed read and a sync in flight are
         // exactly when "how far are we?" is worth answering, and the header
         // this line normally sits under does not exist on this path.
-        Align(alignment: Alignment.centerLeft, child: syncedThroughLine(c, null, l)),
-        // The battery reading lives on AppState.device, independent of
-        // HomeData — a load failure or first run must not hide it too.
-        if (batteryLine(c) case final battery?) ...[
-          const SizedBox(height: 2),
-          Align(alignment: Alignment.centerLeft, child: battery),
-        ],
+        // The band card reads AppState.device, independent of HomeData — a
+        // load failure or first run must not hide it too.
+        const BandStatusCard(),
         const SizedBox(height: S.x3),
         const _RecoveryStallCard(),
         const DetectedActivitiesCard(),
@@ -2977,7 +2974,7 @@ class _HomeScreenState extends State<HomeScreen> with RevisionReload {
       ...?_bodyWatch(c, d, todayLabel(widget.now)),
       // ── greeting ──
       Padding(
-        padding: const EdgeInsets.only(top: S.x3, bottom: S.x5),
+        padding: const EdgeInsets.only(top: S.x3, bottom: S.x3),
         child: Row(children: [
           Expanded(
             child:
@@ -2996,18 +2993,6 @@ class _HomeScreenState extends State<HomeScreen> with RevisionReload {
               ]),
               const SizedBox(height: 2),
               Text(prettyDay(d.dayId, l), style: F.cap.copyWith(color: p.ink3)),
-              // How far the band's data reaches, always — the question "am I
-              // looking at today, or at last night?" used to be answerable
-              // only by opening Profile > Devices.
-              syncedThroughLine(c, d.dayId, l),
-              // Its own line, not squeezed into the sync line's row: at
-              // accessibility text sizes that row has no slack left, and
-              // `Expanded` would only shrink the sync text into extra wrapped
-              // lines to make room rather than ever actually overflow.
-              if (batteryLine(c) case final battery?) ...[
-                const SizedBox(height: 2),
-                battery,
-              ],
             ]),
           ),
           const SizedBox(width: S.x3),
@@ -3016,6 +3001,11 @@ class _HomeScreenState extends State<HomeScreen> with RevisionReload {
           const ProfileAvatar(accent: C.domHome),
         ]),
       ),
+      // The band, always: which one, connected or not, on the wrist or not,
+      // how far its data reaches ("am I looking at today, or at last
+      // night?") and its battery, coloured by what is left.
+      BandStatusCard(todayId: d.dayId),
+      const SizedBox(height: S.x4),
 
       if (bare) ...[
         const _RecoveryStallCard(),

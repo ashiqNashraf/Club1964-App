@@ -33,7 +33,7 @@ void main() {
         .widgetList<Section>(find.byType(Section))
         .map((s) => s.title)
         .toList();
-    expect(titles, ['Profile', 'Settings', 'Community', 'About']);
+    expect(titles, ['Your band', 'AI agent', 'Profile', 'Settings', 'About']);
     for (final row in ['Device settings', 'App settings', 'Data & storage',
         'Privacy', 'Advanced']) {
       await t.tap(find.text(row));
@@ -54,14 +54,14 @@ void main() {
 
   testWidgets('rows that leave the app end in an up-right arrow', (t) async {
     await _pump(t, const ProfileHomeView(version: '1.0 (1)'));
-    for (final title in ['GitHub', 'Reddit', 'Discord', 'Sponsor',
-        'Notices and licences']) {
+    for (final title in ['Notices and licences']) {
       expect(_row(t, title).external, isTrue, reason: title);
     }
-    for (final title in ['My devices', 'Edit profile', 'Help']) {
+    for (final title in ['My devices', 'Pair a band', 'AI coach',
+        'Edit profile', 'Help']) {
       expect(_row(t, title).external, isFalse, reason: title);
     }
-    expect(find.byIcon(LucideIcons.arrowUpRight), findsNWidgets(5));
+    expect(find.byIcon(LucideIcons.arrowUpRight), findsNWidgets(1));
   });
 
   testWidgets('Data & storage: Re-analyze is on the menu and runs', (t) async {

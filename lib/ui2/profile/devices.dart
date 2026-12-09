@@ -2892,7 +2892,7 @@ class DeviceDetailView extends StatelessWidget {
                                   'Not reported since the last connection')
                               : [
                                   if (s.charging) (l?.devicesCharging ?? 'Charging'),
-                                  ?_timeLeft(forecast, l),
+                                  ?batteryTimeLeft(forecast, l),
                                   ?_chargeHistory(health, l),
                                 ].join(' · '),
                           chevron: false),
@@ -3007,7 +3007,7 @@ class DeviceDetailView extends StatelessWidget {
 /// that only moves in whole points, so it does not support a time of day, and
 /// printing one would claim a precision this cannot carry. "About" is doing
 /// real work in that sentence.
-String? _timeLeft(BatteryForecast? f, AppLocalizations? l) {
+String? batteryTimeLeft(BatteryForecast? f, AppLocalizations? l) {
   final empty = f?.predictedEmptyAt;
   if (empty == null) return null;
   final left = empty.difference(DateTime.now());
