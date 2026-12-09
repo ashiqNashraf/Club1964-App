@@ -51,6 +51,7 @@ const _mustTravel = {
   'ai.journal_done_day', 'last_recovery_notif_day', 'last_stepgoal_day',
   'last_inactivity_ms', 'last_staleness_notified_ms', 'notif_relay_seen',
   'health_auto_import_last_ms', 'health_auto_import_workouts',
+  'health_auto_sync_all', 'health_auto_sync_last_ms',
   'health_import_profile_at', 'health_import_workouts_at',
   'health_workout_import_deleted', 'health_routeless_workout_uuids',
   'phone_steps_healthstore_purged',

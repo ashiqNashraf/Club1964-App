@@ -168,6 +168,8 @@ const Map<String, String> kPrefTypes = {
   'gesture_double_tap': 'string',
   'health_auto_import_last_ms': 'int',
   'health_auto_import_workouts': 'bool',
+  'health_auto_sync_all': 'bool',
+  'health_auto_sync_last_ms': 'int',
   'health_import_profile_at': 'int',
   'health_import_workouts_at': 'int',
   'health_sync': 'bool',
