@@ -2794,12 +2794,20 @@ class _ActivitySummaryState extends State<ActivitySummary> {
                   ),
                     const SizedBox(width: S.x2),
                     // The row rule: the name gives way, the measurement keeps
-                    // its natural width and sits flush at the card edge.
-                    Text(
-                      '${_kg(c, top.loadKg!)} × ${top.reps}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: F.n17.copyWith(color: p.ink)),
+                    // its natural width and sits flush at the card edge. At
+                    // accessibility sizes it scales down instead of running
+                    // off the card — a cut-off measurement is not one.
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                          maxWidth: _bigText(c) ? 160 : double.infinity),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerRight,
+                        child: Text('${_kg(c, top.loadKg!)} × ${top.reps}',
+                            maxLines: 1,
+                            style: F.n17.copyWith(color: p.ink)),
+                      ),
+                    ),
                 ]),
               ),
             ),
@@ -3265,9 +3273,16 @@ class _ActivitySummaryState extends State<ActivitySummary> {
     }
   }
 
+  /// Text at 2x or more: rows that set figures side by side at their natural
+  /// width have to let them shrink or wrap.
+  static bool _bigText(BuildContext c) =>
+      MediaQuery.textScalerOf(c).scale(16) / 16 >= 2;
+
   Widget _setRow(P p, int n, LoggedSet s,
       [String? exerciseKey, int? setIndexInExercise]) {
     final l = AppLocalizations.of(context);
+    final big = _bigText(context);
+    Widget fig(Widget t) => big ? Flexible(child: t) : t;
     return Pressable(
       onTap: () => _editSet(s, n, exerciseKey, setIndexInExercise),
       child: Padding(
@@ -3292,16 +3307,16 @@ class _ActivitySummaryState extends State<ActivitySummary> {
             ),
           ),
           if (s.rpe != null)
-            Text(l?.activitySummaryRpeValue(s.rpe!) ?? 'RPE ${s.rpe}',
-                style: F.cap.copyWith(color: p.ink3)),
+            fig(Text(l?.activitySummaryRpeValue(s.rpe!) ?? 'RPE ${s.rpe}',
+                style: F.cap.copyWith(color: p.ink3))),
           if (s.volume != null) ...[
             const SizedBox(width: S.x3),
-            Text(
+            fig(Text(
               '${grouped(_u?.weightValue(s.volume!) ?? s.volume!)} '
               '${uiText(context, _u?.weightUnit ?? 'kg')}',
               style: F.cap
                   .copyWith(color: p.ink2, fontWeight: FontWeight.w600),
-            ),
+            )),
           ],
           const SizedBox(width: S.x2),
           Icon(LucideIcons.pencil, size: 13, color: p.ink3),

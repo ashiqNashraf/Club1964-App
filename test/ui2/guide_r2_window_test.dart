@@ -127,7 +127,7 @@ void main() { group('the three-card window', () { for (final target in ['A', 'C'
     testWidgets('r2 dim: fades in linearly over 800 ms while placeholders are there at once', (t) async {
       final f = _Page(targetIn: 'C', deferStart: true); await f.pump(t); await f.beginQuiet(t); await t.pump(); await t.pump();
       Future<int> shade() async { final b = _rect(t, _card('B')); final raster = await r2Raster(t, find.byKey(r2Capture));
-        return raster.at((b.right - 16).round(), (b.bottom - 16).round())[1]; } // inside R.lg's rounded corner final fade = GuideDimScope.controllerOf(t.element(find.byType(LiveGuideOverlay)))!;
+        return raster.at((b.right - 16).round(), (b.bottom - 16).round())[1]; } final fade = GuideDimScope.controllerOf(t.element(find.byType(LiveGuideOverlay)))!;
       expect(_overlay(t).paintedShapes.where((s) => s.kind == SkeletonKind.bar), isNotEmpty, reason: 'placeholders at once');
       final samples = <double>[]; final shades = <int>[]; for (var i = 0; i < 4; i++) { samples.add(fade.fade); shades.add(await shade());
         await t.pump(const Duration(milliseconds: 200)); } expect(samples.first, lessThan(.3)); for (var i = 1; i < samples.length; i++) {
