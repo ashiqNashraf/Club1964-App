@@ -9,6 +9,7 @@ import 'package:openstrap_edge/l10n/app_localizations.dart';
 import 'package:openstrap_edge/models/metric.dart';
 import 'package:openstrap_edge/state/prefs.dart';
 import 'package:openstrap_edge/ui2/screens/screens.dart';
+import 'package:openstrap_edge/ui2/screens/today_cards.dart';
 import 'package:openstrap_edge/ui2/ui2.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -83,8 +84,16 @@ void main() {
   testWidgets('mode off is unchanged', (t) async {
     await _pump(t, _data(spo2: _m(97), skin: {'value': .4}), noScores: false);
     expect(find.text('Heart rate'), findsOneWidget);
-    expect(find.text('Respiratory rate'), findsNothing);
-    expect(find.text('Blood oxygen'), findsNothing);
+    // Club 1964: the vitals sit in the Health monitor card, not as glance
+    // tiles — once each, and only there.
+    for (final label in ['Respiratory rate', 'Blood oxygen']) {
+      expect(find.text(label), findsOneWidget, reason: label);
+      expect(
+          find.descendant(
+              of: find.byType(HealthMonitorCard), matching: find.text(label)),
+          findsOneWidget,
+          reason: label);
+    }
   });
 
   // No resting HR, HRV or sleep: the fallback card was about the recovery

@@ -10009,5 +10009,108 @@
     }
   },
   "activityMachineDistanceHint": "С дисплея дорожки, введено вами",
-  "activityDistanceSaveFailed": "Не удалось сохранить расстояние."
+  "activityDistanceSaveFailed": "Не удалось сохранить расстояние.",
+  "homeBandNotPaired": "Браслет не привязан",
+  "homeBandSyncing": "Синхронизация",
+  "homeBandConnected": "Подключён",
+  "homeBandConnecting": "Подключение",
+  "homeBandOffline": "Не подключён",
+  "homeBandOnWrist": "На запястье",
+  "homeBandOffWrist": "Снят с запястья",
+  "homeBandCharging": "Заряжается",
+  "homeBandChargeNow": "Зарядите сейчас",
+  "homeBandOpenDetails": "Сведения о браслете",
+  "profileGroupYourBand": "Ваш браслет",
+  "profilePairNewBand": "Привязать браслет",
+  "profilePairNewBandSub": "Подключить новый браслет или заново привязать этот",
+  "profileGroupAiAgent": "ИИ-агент",
+  "profileAiAgentSub": "Claude, ChatGPT или локальная модель — с вашим ключом",
+  "homeHealthMonitor": "Монитор здоровья",
+  "homeMonitorLearning": "Изучаем ваши обычные значения",
+  "homeMonitorAllUsual": "Всё в вашем обычном диапазоне",
+  "homeMonitorSomeOut": "Вне обычного диапазона: {count}",
+  "homeActivityRings": "Активность",
+  "homeRingsSteps": "Шаги {steps} / {goal}",
+  "homeRingsStrain": "Нагрузка {strain} / {target}",
+  "homeRingsMove": "Движение {kcal} / {goal} ккал цель",
+  "homeOutlookMorning": "Прогноз на день",
+  "homeOutlookEvening": "Сегодня вечером",
+  "homeOutlookEmpty": "Нажмите, чтобы ИИ оценил ваш сон, восстановление и подсказал, что делать сегодня.",
+  "homeShareDayReport": "Поделиться днём в PDF",
+  "homeShareDayReportSub": "Ваши показатели и сводка ИИ, готовые к отправке",
+  "homeBandSyncPct": "Синхронизировано {pct}",
+  "homeBandSyncPctEta": "Синхронизировано {pct} · {eta}",
+  "homeBandSyncEtaUnderMinute": "осталось меньше минуты",
+  "homeBandSyncEtaMinutes": "осталось около {minutes} мин",
+  "homeBandSyncEtaHours": "осталось около {hours} ч",
+  "homeBreatheTitle": "Дыхание",
+  "homeBreatheSub": "Несколько спокойных минут, чтобы успокоиться",
+  "@homeMonitorSomeOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@homeRingsSteps": {
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeRingsStrain": {
+    "placeholders": {
+      "strain": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeRingsMove": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeBandSyncPct": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeBandSyncPctEta": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "eta": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeBandSyncEtaMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@homeBandSyncEtaHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  }
 }

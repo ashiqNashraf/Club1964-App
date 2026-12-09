@@ -1,0 +1,74 @@
+name: club1964-android
+
+# Club 1964: builds the Android APK and puts it on the rolling `club1964-latest` release, next to
+# the iPhone IPA. Started by hand from the Actions tab.
+#
+# Based on the upstream `build.yml` android job, minus what a personal fork does not have: no
+# release keystore (Gradle falls back to the debug key, fine for installing by hand), no Firebase
+# files (the Gradle script skips the Firebase plugins without them), no backend URLs.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: club1964-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          # Same pin as upstream: newer Flutter releases break this codebase.
+          flutter-version: '3.41.6'
+
+      - name: Write .env
+        run: |
+          echo "COMPANION_URL=" > .env
+          echo "BACKEND_URL=" >> .env
+
+      - run: flutter pub get
+
+      # One APK for every phone CPU (arm, arm64, x86_64).
+      - name: Build APK
+        run: flutter build apk --release --target-platform android-arm,android-arm64,android-x64 --dart-define-from-file=.env
+
+      - name: Check name and package
+        run: |
+          aapt2=$(find "$ANDROID_HOME/build-tools" -name aapt2 -type f | sort -V | tail -1)
+          "$aapt2" dump badging build/app/outputs/flutter-apk/app-release.apk | grep -E "^package:|application-label:" | tee "$RUNNER_TEMP/badging.txt"
+          grep -q "name='com.club1964.app'" "$RUNNER_TEMP/badging.txt"
+          grep -q "application-label:'Club 1964'" "$RUNNER_TEMP/badging.txt"
+
+      - name: Name the APK
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk Club1964.apk
+          ls -l Club1964.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: club1964-apk
+          path: Club1964.apk
+
+      - name: Publish to the club1964-latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view club1964-latest -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create club1964-latest -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "Club 1964 (latest build)" --prerelease \
+              --notes "Club 1964, based on OpenStrap Edge (https://github.com/OpenStrap). iPhone: unsigned IPA for Sideloadly or AltStore. Android: Club1964.apk."
+          gh release upload club1964-latest Club1964.apk -R "$GITHUB_REPOSITORY" --clobber

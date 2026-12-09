@@ -10,6 +10,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../l10n/decimal_text.dart' show displayFixed;
 import '../ui2.dart';
 import 'health_screen.dart' show skinTempText;
 import 'home_screen.dart' show HomeData, thousands, unitsOf;
@@ -53,7 +54,7 @@ class HealthMonitorCard extends StatelessWidget {
     add(l?.healthRowHrv ?? 'HRV', d.hrv.value?.toDouble(),
         '${d.hrv.value?.round()} ms', d.baselines?['hrv']);
     add(l?.healthRowRespRate ?? 'Respiratory rate', d.resp.value?.toDouble(),
-        '${d.resp.value?.toStringAsFixed(1)} br/min',
+        '${displayFixed(d.resp.value ?? 0, 1)} br/min',
         d.baselines?['resp_rate']);
     if (d.spo2.value case final v?) {
       add(l?.wearableRowSpo2 ?? 'Blood oxygen', v.toDouble(), '${v.round()}%',
@@ -164,8 +165,8 @@ class ActivityRingsCard extends StatelessWidget {
       rings.add((
         strain / high,
         C.blue,
-        l?.homeRingsStrain(strain.toStringAsFixed(1), high.toStringAsFixed(1)) ??
-            'Strain ${strain.toStringAsFixed(1)} / ${high.toStringAsFixed(1)}',
+        l?.homeRingsStrain(displayFixed(strain, 1), displayFixed(high, 1)) ??
+            'Strain ${displayFixed(strain, 1)} / ${displayFixed(high, 1)}',
       ));
     }
     final kcal = d.calories.value;

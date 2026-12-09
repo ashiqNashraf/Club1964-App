@@ -80,6 +80,7 @@ import '../ui2.dart';
 import '../guides/help_entry.dart';
 import 'band_status_card.dart';
 import 'today_cards.dart';
+import 'calm_breathing.dart' show CalmBreathing;
 import '../../integrations/day_report.dart' show DayReportData, writeDayReport;
 import '../activity/share.dart' show shareOrigin;
 import 'package:share_plus/share_plus.dart' show Share, XFile;
@@ -3156,9 +3157,17 @@ class _HomeScreenState extends State<HomeScreen> with RevisionReload {
                 'Your numbers and the AI summary, ready to send',
             () => _shareDayReport(c, d)),
         const SizedBox(height: S.x3),
-        HealthMonitorCard(d),
-        const SizedBox(height: S.x3),
+        if (isToday) ...[
+          detailLinkRow(c, LucideIcons.wind,
+              l?.homeBreatheTitle ?? 'Breathe',
+              l?.homeBreatheSub ?? 'A few slow minutes to settle',
+              () => go(c, const CalmBreathing())),
+          const SizedBox(height: S.x3),
+        ],
+        // Vitals only already lists these as At a glance tiles.
         if (!VitalsOnlyMode.instance.on) ...[
+          HealthMonitorCard(d),
+          const SizedBox(height: S.x3),
           ActivityRingsCard(d),
           const SizedBox(height: S.x3),
         ],
@@ -3667,11 +3676,11 @@ class _HomeScreenState extends State<HomeScreen> with RevisionReload {
       final m = <(String, String)>[
         if (d.readiness.value case final v?) ('Recovery', '${v.round()}%'),
         if (d.sleepMin.value case final v?) ('Sleep', hm(v)),
-        if (d.strain.value case final v?) ('Strain', v.toStringAsFixed(1)),
+        if (d.strain.value case final v?) ('Strain', displayFixed(v, 1)),
         if (d.rhr.value case final v?) ('Resting heart rate', '${v.round()} bpm'),
         if (d.hrv.value case final v?) ('HRV', '${v.round()} ms'),
         if (d.resp.value case final v?)
-          ('Respiratory rate', '${v.toStringAsFixed(1)} br/min'),
+          ('Respiratory rate', '${displayFixed(v, 1)} br/min'),
         if (d.spo2.value case final v?) ('Blood oxygen', '${v.round()}%'),
         if (d.steps.value case final v?) ('Steps', thousands(v)),
         if (d.calories.value case final v?)

@@ -75,6 +75,38 @@ BandSnapshot? bandSnapshotOf(BuildContext c) {
   }
 }
 
+/// The band's banked-data window (unix seconds) from GET_DATA_RANGE.
+(int?, int?) syncWindowOf(BuildContext c) {
+  try {
+    return c.select<AppState, (int?, int?)>(
+        (a) => (a.device.dataRangeOldest, a.device.dataRangeNewest));
+  } catch (_) {
+    return (null, null);
+  }
+}
+
+/// How much of the band's banked window is already on the phone, 0..1.
+/// Null when the band has not said what it holds, or holds nothing to pull.
+double? syncFraction(int? oldestSec, int? newestSec, DateTime? lastRecordAt) {
+  if (oldestSec == null || newestSec == null || lastRecordAt == null) {
+    return null;
+  }
+  final span = newestSec - oldestSec;
+  if (span <= 0) return null;
+  final have = lastRecordAt.millisecondsSinceEpoch ~/ 1000 - oldestSec;
+  return (have / span).clamp(0.0, 1.0);
+}
+
+/// Time left at the rate seen so far: from [f0] at [t0] to [f] at [now].
+/// Null until enough has moved to say (2 % of the window).
+Duration? syncEta(double f0, DateTime t0, double f, DateTime now) {
+  final moved = f - f0;
+  if (moved < 0.02) return null;
+  final elapsed = now.difference(t0).inMilliseconds;
+  if (elapsed <= 0) return null;
+  return Duration(milliseconds: (elapsed * (1 - f) / moved).round());
+}
+
 /// The band's battery bands, as the owner asked for them: green above half,
 /// gold from a fifth to a half, red below a fifth, blue on the charger.
 Color batteryHue(double pct, bool charging) {
@@ -107,6 +139,9 @@ class BandStatusCard extends StatefulWidget {
 
 class _BandStatusCardState extends State<BandStatusCard> {
   BatteryForecast? _forecast;
+
+  /// Where this sync started, for the time-left estimate.
+  (double, DateTime)? _syncStart;
 
   @override
   void initState() {
@@ -179,6 +214,27 @@ class _BandStatusCardState extends State<BandStatusCard> {
         widget.todayId,
         l,
         widget.snapshot == null && bandRecordTimeUnknownOf(c));
+    // Sync progress: the share of the band's banked window already here.
+    String? progressText;
+    double? progress;
+    if (syncing) {
+      final (oldest, newest) = syncWindowOf(c);
+      final f = syncFraction(oldest, newest, lastDataAtOf(c));
+      if (f != null) {
+        final now = DateTime.now();
+        final start = _syncStart ??= (f, now);
+        final eta = syncEta(start.$1, start.$2, f, now);
+        progress = f;
+        final pctText = '${(f * 100).round()}%';
+        progressText = eta == null
+            ? (l?.homeBandSyncPct(pctText) ?? 'Synced $pctText')
+            : (l?.homeBandSyncPctEta(pctText, _etaText(eta, l)) ??
+                'Synced $pctText · ${_etaText(eta, l)}');
+      }
+    } else {
+      _syncStart = null;
+    }
+
     final sub = [
       synced,
       if (s.wristOn == true) l?.homeBandOnWrist ?? 'On wrist',
@@ -244,6 +300,23 @@ class _BandStatusCardState extends State<BandStatusCard> {
         ]),
         const SizedBox(height: 2),
         Text(sub, style: F.cap.copyWith(color: p.ink3)),
+        if (progress != null) ...[
+          const SizedBox(height: S.x2),
+          ClipRRect(
+            borderRadius: R.rSm,
+            child: LinearProgressIndicator(
+              key: const ValueKey('band-sync-progress'),
+              value: progress,
+              minHeight: 4,
+              backgroundColor: p.track,
+              color: p.on(C.gold),
+            ),
+          ),
+          if (progressText != null) ...[
+            const SizedBox(height: S.x1),
+            Text(progressText, style: F.cap.copyWith(color: p.ink2)),
+          ],
+        ],
       ],
     );
 
@@ -271,4 +344,12 @@ class _BandStatusCardState extends State<BandStatusCard> {
               ]),
     );
   }
+}
+
+String _etaText(Duration d, AppLocalizations? l) {
+  final m = d.inMinutes;
+  if (m < 1) return l?.homeBandSyncEtaUnderMinute ?? 'under a minute left';
+  if (m < 60) return l?.homeBandSyncEtaMinutes(m) ?? 'about $m min left';
+  final h = (m / 60).round();
+  return l?.homeBandSyncEtaHours(h) ?? 'about $h h left';
 }

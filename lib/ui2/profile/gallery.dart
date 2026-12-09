@@ -46,6 +46,8 @@ import '../../compute/findings.dart';
 import '../../models/metric.dart';
 import '../../models/activity_suggestion.dart';
 import '../screens/detected_activities.dart';
+import '../screens/band_status_card.dart' show BandSnapshot, BandStatusCard;
+import '../screens/today_cards.dart' show ActivityRingsCard, HealthMonitorCard;
 import '../guides/help_entry.dart';
 import '../screens/slot_scrub.dart';
 import '../activity/catalogue.dart';
@@ -97,6 +99,19 @@ const _ringsMeasured = HomeData(
       value: 465, unit: 'min', confidence: .8, tier: MetricTier.estimate),
   sleepNeedMin: Metric(
       value: 462, unit: 'min', confidence: .7, tier: MetricTier.estimate),
+);
+
+/// A full day for the Health monitor and Activity rings cards.
+const _todayVitals = HomeData(
+  dayId: '2026-08-16',
+  rhr: Metric(value: 54, confidence: .8, tier: MetricTier.high),
+  hrv: Metric(value: 71, confidence: .8, tier: MetricTier.high),
+  resp: Metric(value: 15.2, confidence: .8, tier: MetricTier.high),
+  spo2: Metric(value: 97, confidence: .8, tier: MetricTier.high),
+  steps: Metric(value: 8420, confidence: .8, tier: MetricTier.high),
+  calories: Metric(value: 640, confidence: .6, tier: MetricTier.estimate),
+  strain: Metric(value: 11.4, confidence: .6, tier: MetricTier.estimate),
+  strainTarget: {'value': 12, 'low': 10, 'high': 14},
 );
 
 /// Recovery three nights into a fourteen-night baseline, and a real night with
@@ -840,6 +855,28 @@ Map<String, Widget> extraCases() => {
       // said about at all.
       'activity_review_empty': const DetectedActivitiesCard(pendingCount: 0),
       'activity_review_pending': const DetectedActivitiesCard(pendingCount: 12),
+      // Club 1964's Today cards: the band (connected, and low on charge), the
+      // vitals monitor and the activity rings.
+      'band_status_connected': const BandStatusCard(
+          snapshot: BandSnapshot(
+              paired: true,
+              generation: 'gen4',
+              connection: 'connected',
+              wristOn: true,
+              batteryPct: 64,
+              charging: false)),
+      'band_status_low': const BandStatusCard(
+          snapshot: BandSnapshot(
+              paired: true,
+              name: 'WHOOP 4A0000000',
+              connection: 'disconnected',
+              wristOn: false,
+              batteryPct: 12,
+              charging: false)),
+      'band_status_unpaired':
+          const BandStatusCard(snapshot: BandSnapshot(paired: false)),
+      'health_monitor': const HealthMonitorCard(_todayVitals),
+      'activity_rings': const ActivityRingsCard(_todayVitals),
       'activity_proposal_nap': ActivityProposalCard(
         suggestion: ActivitySuggestion(id: 'nap-fixture', kind: ActivityKind.nap,
           startTs: 1787157000, endTs: 1787160600, revision: 0,

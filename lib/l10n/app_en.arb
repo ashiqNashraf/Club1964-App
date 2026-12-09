@@ -19909,5 +19909,56 @@
   "homeShareDayReportSub": "Your numbers and the AI summary, ready to send",
   "@homeShareDayReportSub": {
     "description": "Subtitle of the Share the day as a PDF row"
+  },
+  "homeBandSyncPct": "Synced {pct}",
+  "@homeBandSyncPct": {
+    "description": "Band card sync progress, e.g. Synced 42%",
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "homeBandSyncPctEta": "Synced {pct} · {eta}",
+  "@homeBandSyncPctEta": {
+    "description": "Band card sync progress with time left, e.g. Synced 42% \u00b7 about 3 min left",
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "eta": {
+        "type": "String"
+      }
+    }
+  },
+  "homeBandSyncEtaUnderMinute": "under a minute left",
+  "@homeBandSyncEtaUnderMinute": {
+    "description": "Sync time left when under a minute"
+  },
+  "homeBandSyncEtaMinutes": "about {minutes} min left",
+  "@homeBandSyncEtaMinutes": {
+    "description": "Sync time left in minutes",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "homeBandSyncEtaHours": "about {hours} h left",
+  "@homeBandSyncEtaHours": {
+    "description": "Sync time left in hours",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "homeBreatheTitle": "Breathe",
+  "@homeBreatheTitle": {
+    "description": "Today row that opens paced breathing"
+  },
+  "homeBreatheSub": "A few slow minutes to settle",
+  "@homeBreatheSub": {
+    "description": "Subtitle of the Breathe row on Today"
   }
 }

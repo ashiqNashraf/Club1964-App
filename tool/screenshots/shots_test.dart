@@ -16,6 +16,7 @@ import 'package:provider/provider.dart';
 import 'package:openstrap_edge/l10n/app_localizations.dart';
 import 'package:openstrap_edge/models/metric.dart';
 import 'package:openstrap_edge/state/app_state.dart';
+import 'package:openstrap_edge/sync/paired_device.dart';
 import 'package:openstrap_edge/ui2/activity/day_strain.dart';
 import 'package:openstrap_edge/ui2/screens/screens.dart';
 import 'package:openstrap_edge/ui2/ui2.dart';
@@ -74,6 +75,8 @@ Map<String, Widget Function()> _screens() {
   return {
     'today': () => HomeScreen(
           data: HomeData(
+            // A generic name: these images are public.
+            name: 'Alex',
             dayId: _id(_today),
             recoveryState: 'final',
             readiness: _m(78),
@@ -204,6 +207,16 @@ void main() {
       // ignore: invalid_use_of_visible_for_testing_member
       final app = AppState.forTesting();
       addTearDown(app.dispose);
+      if (e.key == 'today') {
+        // A connected band, so the band card shows what a user sees.
+        app.paired = PairedDevice('shot', null, generation: 'gen4');
+        app.device
+          ..generation = 'gen4'
+          ..connection = 'connected'
+          ..wristOn = true
+          ..batteryPct = 78
+          ..charging = false;
+      }
       const key = ValueKey('shot');
       await t.pumpWidget(RepaintBoundary(
         key: key,
