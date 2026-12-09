@@ -134,6 +134,9 @@ const _compactBelow = 360.0;
 /// a hike can offer fit at a size somebody can read.
 const _statCols = 2;
 
+/// The tag every shared workout card carries.
+const kPosterTag = 'Zoop by Club 1964';
+
 class PosterCard extends StatelessWidget {
   final ActivityResult r;
 
@@ -365,10 +368,10 @@ class PosterCard extends StatelessWidget {
         // is the one string on the card that may never be truncated, and a
         // face wider than the one this was measured in is not a reason to
         // print 'OpenStr…'.
-        child: Text('Club 1964',
+        // Club 1964: the story tag the owner asked for, in the app's gold.
+        child: Text(kPosterTag,
             style: F.over.copyWith(
-                color: C.white.withValues(alpha: .72),
-                fontWeight: FontWeight.w700),
+                color: C.gold, fontWeight: FontWeight.w700),
             maxLines: 1),
       );
 

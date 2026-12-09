@@ -43,15 +43,15 @@ class BandSnapshot {
   });
 
   @override
-  bool operator ==(Object o) =>
-      o is BandSnapshot &&
-      o.paired == paired &&
-      o.name == name &&
-      o.generation == generation &&
-      o.connection == connection &&
-      o.wristOn == wristOn &&
-      o.batteryPct == batteryPct &&
-      o.charging == charging;
+  bool operator ==(Object other) =>
+      other is BandSnapshot &&
+      other.paired == paired &&
+      other.name == name &&
+      other.generation == generation &&
+      other.connection == connection &&
+      other.wristOn == wristOn &&
+      other.batteryPct == batteryPct &&
+      other.charging == charging;
 
   @override
   int get hashCode => Object.hash(
@@ -170,7 +170,7 @@ class _BandStatusCardState extends State<BandStatusCard> {
               };
 
     final title = [
-      if (bandModelName(s) ?? s.name case final n?) n,
+      ?(bandModelName(s) ?? s.name),
       statusWord,
     ].join(' · ');
 

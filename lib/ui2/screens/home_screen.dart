@@ -79,6 +79,10 @@ import '../profile/wearable_numbers.dart'
 import '../ui2.dart';
 import '../guides/help_entry.dart';
 import 'band_status_card.dart';
+import 'today_cards.dart';
+import '../../integrations/day_report.dart' show DayReportData, writeDayReport;
+import '../activity/share.dart' show shareOrigin;
+import 'package:share_plus/share_plus.dart' show Share, XFile;
 import 'ai_briefing.dart' show AiBriefingScreen;
 import 'coach.dart';
 import 'detected_activities.dart';
@@ -3141,6 +3145,24 @@ class _HomeScreenState extends State<HomeScreen> with RevisionReload {
         // Club 1964: no Discord / sponsor asks on Today. They pointed at the
         // upstream project's community and donations, not this build's.
 
+        // ── the AI's read of the day, then the vitals and the rings ──
+        if (isToday) ...[
+          _outlookCard(c, d),
+          const SizedBox(height: S.x3),
+        ],
+        detailLinkRow(c, LucideIcons.fileText,
+            l?.homeShareDayReport ?? 'Share the day as a PDF',
+            l?.homeShareDayReportSub ??
+                'Your numbers and the AI summary, ready to send',
+            () => _shareDayReport(c, d)),
+        const SizedBox(height: S.x3),
+        HealthMonitorCard(d),
+        const SizedBox(height: S.x3),
+        if (!VitalsOnlyMode.instance.on) ...[
+          ActivityRingsCard(d),
+          const SizedBox(height: S.x3),
+        ],
+
         // ── the rollup was withheld, not absent ──
         if (stale != null) ...[const SizedBox(height: S.x3), stale],
 
@@ -3627,6 +3649,99 @@ class _HomeScreenState extends State<HomeScreen> with RevisionReload {
             themedRoute<void>((_) => screen, name: screen.runtimeType.toString()));
         if (mounted) reload();
       },
+    );
+  }
+
+  bool _sharingDay = false;
+
+  /// One day's report as a PDF (integrations/day_report.dart), handed to the
+  /// share sheet. Only the readings the day has; the summary is the briefing
+  /// already written, if any.
+  Future<void> _shareDayReport(BuildContext c, HomeData d) async {
+    if (_sharingDay) return;
+    _sharingDay = true;
+    final origin = shareOrigin(c);
+    final messenger = ScaffoldMessenger.of(c);
+    try {
+      final b = _resolveBriefingNow(d).briefing;
+      final m = <(String, String)>[
+        if (d.readiness.value case final v?) ('Recovery', '${v.round()}%'),
+        if (d.sleepMin.value case final v?) ('Sleep', hm(v)),
+        if (d.strain.value case final v?) ('Strain', v.toStringAsFixed(1)),
+        if (d.rhr.value case final v?) ('Resting heart rate', '${v.round()} bpm'),
+        if (d.hrv.value case final v?) ('HRV', '${v.round()} ms'),
+        if (d.resp.value case final v?)
+          ('Respiratory rate', '${v.toStringAsFixed(1)} br/min'),
+        if (d.spo2.value case final v?) ('Blood oxygen', '${v.round()}%'),
+        if (d.steps.value case final v?) ('Steps', thousands(v)),
+        if (d.calories.value case final v?)
+          ('Active energy', '${thousands(v)} kcal'),
+      ];
+      final now = DateTime.now();
+      final day = d.dayId ??
+          '${now.year}-${now.month.toString().padLeft(2, '0')}-'
+              '${now.day.toString().padLeft(2, '0')}';
+      final f = await writeDayReport(DayReportData(
+        day: day,
+        name: d.name,
+        metrics: m,
+        summary: b?.oneLiner,
+        detail: (b?.breakdownMd.trim().isEmpty ?? true) ? null : b!.breakdownMd,
+        generated: now.toIso8601String().substring(0, 16).replaceFirst('T', ' '),
+      ));
+      await Share.shareXFiles([XFile(f.path, mimeType: 'application/pdf')],
+          subject: 'Daily health report $day', sharePositionOrigin: origin);
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text('$e')));
+    } finally {
+      _sharingDay = false;
+    }
+  }
+
+  /// The AI's read of the day, up top where WHOOP and Hume put theirs: the
+  /// cached briefing's one-liner (morning, or the evening recap after 17:00),
+  /// or an invitation to write one. Same screen as the Briefing door.
+  Widget _outlookCard(BuildContext c, HomeData d) {
+    final p = P.of(c);
+    final l = AppLocalizations.of(c);
+    final resolved = _resolveBriefingNow(d);
+    final cached = resolved.briefing;
+    final evening = resolved.period == BriefingPeriod.evening;
+    final body = cached == null
+        ? (l?.homeOutlookEmpty ??
+            'Tap for an AI read of your sleep, recovery and what to do today.')
+        : uiText(c, cached.oneLiner);
+    return Surface(
+      key: const ValueKey('home-daily-outlook'),
+      onTap: () async {
+        final screen = AiBriefingScreen(period: _resolveBriefingNow(d).period);
+        await Navigator.of(c).push(themedRoute<void>((_) => screen,
+            name: screen.runtimeType.toString()));
+        if (mounted) reload();
+      },
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Container(
+          width: 34,
+          height: 34,
+          decoration: BoxDecoration(
+              color: p.wash(C.gold), shape: BoxShape.circle),
+          child: Icon(LucideIcons.sparkles, size: 17, color: p.on(C.gold)),
+        ),
+        const SizedBox(width: S.x3),
+        Expanded(
+          child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                    evening
+                        ? (l?.homeOutlookEvening ?? 'Tonight')
+                        : (l?.homeOutlookMorning ?? 'Daily outlook'),
+                    style: F.head.copyWith(color: p.ink)),
+                const SizedBox(height: S.x1),
+                Text(body, style: F.body.copyWith(color: p.ink2)),
+              ]),
+        ),
+      ]),
     );
   }
 

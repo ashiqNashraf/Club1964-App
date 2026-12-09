@@ -19828,5 +19828,86 @@
   "profileAiAgentSub": "Claude, ChatGPT or a local model — your own key",
   "@profileAiAgentSub": {
     "description": "Subtitle of the AI coach row in Profile"
+  },
+  "homeHealthMonitor": "Health monitor",
+  "@homeHealthMonitor": {
+    "description": "Title of the Today card listing last night's vitals"
+  },
+  "homeMonitorLearning": "Learning your usual",
+  "@homeMonitorLearning": {
+    "description": "Health monitor verdict while no vital has a usual range yet"
+  },
+  "homeMonitorAllUsual": "All in your usual range",
+  "@homeMonitorAllUsual": {
+    "description": "Health monitor verdict when every vital is inside the usual range"
+  },
+  "homeMonitorSomeOut": "Outside your usual range: {count}",
+  "@homeMonitorSomeOut": {
+    "description": "Health monitor verdict with the number of vitals outside the usual range",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeActivityRings": "Activity",
+  "@homeActivityRings": {
+    "description": "Title of the Today activity rings card"
+  },
+  "homeRingsSteps": "Steps {steps} / {goal}",
+  "@homeRingsSteps": {
+    "description": "Activity rings legend: steps against the step goal",
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRingsStrain": "Strain {strain} / {target}",
+  "@homeRingsStrain": {
+    "description": "Activity rings legend: strain against the top of today's target",
+    "placeholders": {
+      "strain": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRingsMove": "Move {kcal} / {goal} kcal goal",
+  "@homeRingsMove": {
+    "description": "Activity rings legend: active energy against the move goal",
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "homeOutlookMorning": "Daily outlook",
+  "@homeOutlookMorning": {
+    "description": "Title of the Today AI card in the morning and afternoon"
+  },
+  "homeOutlookEvening": "Tonight",
+  "@homeOutlookEvening": {
+    "description": "Title of the Today AI card from 17:00, showing the evening recap"
+  },
+  "homeOutlookEmpty": "Tap for an AI read of your sleep, recovery and what to do today.",
+  "@homeOutlookEmpty": {
+    "description": "Today AI card body before a briefing has been written"
+  },
+  "homeShareDayReport": "Share the day as a PDF",
+  "@homeShareDayReport": {
+    "description": "Today row that builds a one-day health report PDF and opens the share sheet"
+  },
+  "homeShareDayReportSub": "Your numbers and the AI summary, ready to send",
+  "@homeShareDayReportSub": {
+    "description": "Subtitle of the Share the day as a PDF row"
   }
 }
