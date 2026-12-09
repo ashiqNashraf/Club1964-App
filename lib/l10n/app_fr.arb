@@ -3639,10 +3639,18 @@
   "supplementCoachFieldsSplit": "Enregistrer {fields} pour le {date} et {intakeFields} pour le {intake}.",
   "@supplementCoachFieldsSplit": {
     "placeholders": {
-      "fields": {"type": "String"},
-      "date": {"type": "String"},
-      "intakeFields": {"type": "String"},
-      "intake": {"type": "String"}
+      "fields": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "intakeFields": {
+        "type": "String"
+      },
+      "intake": {
+        "type": "String"
+      }
     }
   },
   "supplementCoachFields": "Enregistrer {fields} pour le {date}.",
@@ -4390,5 +4398,9 @@
   "homeBandSyncEtaMinutes": "environ {minutes} min restantes",
   "homeBandSyncEtaHours": "environ {hours} h restantes",
   "homeBreatheTitle": "Respirer",
-  "homeBreatheSub": "Quelques minutes lentes pour se poser"
+  "homeBreatheSub": "Quelques minutes lentes pour se poser",
+  "healthLastRecorded": "Dernière mesure · {day}",
+  "profileHealthSyncSub": "Importe automatiquement séances, fréquence au repos et mesures",
+  "profileHealthSyncDenied": "{store} n'a autorisé aucune lecture. Rien n'a été importé.",
+  "profileHealthSyncDone": "Connecté à {store} : {workouts} séances et {readings} mesures. Les nouvelles données arrivent désormais toutes seules."
 }

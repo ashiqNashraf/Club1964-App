@@ -3639,10 +3639,18 @@
   "supplementCoachFieldsSplit": "为 {date} 记录{fields}，为 {intake} 记录{intakeFields}。",
   "@supplementCoachFieldsSplit": {
     "placeholders": {
-      "fields": {"type": "String"},
-      "date": {"type": "String"},
-      "intakeFields": {"type": "String"},
-      "intake": {"type": "String"}
+      "fields": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "intakeFields": {
+        "type": "String"
+      },
+      "intake": {
+        "type": "String"
+      }
     }
   },
   "supplementCoachFields": "为 {date} 记录{fields}。",
@@ -4390,5 +4398,9 @@
   "homeBandSyncEtaMinutes": "约剩 {minutes} 分钟",
   "homeBandSyncEtaHours": "约剩 {hours} 小时",
   "homeBreatheTitle": "呼吸",
-  "homeBreatheSub": "用几分钟慢慢平静下来"
+  "homeBreatheSub": "用几分钟慢慢平静下来",
+  "healthLastRecorded": "最近记录 · {day}",
+  "profileHealthSyncSub": "自动导入锻炼、静息心率和测量读数",
+  "profileHealthSyncDenied": "{store} 未允许读取，没有导入任何数据。",
+  "profileHealthSyncDone": "已连接 {store}：{workouts} 次锻炼，{readings} 条读数。新数据将自动导入。"
 }

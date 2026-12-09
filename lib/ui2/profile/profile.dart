@@ -22,6 +22,8 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../health/auto_health_sync.dart';
+import '../../health/health_import_state.dart' show storeName;
 import '../../l10n/app_localizations.dart';
 import '../../state/app_state.dart';
 import '../../state/locale_controller.dart';
@@ -1063,6 +1065,26 @@ class _ProfileHomeState extends State<ProfileHome> {
     );
   }
 
+  /// One tap asks the health store for read access, then everything it will
+  /// share comes in by itself on every foreground (see AutoHealthSync).
+  Future<void> _connectHealth(BuildContext c) async {
+    final l = AppLocalizations.of(c);
+    final messenger = ScaffoldMessenger.of(c);
+    final res = await AutoHealthSync.connect();
+    if (!mounted) return;
+    messenger.showSnackBar(SnackBar(
+        content: Text(res == null
+            ? (l?.profileHealthSyncDenied(storeName) ??
+                '$storeName did not allow any reads. Nothing was brought in.')
+            : (l?.profileHealthSyncDone(
+                    storeName, res.workouts, res.readings) ??
+                'Connected to $storeName: ${res.workouts} workouts and '
+                    '${res.readings} readings. New data now comes in by itself.'))));
+    setState(() {
+      _stats = _load();
+    });
+  }
+
   Future<void> _open(BuildContext c, Widget w) async {
     await goto(c, w);
     // A block body, not `=>`: the arrow form returns the assigned Future, which
@@ -1083,6 +1105,7 @@ class _ProfileHomeState extends State<ProfileHome> {
           onDevices: () => _open(c, const MyDevices()),
           onPair: () => _open(c, const RePair()),
           onAi: () => _open(c, const CoachSetup()),
+          onHealthSync: () => _connectHealth(c),
           onSection: (sec) => _open(c, MoreSettings(section: sec)),
           onEdit: () => _open(c, const EditProfile()),
           onVersionTap: () => _tapVersion(c),
@@ -1101,7 +1124,13 @@ class ProfileHomeView extends StatelessWidget {
   /// A band is paired. Without one, Device settings holds only Android's
   /// background-sync rows, so on iOS the row is not drawn at all.
   final bool hasBand;
-  final VoidCallback? onDevices, onEdit, onHelp, onVersionTap, onPair, onAi;
+  final VoidCallback? onDevices,
+      onEdit,
+      onHelp,
+      onVersionTap,
+      onPair,
+      onAi,
+      onHealthSync;
   final ValueChanged<SettingsSection>? onSection;
 
   const ProfileHomeView(
@@ -1112,6 +1141,7 @@ class ProfileHomeView extends StatelessWidget {
       this.onDevices,
       this.onPair,
       this.onAi,
+      this.onHealthSync,
       this.onSection,
       this.onEdit,
       this.onHelp,
@@ -1173,6 +1203,10 @@ class ProfileHomeView extends StatelessWidget {
                       sub: l?.profilePairNewBandSub ??
                           'Connect a new band or re-pair this one',
                       onTap: onPair),
+                  SetRow(LucideIcons.heartPulse, C.red, storeName,
+                      sub: l?.profileHealthSyncSub ??
+                          'Bring in workouts, resting heart rate and readings automatically',
+                      onTap: onHealthSync),
                 ]),
                 settingsGroup(c, l?.profileGroupAiAgent ?? 'AI agent', [
                   SetRow(LucideIcons.sparkles, C.gold,

@@ -13488,10 +13488,18 @@
   "supplementCoachFieldsSplit": "บันทึก {fields} สำหรับ {date} และ {intakeFields} สำหรับ {intake}",
   "@supplementCoachFieldsSplit": {
     "placeholders": {
-      "fields": {"type": "String"},
-      "date": {"type": "String"},
-      "intakeFields": {"type": "String"},
-      "intake": {"type": "String"}
+      "fields": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "intakeFields": {
+        "type": "String"
+      },
+      "intake": {
+        "type": "String"
+      }
     }
   },
   "supplementCoachFields": "บันทึก {fields} สำหรับ {date}",
@@ -17992,5 +18000,9 @@
   "homeBandSyncEtaMinutes": "เหลืออีกประมาณ {minutes} นาที",
   "homeBandSyncEtaHours": "เหลืออีกประมาณ {hours} ชม.",
   "homeBreatheTitle": "หายใจ",
-  "homeBreatheSub": "ไม่กี่นาทีช้า ๆ เพื่อให้ใจสงบ"
+  "homeBreatheSub": "ไม่กี่นาทีช้า ๆ เพื่อให้ใจสงบ",
+  "healthLastRecorded": "บันทึกล่าสุด · {day}",
+  "profileHealthSyncSub": "ดึงการออกกำลังกาย ชีพจรขณะพัก และค่าที่วัดมาโดยอัตโนมัติ",
+  "profileHealthSyncDenied": "{store} ไม่อนุญาตให้อ่านข้อมูล จึงไม่ได้ดึงอะไรมา",
+  "profileHealthSyncDone": "เชื่อมต่อ {store} แล้ว: ออกกำลังกาย {workouts} ครั้ง และค่าที่วัด {readings} รายการ ข้อมูลใหม่จะเข้ามาเอง"
 }

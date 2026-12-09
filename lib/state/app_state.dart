@@ -133,6 +133,7 @@ import '../notify/notification_center.dart';
 import '../notify/notification_event.dart';
 import '../notify/notification_prefs.dart';
 import '../gestures/gesture_settings.dart';
+import '../health/auto_health_sync.dart';
 import '../health/auto_workout_import.dart';
 import '../health/health_export.dart';
 import '../health/health_permission_status.dart';
@@ -3166,6 +3167,9 @@ class AppState extends ChangeNotifier {
       // cadence is the trigger: workouts are not live data, and this never
       // prompts.
       unawaited(AutoWorkoutImport.maybeRun());
+      // Everything else the health store shares (resting HR for the usual
+      // range, cuff / meter readings), on the same non-prompting cadence.
+      unawaited(AutoHealthSync.maybeRun());
       await _maybeGenerateBriefing();
       unawaited(_checkSchemaHealth()); // throttled internally to 24h
       // Staleness-escalation meta-layer: the SAME check the headless path

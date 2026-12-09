@@ -2104,6 +2104,11 @@ class _ActivitySummaryState extends State<ActivitySummary> {
               l?.activityShareTitle ?? 'Share',
               chevron: false, onTap: () => _shareCard(rc)),
         ),
+        // The same 9:16 card with the user's own photo behind it.
+        SetRow(LucideIcons.imagePlus, C.pink,
+            l?.activityShareAddPhoto ?? 'Add a photo',
+            onTap: () => Navigator.of(c).push(
+                MaterialPageRoute(builder: (_) => ShareSheet(r)))),
       ]),
     ];
   }

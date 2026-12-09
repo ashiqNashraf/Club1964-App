@@ -2628,7 +2628,9 @@ class _SleepDetailState extends State<SleepDetail> with RevisionReload {
       return StatusCard.forMetric(
               l?.sleepDetailSleepNeedNotEstablished ??
                   'Sleep need not established',
-              d.need) ??
+              d.need,
+              icon: LucideIcons.moon,
+              tint: C.indigo) ??
           const SizedBox.shrink();
     }
 

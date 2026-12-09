@@ -2895,10 +2895,18 @@
   "supplementCoachFieldsSplit": "{fields} für {date} eintragen, {intakeFields} am {intake}.",
   "@supplementCoachFieldsSplit": {
     "placeholders": {
-      "fields": {"type": "String"},
-      "date": {"type": "String"},
-      "intakeFields": {"type": "String"},
-      "intake": {"type": "String"}
+      "fields": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "intakeFields": {
+        "type": "String"
+      },
+      "intake": {
+        "type": "String"
+      }
     }
   },
   "supplementCoachFields": "{fields} für {date} eintragen.",
@@ -4390,5 +4398,9 @@
   "homeBandSyncEtaMinutes": "noch etwa {minutes} Min.",
   "homeBandSyncEtaHours": "noch etwa {hours} Std.",
   "homeBreatheTitle": "Atmen",
-  "homeBreatheSub": "Ein paar ruhige Minuten zum Runterkommen"
+  "homeBreatheSub": "Ein paar ruhige Minuten zum Runterkommen",
+  "healthLastRecorded": "Zuletzt gemessen · {day}",
+  "profileHealthSyncSub": "Workouts, Ruhepuls und Messwerte automatisch übernehmen",
+  "profileHealthSyncDenied": "{store} hat keinen Lesezugriff erlaubt. Es wurde nichts übernommen.",
+  "profileHealthSyncDone": "Mit {store} verbunden: {workouts} Workouts und {readings} Messwerte. Neue Daten kommen ab jetzt von selbst."
 }

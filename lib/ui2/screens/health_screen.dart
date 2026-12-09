@@ -794,11 +794,33 @@ class _HealthScreenState extends State<HealthScreen> with RevisionReload {
         bool overnight = true,
         Rising rising = Rising.neither}) {
       if (m.isEmpty) {
+        // The newest stored day carries a real value: show it, dated, rather
+        // than a blank card. It is the last measured number with the day it
+        // was measured on, never stated as today's.
+        final pts = d.points(metricKey);
+        if (pts.isNotEmpty) {
+          final last = pts.reduce((a, b) => a.t >= b.t ? a : b);
+          final day = DateTime.fromMillisecondsSinceEpoch(last.t * 1000);
+          final dayText = prettyDay(
+              '${day.year.toString().padLeft(4, '0')}-'
+              '${day.month.toString().padLeft(2, '0')}-'
+              '${day.day.toString().padLeft(2, '0')}',
+              l);
+          rows.add(MetricRow(icon, col, name,
+              metricKey == 'sleep' ? hm(last.v) : metricValue(unit, last.v),
+              sub: l?.healthLastRecorded(dayText) ?? 'Last recorded · $dayText',
+              unit: unit,
+              series: series,
+              rising: rising,
+              onTap: () => go(c, MetricDetail(metricKey))));
+          return;
+        }
         final s = StatusCard.forMetric(
             l?.healthNoMetric(nounInSentence(l, name)) ??
                 'No ${name.toLowerCase()}',
             m,
-            why: whyAbsent ?? '', gap: overnight ? d.nightGap : null);
+            why: whyAbsent ?? '', gap: overnight ? d.nightGap : null,
+            icon: icon, tint: col);
         if (s != null) gaps.add(s);
         return;
       }

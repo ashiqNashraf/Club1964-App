@@ -3374,7 +3374,9 @@ class _HomeScreenState extends State<HomeScreen> with RevisionReload {
             why: d.sleepMin.isEmpty
                 ? (l?.homeNoRestingHrWhy ??
                     'Resting heart rate is read from sleep, and no sleep was recorded.')
-                : ''),
+                : '',
+            icon: LucideIcons.heart,
+            tint: C.red),
       );
     }
     // Steps keeps its tile whether or not a counter reported. Zero steps is a
@@ -3426,7 +3428,9 @@ class _HomeScreenState extends State<HomeScreen> with RevisionReload {
       // No `why:`. It said "Needs your weight and age" — and the measured run
       // printed that to a profile carrying both, because energy had gone absent
       // for an entirely different reason that the card never asked for.
-      () => StatusCard.forMetric(l?.homeNoEnergyEstimate ?? 'No energy estimate', d.calories),
+      () => StatusCard.forMetric(
+          l?.homeNoEnergyEstimate ?? 'No energy estimate', d.calories,
+          icon: LucideIcons.flame, tint: C.orange),
     );
     if (noScores) {
       final rrLabel = l?.healthRowRespRate ?? 'Respiratory rate';
@@ -3440,7 +3444,9 @@ class _HomeScreenState extends State<HomeScreen> with RevisionReload {
         () => StatusCard.forMetric(
             l?.healthNoMetric(nounInSentence(l, rrLabel)) ??
                 'No respiratory rate',
-            d.resp),
+            d.resp,
+            icon: LucideIcons.wind,
+            tint: C.teal),
       );
       // Only a device that measures it gives a %: no reading, no tile, and
       // not listed as missing — a WHOOP was never going to have one.
@@ -3455,7 +3461,9 @@ class _HomeScreenState extends State<HomeScreen> with RevisionReload {
         if (StatusCard.forMetric(
                 l?.healthNoMetric(nounInSentence(l, skinLabel)) ??
                     'No skin temperature',
-                metricOf(d.skinTemp))
+                metricOf(d.skinTemp),
+                icon: LucideIcons.thermometer,
+                tint: C.orange)
             case final gap?) {
           absent.add(gap);
         }

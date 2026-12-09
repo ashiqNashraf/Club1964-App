@@ -64,7 +64,8 @@ Future<void> shareCardDirect(BuildContext c, ActivityResult r) async {
     builder: (_) => Positioned(
       left: -10000,
       top: 0,
-      child: RepaintBoundary(key: key, child: PosterCard(r)),
+      child: RepaintBoundary(
+          key: key, child: PosterCard(r, format: PosterFormat.story)),
     ),
   );
   Overlay.of(c).insert(entry);
@@ -129,7 +130,8 @@ class _ShareSheetState extends State<ShareSheet> {
   ImageProvider? _photoImage;
 
   /// Where the card is going. The one thing besides the photo that changes it.
-  PosterFormat _format = PosterFormat.post;
+  // 9:16 first: a story is where a workout card is posted most.
+  PosterFormat _format = PosterFormat.story;
 
   /// The basemap. Fetched per FORMAT, because the mosaic is built at the
   /// card's aspect — see the note on [kPosterMapH]. Held so that flipping

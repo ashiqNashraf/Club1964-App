@@ -1624,6 +1624,12 @@ class StatusCard extends StatelessWidget {
   final IconData icon;
   final VoidCallback? onFix;
 
+  /// The metric's own colour. With it, [icon] sits in a tinted disc like the
+  /// row it stands in for (a heart for resting HR, a moon for sleep), so an
+  /// absent metric is still recognisable at a glance; without it, the plain
+  /// grey glyph.
+  final Color? tint;
+
   /// Replaces the [icon] glyph — a small spinner in place of a static icon is
   /// the whole difference between "this is missing" and "this is happening",
   /// and the rest of the card (title, body, fix) is identical either way.
@@ -1637,6 +1643,7 @@ class StatusCard extends StatelessWidget {
     this.icon = LucideIcons.circleHelp,
     this.onFix,
     this.leading,
+    this.tint,
   });
 
   /// Build straight from an abstention — turns the metric's own note into the
@@ -1663,6 +1670,8 @@ class StatusCard extends StatelessWidget {
     String why = '',
     String? gap,
     VoidCallback? onFix,
+    IconData icon = LucideIcons.circleHelp,
+    Color? tint,
   }) {
     if (m != null && !m.isEmpty) return null;
     final need = needMessageFromNote(m?.note, unit: unit);
@@ -1681,6 +1690,8 @@ class StatusCard extends StatelessWidget {
                       : 'Nothing recorded says why this is missing.'),
       fix: need ?? '',
       onFix: onFix,
+      icon: icon,
+      tint: tint,
     );
   }
 
@@ -1699,7 +1710,16 @@ class StatusCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              leading ?? Icon(icon, size: 16, color: p.ink3),
+              leading ??
+                  (tint == null
+                      ? Icon(icon, size: 16, color: p.ink3)
+                      : Container(
+                          width: 28,
+                          height: 28,
+                          decoration: BoxDecoration(
+                              color: p.wash(tint!), shape: BoxShape.circle),
+                          child: Icon(icon, size: 15, color: p.on(tint!)),
+                        )),
               const SizedBox(width: S.x2),
               Expanded(
                 child: Text(

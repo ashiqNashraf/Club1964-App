@@ -17,6 +17,7 @@ import '../data/med_store.dart';
 import '../data/served_readiness.dart';
 import '../sync/reset_gate.dart';
 import '../state/vitals_only.dart';
+import 'report_brand.dart';
 
 class DoctorMetric {
   const DoctorMetric(this.label, this.unit, this.points, {this.decimals = 0});
@@ -158,7 +159,8 @@ Future<File> buildDoctorReport({int days = 90, DateTime? now}) async {
     events: events,
     meds: meds,
   );
-  final bytes = await renderDoctorReport(data);
+  final (regular, bold) = await loadReportFonts();
+  final bytes = await renderDoctorReport(data, regular: regular, bold: bold);
   // A reset that began while this was built must not leave a copy of the
   // record behind, so refuse before and after the write.
   if (ResetGate.changedSince(gen)) throw StateError('Data was deleted while the report was being built.');
@@ -228,7 +230,7 @@ pw.Widget _chart(DoctorMetric m) {
                 ..setLineWidth(0.5)
                 ..drawRect(0, 0, size.x, size.y)
                 ..strokePath()
-                ..setStrokeColor(PdfColors.blue800)
+                ..setStrokeColor(kReportPalette[1])
                 ..setLineWidth(1);
               for (var i = 0; i < p.length; i++) {
                 final x = (DateTime.parse(p[i].date).millisecondsSinceEpoch - t0) /
@@ -252,8 +254,12 @@ pw.Widget _chart(DoctorMetric m) {
   );
 }
 
-Future<Uint8List> renderDoctorReport(DoctorReportData d) async {
-  final doc = pw.Document(title: 'Health summary');
+Future<Uint8List> renderDoctorReport(DoctorReportData d,
+    {pw.Font? regular, pw.Font? bold}) async {
+  final theme = regular == null
+      ? null
+      : pw.ThemeData.withFont(base: regular, bold: bold ?? regular);
+  final doc = pw.Document(title: 'Health summary', theme: theme);
   final prof = [
     if (d.age != null) 'age ${d.age}',
     if (d.sex != null) 'sex ${d.sex!.toUpperCase()}',
@@ -261,26 +267,31 @@ Future<Uint8List> renderDoctorReport(DoctorReportData d) async {
     if (d.weightKg != null) 'weight ${_fmt(d.weightKg!, 1)} kg',
   ];
   const small = pw.TextStyle(fontSize: 9);
-  pw.Widget h(String t) => pw.Padding(
-        padding: const pw.EdgeInsets.only(top: 12, bottom: 4),
-        child: pw.Text(t,
-            style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold)),
-      );
+  pw.Widget h(String t) => reportHeading(t);
   final trend = {'Resting heart rate', 'Overnight HRV (RMSSD)', 'Sleep duration'};
   doc.addPage(pw.MultiPage(
     pageFormat: PdfPageFormat.a4,
-    margin: const pw.EdgeInsets.all(36),
+    margin: const pw.EdgeInsets.fromLTRB(30, 28, 30, 24),
+    footer: (ctx) => reportFooter(ctx,
+        'Values come from a consumer wearable. Not a diagnosis. Generated ${d.generated}.'),
     build: (_) => [
-      pw.Text('Health summary',
-          style: pw.TextStyle(fontSize: 20, fontWeight: pw.FontWeight.bold)),
-      pw.Text('Period ${d.from} to ${d.to}. Generated ${d.generated}.', style: small),
-      if (prof.isNotEmpty) pw.Text(prof.join(', '), style: small),
+      zoopMasthead(
+          title: 'Health summary', subtitle: 'Period ${d.from} to ${d.to}'),
+      pw.SizedBox(height: 8),
+      if (prof.isNotEmpty)
+        pw.Text(prof.join(', '),
+            style: const pw.TextStyle(fontSize: 9, color: kReportGrey)),
       h('Daily measures'),
       pw.TableHelper.fromTextArray(
         headers: ['Metric', 'Unit', '7-day', '30-day', 'Mean', 'Min', 'Max', 'Days'],
         data: [for (final m in d.metrics) _row(m, d)],
-        cellStyle: const pw.TextStyle(fontSize: 8),
-        headerStyle: pw.TextStyle(fontSize: 8, fontWeight: pw.FontWeight.bold),
+        cellStyle: const pw.TextStyle(fontSize: 8, color: kReportInk),
+        headerStyle: pw.TextStyle(
+            fontSize: 8, color: kReportGold, fontWeight: pw.FontWeight.bold),
+        headerDecoration: const pw.BoxDecoration(color: kReportNavy),
+        oddRowDecoration:
+            pw.BoxDecoration(color: reportTint(kReportGold, 0.9)),
+        border: null,
         cellAlignment: pw.Alignment.centerLeft,
       ),
       h('Trends'),

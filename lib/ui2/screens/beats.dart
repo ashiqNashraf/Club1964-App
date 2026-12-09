@@ -296,7 +296,7 @@ class _BeatsState extends State<Beats> {
             l?.beatsNoNightBody ??
                 'No night has been scored on this phone yet, so there are no heartbeats to plot.',
             fix: l?.beatsNoNightFix ?? 'Wear the band overnight, then sync',
-            icon: LucideIcons.heartPulse,
+            icon: LucideIcons.heart,
           )
         else ...[
           _poincare(c, d),
@@ -433,6 +433,8 @@ class _BeatsState extends State<Beats> {
         StatusCard.forMetric(
                 l?.beatsVariabilitySection ?? 'Variability across the night',
                 d.shape,
+                icon: LucideIcons.activity,
+                tint: C.purple,
                 unit: l?.beatsUnitNights ?? 'nights',
                 why: l?.beatsVariabilityWhy ??
                     'No half-hour block of this night had enough clean beats to show HRV.') ??
@@ -511,6 +513,8 @@ class _BeatsState extends State<Beats> {
         l?.beatsDcSection ?? 'Deceleration capacity',
         StatusCard.forMetric(
                 l?.beatsDcSection ?? 'Deceleration capacity', d.dc,
+                icon: LucideIcons.heart,
+                tint: C.red,
                 unit: l?.beatsUnitNights ?? 'nights',
                 why: l?.beatsDcWhy ??
                     'No stored night has produced one yet.') ??

@@ -259,6 +259,8 @@ class _ReadinessDetailState extends State<ReadinessDetail> {
                       l?.readinessDetailNotScoredTitle ??
                           'Recovery is not scored',
                       d.readiness,
+                      icon: LucideIcons.batteryCharging,
+                      tint: C.green,
                       why: diagReason ?? '',
                       // Where the data stops, appended to whatever the
                       // pipeline said. Not a substitute for the reason and

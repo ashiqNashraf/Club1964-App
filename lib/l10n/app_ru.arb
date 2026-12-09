@@ -6545,10 +6545,18 @@
   "supplementCoachFieldsSplit": "Записать за {date}: {fields}; за {intake}: {intakeFields}.",
   "@supplementCoachFieldsSplit": {
     "placeholders": {
-      "fields": {"type": "String"},
-      "date": {"type": "String"},
-      "intakeFields": {"type": "String"},
-      "intake": {"type": "String"}
+      "fields": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "intakeFields": {
+        "type": "String"
+      },
+      "intake": {
+        "type": "String"
+      }
     }
   },
   "supplementCoachFields": "Записать за {date}: {fields}.",
@@ -9566,8 +9574,12 @@
   "profileDevModeOn": "Режим разработчика включён. Он в разделе {settings} › {advanced}",
   "@profileDevModeOn": {
     "placeholders": {
-      "settings": {"type": "String"},
-      "advanced": {"type": "String"}
+      "settings": {
+        "type": "String"
+      },
+      "advanced": {
+        "type": "String"
+      }
     }
   },
   "dataBackupTitle": "Резервная копия",
@@ -9648,7 +9660,13 @@
   "sleepLiveStart": "Иду спать",
   "sleepLiveEnd": "Я проснулся",
   "sleepLiveSince": "В постели с {time}",
-  "@sleepLiveSince": {"placeholders": {"time": {"type": "String"}}},
+  "@sleepLiveSince": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "sleepLiveStartFailed": "Не удалось сохранить время отхода ко сну. Попробуйте ещё раз.",
   "sleepLiveCancel": "Отмена",
   "sleepLiveTooShort": "Прошло меньше 10 минут, поэтому ничего не сохранено. Отмените или продолжайте.",
@@ -9659,9 +9677,15 @@
   "importNoopDaysFailed": "{count, plural, one{Не удалось рассчитать {count} день} few{Не удалось рассчитать {count} дня} many{Не удалось рассчитать {count} дней} other{Не удалось рассчитать {count} дня}} (первый: {date}, {detail})",
   "@importNoopDaysFailed": {
     "placeholders": {
-      "count": {"type": "int"},
-      "date": {"type": "String"},
-      "detail": {"type": "String"}
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
     }
   },
   "activityPackWeight": "Вес рюкзака",
@@ -10109,6 +10133,37 @@
   "@homeBandSyncEtaHours": {
     "placeholders": {
       "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "healthLastRecorded": "Последнее измерение · {day}",
+  "@healthLastRecorded": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "profileHealthSyncSub": "Автоматически загружать тренировки, пульс покоя и измерения",
+  "profileHealthSyncDenied": "{store} не разрешил чтение. Ничего не загружено.",
+  "@profileHealthSyncDenied": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "profileHealthSyncDone": "Подключено к {store}: тренировок — {workouts}, измерений — {readings}. Новые данные теперь приходят сами.",
+  "@profileHealthSyncDone": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      },
+      "workouts": {
+        "type": "int"
+      },
+      "readings": {
         "type": "int"
       }
     }

@@ -3642,10 +3642,18 @@
   "supplementCoachFieldsSplit": "Registrar {fields} para el {date} y {intakeFields} para el {intake}.",
   "@supplementCoachFieldsSplit": {
     "placeholders": {
-      "fields": {"type": "String"},
-      "date": {"type": "String"},
-      "intakeFields": {"type": "String"},
-      "intake": {"type": "String"}
+      "fields": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "intakeFields": {
+        "type": "String"
+      },
+      "intake": {
+        "type": "String"
+      }
     }
   },
   "supplementCoachFields": "Registrar {fields} para el {date}.",
@@ -4390,5 +4398,9 @@
   "homeBandSyncEtaMinutes": "quedan unos {minutes} min",
   "homeBandSyncEtaHours": "quedan unas {hours} h",
   "homeBreatheTitle": "Respirar",
-  "homeBreatheSub": "Unos minutos lentos para calmarte"
+  "homeBreatheSub": "Unos minutos lentos para calmarte",
+  "healthLastRecorded": "Último registro · {day}",
+  "profileHealthSyncSub": "Importa entrenamientos, pulso en reposo y mediciones de forma automática",
+  "profileHealthSyncDenied": "{store} no permitió ninguna lectura. No se importó nada.",
+  "profileHealthSyncDone": "Conectado a {store}: {workouts} entrenamientos y {readings} mediciones. Los datos nuevos llegarán solos."
 }
