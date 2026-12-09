@@ -1744,7 +1744,8 @@ void main() {
 
       final card = tester.renderObject<RenderBox>(find.byType(PosterCard));
       expect(card.size.width, kPosterW);
-      expect(card.size.height, kPosterW, reason: 'Post is 1:1');
+      expect(card.size.height, PosterFormat.story.height,
+          reason: 'The sheet opens on Story, 9:16');
       expect(tester.takeException(), isNull);
     });
 
