@@ -40,7 +40,6 @@ import 'findings_log.dart';
 import 'slot_scrub.dart';
 import 'home_screen.dart';
 import 'today_cards.dart' show metricDisc;
-import 'body_screen.dart' show BodyAnalysisScreen, FitnessAgeCard;
 import 'store_cards.dart' show BodyCard, HealthHistoryCard;
 import 'investigate.dart';
 import 'metric_detail.dart';
@@ -1047,14 +1046,8 @@ class _HealthScreenState extends State<HealthScreen> with RevisionReload {
         HealthspanCard(d.charts),
       ],
       if (widget.data == null) ...[
+        // Club 1964: the Body card leads to body analysis and fitness age.
         const BodyCard(),
-        FitnessAgeCard(
-          sex: d.profile['sex']?.toString(),
-          ageYears: (d.profile['age'] as num?)?.round(),
-          compact: true,
-          onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-              builder: (_) => const BodyAnalysisScreen())),
-        ),
         const HealthHistoryCard(),
       ],
       // The active wearable's heart rows, each with its class, source line
