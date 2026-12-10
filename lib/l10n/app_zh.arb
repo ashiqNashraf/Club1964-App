@@ -4416,5 +4416,6 @@
   "storeBodyTitle": "身体",
   "storeBodyFat": "体脂率",
   "storeLeanMass": "去脂体重",
-  "storeCardTitle": "来自 {store}"
+  "storeCardTitle": "来自 {store}",
+  "coachStarterWeekly": "写我的每周报告：睡眠、恢复、负荷，以及一件需要改变的事"
 }

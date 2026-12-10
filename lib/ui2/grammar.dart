@@ -1119,6 +1119,9 @@ class TrendCard extends StatefulWidget {
   final Color color;
   final VoidCallback? onTap;
 
+  /// The metric's icon, drawn on a soft disc before the label.
+  final IconData? icon;
+
   /// Your usual range. Non-null switches the card to the verdict header.
   final UsualRange? band;
 
@@ -1151,6 +1154,7 @@ class TrendCard extends StatefulWidget {
     this.higherBetter = true,
     this.format,
     this.dayOf,
+    this.icon,
   });
 
   @override
@@ -1267,7 +1271,20 @@ class _TrendCardState extends State<TrendCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(w.label, style: F.cap.copyWith(color: p.ink2)),
+          Row(children: [
+            if (w.icon != null) ...[
+              Container(
+                width: 26,
+                height: 26,
+                decoration:
+                    BoxDecoration(color: p.wash(w.color), shape: BoxShape.circle),
+                child: Icon(w.icon, size: 14, color: p.on(w.color)),
+              ),
+              const SizedBox(width: S.x2),
+            ],
+            Flexible(
+                child: Text(w.label, style: F.cap.copyWith(color: p.ink2))),
+          ]),
           const SizedBox(height: S.x2),
           // A realistic value — `7h 42m`, not the two characters the golden used
           // to pass on — pushed the delta and its arrow clean off the card: 202 px

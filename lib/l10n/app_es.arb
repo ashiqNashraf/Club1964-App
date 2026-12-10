@@ -4416,5 +4416,6 @@
   "storeBodyTitle": "Cuerpo",
   "storeBodyFat": "Grasa corporal",
   "storeLeanMass": "Masa magra",
-  "storeCardTitle": "De {store}"
+  "storeCardTitle": "De {store}",
+  "coachStarterWeekly": "Escribe mi informe semanal: sueño, recuperación, esfuerzo y una cosa que cambiar"
 }

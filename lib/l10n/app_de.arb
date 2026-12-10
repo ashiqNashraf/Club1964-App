@@ -4416,5 +4416,6 @@
   "storeBodyTitle": "Körper",
   "storeBodyFat": "Körperfett",
   "storeLeanMass": "Magermasse",
-  "storeCardTitle": "Aus {store}"
+  "storeCardTitle": "Aus {store}",
+  "coachStarterWeekly": "Schreib meinen Wochenbericht: Schlaf, Erholung, Belastung und eine Sache zum Ändern"
 }

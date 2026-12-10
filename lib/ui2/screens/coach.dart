@@ -44,6 +44,7 @@ import '../../state/vitals_only.dart';
 import 'coach_figures.dart';
 import 'home_screen.dart' show go, pad, repoOf;
 import 'journal_compose.dart' show OsTextField;
+import 'today_cards.dart' show metricDisc;
 
 /// The coach's accent. Not a domain colour: the coach reads across all five.
 const Color kCoachAccent = C.purple;
@@ -126,7 +127,7 @@ class _CoachScreenState extends State<CoachScreen> {
   bool _busy = false;
   String? _status;
 
-  static List<String> _starters(BuildContext c) {
+  static List<(IconData, Color, String)> _starters(BuildContext c) {
     final l = AppLocalizations.of(c);
     // Apple's on-device model answers from the last two weeks and cannot
     // chart or log, so it is offered only the questions it can answer.
@@ -136,19 +137,43 @@ class _CoachScreenState extends State<CoachScreen> {
         ? (l?.coachStarterVitals ??
             'How do my resting HR and HRV compare with my usual?')
         : (l?.coachStarterRecovery ?? 'How recovered am I today, and why?');
+    final sleep = (
+      LucideIcons.moon,
+      C.indigo,
+      l?.coachStarterSleep ?? 'How has my sleep been this week?'
+    );
     if (c.watch<CoachConfig>().usesApple) {
-      return [
-        first,
-        l?.coachStarterSleep ?? 'How has my sleep been this week?',
-      ];
+      return [(LucideIcons.batteryCharging, C.green, first), sleep];
     }
     return [
-      first,
-      l?.coachStarterHrvChart ?? 'Chart my HRV over the last month',
-      l?.coachStarterSleep ?? 'How has my sleep been this week?',
-      l?.coachStarterAteYesterday ?? 'What did I eat yesterday?',
-      l?.coachStarterLogWater ?? 'Log 500 ml of water for today',
-      l?.coachStarterLogRun ?? 'I ran for 40 minutes this morning — log it',
+      (LucideIcons.batteryCharging, C.green, first),
+      (
+        LucideIcons.fileText,
+        C.gold,
+        l?.coachStarterWeekly ??
+            'Write my weekly report: sleep, recovery, strain and one thing to change'
+      ),
+      (
+        LucideIcons.activity,
+        C.purple,
+        l?.coachStarterHrvChart ?? 'Chart my HRV over the last month'
+      ),
+      sleep,
+      (
+        LucideIcons.utensils,
+        C.orange,
+        l?.coachStarterAteYesterday ?? 'What did I eat yesterday?'
+      ),
+      (
+        LucideIcons.glassWater,
+        C.blue,
+        l?.coachStarterLogWater ?? 'Log 500 ml of water for today'
+      ),
+      (
+        LucideIcons.footprints,
+        C.red,
+        l?.coachStarterLogRun ?? 'I ran for 40 minutes this morning — log it'
+      ),
     ];
   }
 
@@ -626,7 +651,7 @@ class _CoachScreenState extends State<CoachScreen> {
               pad: const EdgeInsets.symmetric(vertical: S.x1),
               child: Column(
                 children: [
-                  for (final s in _starters(c))
+                  for (final (icon, hue, s) in _starters(c))
                     Pressable(
                       onTap: () => _send(s),
                       child: Padding(
@@ -636,6 +661,8 @@ class _CoachScreenState extends State<CoachScreen> {
                         ),
                         child: Row(
                           children: [
+                            metricDisc(c, icon, hue),
+                            const SizedBox(width: S.x3),
                             Expanded(
                               child: Text(
                                 s,

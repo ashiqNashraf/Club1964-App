@@ -18018,5 +18018,6 @@
   "storeBodyTitle": "ร่างกาย",
   "storeBodyFat": "ไขมันในร่างกาย",
   "storeLeanMass": "มวลกล้ามเนื้อ",
-  "storeCardTitle": "จาก {store}"
+  "storeCardTitle": "จาก {store}",
+  "coachStarterWeekly": "เขียนรายงานประจำสัปดาห์ของฉัน: การนอน การฟื้นตัว ความเหนื่อย และสิ่งหนึ่งที่ควรเปลี่ยน"
 }

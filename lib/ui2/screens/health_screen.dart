@@ -1212,6 +1212,14 @@ class _HealthScreenState extends State<HealthScreen> with RevisionReload {
             dayLabelOf(DateTime(n.year, n.month, n.day - (win.length - 1 - i))),
             l),
         onTap: () => go(c, MetricDetail(metricKey)),
+        icon: switch (key) {
+          'resting_hr' => LucideIcons.heart,
+          'hrv' => LucideIcons.activity,
+          'sleep' => LucideIcons.moon,
+          'resp_rate' => LucideIcons.wind,
+          'stress' => LucideIcons.brain,
+          _ => null,
+        },
       );
     }
 

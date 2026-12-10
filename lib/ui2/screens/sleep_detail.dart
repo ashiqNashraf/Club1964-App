@@ -39,6 +39,7 @@ import 'metric_detail.dart';
 import 'naps.dart';
 import 'rough_night.dart';
 import 'sleep_live_tap.dart';
+import 'today_cards.dart' show metricDisc;
 
 /// Nights of history before a personal normal is claimed at all. Below this the
 /// quartiles of three or four nights are noise wearing a band's clothing.
@@ -2160,6 +2161,7 @@ class _SleepDetailState extends State<SleepDetail> with RevisionReload {
         tonight: deep,
         history: d.deepHistory,
         color: C.blue,
+        icon: LucideIcons.waves,
         low: l?.sleepDetailLessThanUsual ?? 'less than usual',
         high: l?.sleepDetailMoreThanUsual ?? 'more than usual',
         fmt: (v) => hm(v),
@@ -2174,6 +2176,7 @@ class _SleepDetailState extends State<SleepDetail> with RevisionReload {
         blur: (deepRange.hiSec - deepRange.loSec) / 120,
         history: d.deepHistory,
         color: C.blue,
+        icon: LucideIcons.waves,
         low: l?.sleepDetailLessThanUsual ?? 'less than usual',
         high: l?.sleepDetailMoreThanUsual ?? 'more than usual',
         fmt: (v) => hm(v),
@@ -2190,6 +2193,7 @@ class _SleepDetailState extends State<SleepDetail> with RevisionReload {
         tonight: eff * 100,
         history: d.effHistory,
         color: C.green,
+        icon: LucideIcons.bed,
         low: l?.sleepDetailLowerThanUsual ?? 'lower than usual',
         high: l?.sleepDetailHigherThanUsual ?? 'higher than usual',
         fmt: _pct,
@@ -2212,6 +2216,7 @@ class _SleepDetailState extends State<SleepDetail> with RevisionReload {
         tonight: 0,
         history: rel,
         color: C.purple,
+        icon: LucideIcons.alarmClock,
         low: l?.sleepDetailEarlierThanUsual ?? 'earlier than usual',
         high: l?.sleepDetailLaterThanUsual ?? 'later than usual',
         fmt: (v) => clockOfTs(onset + (v * 60).round()),
@@ -2682,6 +2687,7 @@ class _Compare extends StatelessWidget {
   final double tonight;
   final List<double> history;
   final Color color;
+  final IconData icon;
 
   /// How far [tonight] could be wrong on this row's own axis, in the same
   /// units. Zero for a measured quantity. Non-zero on a row whose value is an
@@ -2702,6 +2708,7 @@ class _Compare extends StatelessWidget {
     this.blur = 0,
     required this.history,
     required this.color,
+    this.icon = LucideIcons.moon,
     required this.low,
     required this.high,
     required this.fmt,
@@ -2715,6 +2722,8 @@ class _Compare extends StatelessWidget {
     final band = _band(history);
 
     final head = Row(children: [
+      metricDisc(c, icon, color, size: 28),
+      const SizedBox(width: S.x3),
       Expanded(child: Text(label, style: F.body.copyWith(color: p.ink))),
       const SizedBox(width: S.x2),
       Flexible(
