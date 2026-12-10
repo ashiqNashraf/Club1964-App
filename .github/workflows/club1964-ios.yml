@@ -13,10 +13,10 @@ on:
   workflow_dispatch:
     inputs:
       runner:
-        description: macOS runner image (xcode-27 is upstream's; macos-latest is the fallback when it has no capacity)
+        description: macOS runner image (xcode-27 is upstream's; macos-latest is the fallback; macos-15-intel uses a separate Intel pool when arm64 has no capacity)
         type: choice
         default: macos-latest
-        options: [macos-latest, xcode-27, macos-26]
+        options: [macos-latest, xcode-27, macos-26, macos-15, macos-15-intel]
 
 permissions:
   contents: write
