@@ -3255,7 +3255,7 @@ class _HomeScreenState extends State<HomeScreen> with RevisionReload {
           ActivityRingsCard(d),
           const SizedBox(height: S.x3),
           if (isToday) ...[
-            const HealthStoreCard(),
+            if (widget.data == null) const HealthStoreCard(),
             StressCard(d, onBreathe: () => go(c, const CalmBreathing())),
             const SizedBox(height: S.x3),
             TodayActivitiesCard(d.activities,
