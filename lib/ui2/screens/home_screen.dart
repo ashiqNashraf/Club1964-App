@@ -2316,7 +2316,7 @@ class HomeData {
   static Future<HomeData> load(LocalRepository repo, [AppLocalizations? l]) async {
     // getToday and the night's stage read decode the same stored day bundle:
     // read both in one scope, so the UI isolate decodes it once per reload.
-    final (today, stages, heart, night) =
+    final (today, stages, heart, night, extras) =
         await repo.sharingDayReads(() async {
       final t = await repo.getToday();
       final sl = t['sleep'];
@@ -2335,9 +2335,17 @@ class HomeData {
           st = sleepStagesOf(await repo.getDaySleepV2(night));
         } catch (_) {}
       }
-      // Same scope: the baselines read is today's bundle again.
-      return (t, st, await _heartOf(repo, day ?? todayLabel()), night);
+      // Same scope: the baselines read is today's bundle again, and so are
+      // the step spans and the timeline behind the Stand ring and Activities.
+      return (
+        t,
+        st,
+        await _heartOf(repo, day ?? todayLabel()),
+        night,
+        await _todayExtrasOf(repo, day ?? todayLabel(), l),
+      );
     });
+    final (standHours, activities) = extras;
     final cd = await repo.getInsights();
     final profile = await repo.getProfile();
     final rmssd = (today['hrv'] as Map?)?['rmssd'] as num?;
@@ -2409,42 +2417,6 @@ class HomeData {
         : await LocalDb.readinessAbsentDiag(
             (today['status'] as Map?)?['today_day']?.toString());
     final stressBlock = today['stress'];
-    // Stand: hours with stepping, off the same hourly split the Steps screen
-    // draws. ponytail: 25 steps in an hour counts as "moved this hour"; an
-    // accelerometer stand detector is the upgrade.
-    int? standHours;
-    try {
-      final st = await repo.getDaySteps(todayDay);
-      final spans = [
-        for (final s in (st['spans'] as List? ?? const []))
-          if (s is Map &&
-              s['start_ts'] is num &&
-              s['end_ts'] is num &&
-              s['steps'] is num)
-            DayStepSpan(
-              startTs: (s['start_ts'] as num).toInt(),
-              endTs: (s['end_ts'] as num).toInt(),
-              steps: (s['steps'] as num).toInt(),
-              fromBand: s['source'] != 'phone',
-            ),
-      ];
-      if (spans.isNotEmpty) {
-        final (band, phone) = hourlySteps(spans);
-        standHours = [
-          for (var h = 0; h < 24; h++)
-            if ((band[h] ?? 0) + (phone[h] ?? 0) >= 25) h,
-        ].length;
-      }
-    } catch (_) {}
-    var activities = const <Moment>[];
-    try {
-      final tl = await repo.getDayTimeline(todayDay);
-      // Spans only (sleep, naps, sessions): a point moment is a day extreme.
-      activities = [
-        for (final m in dayMoments(timeline: tl, l: l))
-          if (m.until != null) m,
-      ];
-    } catch (_) {}
 
     return HomeData(
       name: profile['name']?.toString(),
@@ -2500,6 +2472,48 @@ class HomeData {
       activities: activities,
     );
   }
+}
+
+/// The Stand ring's hours and Today's activities, both off [day]'s bundle.
+Future<(int?, List<Moment>)> _todayExtrasOf(
+    LocalRepository repo, String todayDay, AppLocalizations? l) async {
+    // Stand: hours with stepping, off the same hourly split the Steps screen
+    // draws. ponytail: 25 steps in an hour counts as "moved this hour"; an
+    // accelerometer stand detector is the upgrade.
+    int? standHours;
+    try {
+      final st = await repo.getDaySteps(todayDay);
+      final spans = [
+        for (final s in (st['spans'] as List? ?? const []))
+          if (s is Map &&
+              s['start_ts'] is num &&
+              s['end_ts'] is num &&
+              s['steps'] is num)
+            DayStepSpan(
+              startTs: (s['start_ts'] as num).toInt(),
+              endTs: (s['end_ts'] as num).toInt(),
+              steps: (s['steps'] as num).toInt(),
+              fromBand: s['source'] != 'phone',
+            ),
+      ];
+      if (spans.isNotEmpty) {
+        final (band, phone) = hourlySteps(spans);
+        standHours = [
+          for (var h = 0; h < 24; h++)
+            if ((band[h] ?? 0) + (phone[h] ?? 0) >= 25) h,
+        ].length;
+      }
+    } catch (_) {}
+    var activities = const <Moment>[];
+    try {
+      final tl = await repo.getDayTimeline(todayDay);
+      // Spans only (sleep, naps, sessions): a point moment is a day extreme.
+      activities = [
+        for (final m in dayMoments(timeline: tl, l: l))
+          if (m.until != null) m,
+      ];
+    } catch (_) {}
+    return (standHours, activities);
 }
 
 /// A read Today can live without: `{}` when it throws (an older repository
