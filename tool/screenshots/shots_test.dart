@@ -117,14 +117,7 @@ Map<String, Widget Function()> _screens() {
     'body-entry': () => SafeArea(
           child: ListView(
             padding: const EdgeInsets.all(S.x4),
-            children: const [
-              BodyCard(data: StoreSnapshot()),
-              FitnessAgeCard(
-                  data: BodyData(runVo2max: (value: 46.3, ts: 1786000000)),
-                  sex: 'm',
-                  ageYears: 31,
-                  compact: true),
-            ],
+            children: const [BodyCard(data: StoreSnapshot())],
           ),
         ),
     'pairing': () => PairingView(
