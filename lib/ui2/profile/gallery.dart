@@ -47,7 +47,10 @@ import '../../models/metric.dart';
 import '../../models/activity_suggestion.dart';
 import '../screens/detected_activities.dart';
 import '../screens/band_status_card.dart' show BandSnapshot, BandStatusCard;
-import '../screens/today_cards.dart' show ActivityRingsCard, HealthMonitorCard;
+import '../screens/today_cards.dart'
+    show ActivityRingsCard, HealthMonitorCard, HealthScoreCard, StressCard, TodayActivitiesCard;
+import '../screens/day_timeline.dart' show Moment;
+import '../screens/health_screen.dart' show HealthspanCard;
 import '../guides/help_entry.dart';
 import '../screens/slot_scrub.dart';
 import '../activity/catalogue.dart';
@@ -104,6 +107,13 @@ const _ringsMeasured = HomeData(
 /// A full day for the Health monitor and Activity rings cards.
 const _todayVitals = HomeData(
   dayId: '2026-08-16',
+  readiness: Metric(value: 78, confidence: .8, tier: MetricTier.high),
+  sleepMin: Metric(value: 452, unit: 'min', confidence: .8),
+  sleepNeedMin: Metric(value: 470, unit: 'min', confidence: .8),
+  activeMin: Metric(value: 24, confidence: .8),
+  standHours: 9,
+  stress: Metric(value: 28, confidence: .8),
+  stressLevel: 'low',
   rhr: Metric(value: 54, confidence: .8, tier: MetricTier.high),
   hrv: Metric(value: 71, confidence: .8, tier: MetricTier.high),
   resp: Metric(value: 15.2, confidence: .8, tier: MetricTier.high),
@@ -877,6 +887,34 @@ Map<String, Widget> extraCases() => {
           const BandStatusCard(snapshot: BandSnapshot(paired: false)),
       'health_monitor': const HealthMonitorCard(_todayVitals),
       'activity_rings': const ActivityRingsCard(_todayVitals),
+      'health_score': const HealthScoreCard(_todayVitals),
+      'healthspan': HealthspanCard({
+        'hrv': [
+          for (var i = 0; i < 60; i++)
+            (t: 1786000000 + i * 86400, v: i < 30 ? 64.0 : 70.0)
+        ],
+        'resting_hr': [
+          for (var i = 0; i < 60; i++)
+            (t: 1786000000 + i * 86400, v: i < 30 ? 57.0 : 54.0)
+        ],
+      }),
+      'stress_card': const StressCard(_todayVitals),
+      'today_activities': TodayActivitiesCard([
+        Moment(
+            at: 1786924200,
+            until: 1786951320,
+            title: 'Asleep',
+            detail: '10:50 PM - 6:22 AM · 7h 32m',
+            icon: LucideIcons.moon,
+            color: C.blue),
+        Moment(
+            at: 1786978800,
+            until: 1786981500,
+            title: 'Running',
+            detail: '7:00 - 7:45 PM · 45 min',
+            icon: LucideIcons.footprints,
+            color: C.orange),
+      ]),
       'activity_proposal_nap': ActivityProposalCard(
         suggestion: ActivitySuggestion(id: 'nap-fixture', kind: ActivityKind.nap,
           startTs: 1787157000, endTs: 1787160600, revision: 0,

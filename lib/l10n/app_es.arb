@@ -4402,5 +4402,15 @@
   "healthLastRecorded": "Último registro · {day}",
   "profileHealthSyncSub": "Importa entrenamientos, pulso en reposo y mediciones de forma automática",
   "profileHealthSyncDenied": "{store} no permitió ninguna lectura. No se importó nada.",
-  "profileHealthSyncDone": "Conectado a {store}: {workouts} entrenamientos y {readings} mediciones. Los datos nuevos llegarán solos."
+  "profileHealthSyncDone": "Conectado a {store}: {workouts} entrenamientos y {readings} mediciones. Los datos nuevos llegarán solos.",
+  "homeRingsExercise": "Ejercicio {have} / {goal} min",
+  "homeRingsStand": "De pie {have} / {goal} h",
+  "homeHealthScore": "Puntuación de salud",
+  "homeHealthScoreSub": "Recuperación, sueño, corazón y actividad juntos",
+  "homeActivitiesToday": "Actividades de hoy",
+  "healthHealthspanTitle": "Esperanza de salud",
+  "healthHealthspanSub": "Últimos 30 días frente a los 30 anteriores",
+  "healthHealthspanBetter": "Tendencia más sana",
+  "healthHealthspanWorse": "Algunos valores empeoran",
+  "healthHealthspanSteady": "Estable"
 }

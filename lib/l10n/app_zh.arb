@@ -4402,5 +4402,15 @@
   "healthLastRecorded": "最近记录 · {day}",
   "profileHealthSyncSub": "自动导入锻炼、静息心率和测量读数",
   "profileHealthSyncDenied": "{store} 未允许读取，没有导入任何数据。",
-  "profileHealthSyncDone": "已连接 {store}：{workouts} 次锻炼，{readings} 条读数。新数据将自动导入。"
+  "profileHealthSyncDone": "已连接 {store}：{workouts} 次锻炼，{readings} 条读数。新数据将自动导入。",
+  "homeRingsExercise": "锻炼 {have} / {goal} 分钟",
+  "homeRingsStand": "站立 {have} / {goal} 小时",
+  "homeHealthScore": "健康评分",
+  "homeHealthScoreSub": "恢复、睡眠、心脏与活动的综合",
+  "homeActivitiesToday": "今日活动",
+  "healthHealthspanTitle": "健康寿命",
+  "healthHealthspanSub": "最近 30 天对比之前 30 天",
+  "healthHealthspanBetter": "趋势向好",
+  "healthHealthspanWorse": "部分指标下滑",
+  "healthHealthspanSteady": "保持稳定"
 }

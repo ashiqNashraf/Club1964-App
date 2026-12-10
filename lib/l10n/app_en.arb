@@ -20046,5 +20046,35 @@
         "type": "int"
       }
     }
-  }
+  },
+  "homeRingsExercise": "Exercise {have} / {goal} min",
+  "@homeRingsExercise": {
+    "placeholders": {
+      "have": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRingsStand": "Stand {have} / {goal} h",
+  "@homeRingsStand": {
+    "placeholders": {
+      "have": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "homeHealthScore": "Health score",
+  "homeHealthScoreSub": "Recovery, sleep, heart and activity together",
+  "homeActivitiesToday": "Today's activities",
+  "healthHealthspanTitle": "Healthspan",
+  "healthHealthspanSub": "Last 30 days against the 30 before",
+  "healthHealthspanBetter": "Trending healthier",
+  "healthHealthspanWorse": "Some signs slipping",
+  "healthHealthspanSteady": "Holding steady"
 }

@@ -23,6 +23,7 @@ import '../../data/lab_catalogue.dart';
 import '../../data/local_repository.dart';
 import '../../import/journal_csv_import.dart' show isValidDayLabel;
 import '../../l10n/app_localizations.dart';
+import '../../l10n/decimal_text.dart' show displayFixed;
 import '../../models/metric.dart';
 import '../../models/payloads.dart' show todayHeadlineOf;
 import '../../state/app_state.dart';
@@ -38,6 +39,7 @@ import 'ecg.dart' show EcgEntryCard, pairedIsMaverickOf;
 import 'findings_log.dart';
 import 'slot_scrub.dart';
 import 'home_screen.dart';
+import 'today_cards.dart' show metricDisc;
 import 'investigate.dart';
 import 'metric_detail.dart';
 import 'wellness_screen.dart';
@@ -1034,6 +1036,10 @@ class _HealthScreenState extends State<HealthScreen> with RevisionReload {
           ]),
         ),
       for (final g in gaps) ...[const SizedBox(height: S.x3), g],
+      if (healthspanTrends(d.charts).isNotEmpty) ...[
+        const SizedBox(height: S.x3),
+        HealthspanCard(d.charts),
+      ],
       // The active wearable's heart rows, each with its class, source line
       // and reason. Nothing on a WHOOP-only install, nor when handed data.
       if (widget.data == null) const WearableCells(kHealthWearableRows),
@@ -2043,5 +2049,144 @@ bool _cycleTrackingOn(BuildContext c) {
     return c.select<AppState, bool>((a) => a.cycleTrackingEnabled);
   } on ProviderNotFoundException {
     return false;
+  }
+}
+
+/// One Healthspan line: the mean of the newest 30 days against the 30 before.
+typedef SpanTrend = ({String key, double recent, double prior});
+
+/// Healthspan, the Hume idea done from stored data only: for each series, the
+/// mean of the 30 days ending at its newest point against the 30 days before
+/// that. A series with fewer than 7 points in either window is left out, so a
+/// two-week-old install shows nothing rather than a trend made of noise.
+List<SpanTrend> healthspanTrends(Map<String, List<ChartPoint>> charts) {
+  const day = 86400;
+  final out = <SpanTrend>[];
+  for (final k in const ['hrv', 'resting_hr', 'sleep', 'resp_rate']) {
+    final pts = charts[k] ?? const <ChartPoint>[];
+    if (pts.isEmpty) continue;
+    final newest = pts.map((p) => p.t).reduce((a, b) => a > b ? a : b);
+    final recent = [
+      for (final p in pts)
+        if (p.t > newest - 30 * day) p.v
+    ];
+    final prior = [
+      for (final p in pts)
+        if (p.t <= newest - 30 * day && p.t > newest - 60 * day) p.v
+    ];
+    if (recent.length < 7 || prior.length < 7) continue;
+    double mean(List<double> v) => v.reduce((a, b) => a + b) / v.length;
+    out.add((key: k, recent: mean(recent), prior: mean(prior)));
+  }
+  return out;
+}
+
+class HealthspanCard extends StatelessWidget {
+  final Map<String, List<ChartPoint>> charts;
+  const HealthspanCard(this.charts, {super.key});
+
+  @override
+  Widget build(BuildContext c) {
+    final p = P.of(c);
+    final l = AppLocalizations.of(c);
+    final trends = healthspanTrends(charts);
+    if (trends.isEmpty) return const SizedBox.shrink();
+    // Which way is better, per series. Breathing rate takes no side.
+    int better(SpanTrend t) {
+      final delta = t.recent - t.prior;
+      if ((delta.abs() / (t.prior.abs() + 1e-9)) < .02) return 0;
+      return switch (t.key) {
+        'hrv' || 'sleep' => delta > 0 ? 1 : -1,
+        'resting_hr' => delta < 0 ? 1 : -1,
+        _ => 0,
+      };
+    }
+
+    final score = trends.fold<int>(0, (a, t) => a + better(t));
+    final verdict = score > 0
+        ? (l?.healthHealthspanBetter ?? 'Trending healthier')
+        : score < 0
+            ? (l?.healthHealthspanWorse ?? 'Some signs slipping')
+            : (l?.healthHealthspanSteady ?? 'Holding steady');
+    final verdictHue = score > 0
+        ? C.green
+        : score < 0
+            ? C.gold
+            : C.blue;
+
+    (String, IconData, Color, String) meta(String k, double v) => switch (k) {
+          'hrv' => (l?.healthRowHrv ?? 'HRV', LucideIcons.activity, C.green,
+              '${v.round()} ms'),
+          'resting_hr' => (
+              l?.healthRowRestingHr ?? 'Resting heart rate',
+              LucideIcons.heart,
+              C.red,
+              '${v.round()} bpm'
+            ),
+          'sleep' => (l?.healthRowSleep ?? 'Sleep', LucideIcons.moon, C.indigo,
+              hm(v)),
+          _ => (
+              l?.healthRowRespRate ?? 'Respiratory rate',
+              LucideIcons.wind,
+              C.teal,
+              '${displayFixed(v, 1)} br/min'
+            ),
+        };
+
+    return Surface(
+      key: const ValueKey('health-healthspan'),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          metricDisc(c, LucideIcons.sprout, C.green, size: 36),
+          const SizedBox(width: S.x3),
+          Expanded(
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(l?.healthHealthspanTitle ?? 'Healthspan',
+                  style: F.head.copyWith(color: p.ink)),
+              Text(
+                  l?.healthHealthspanSub ??
+                      'Last 30 days against the 30 before',
+                  style: F.cap.copyWith(color: p.ink3)),
+            ]),
+          ),
+          Text(verdict,
+              style: F.cap.copyWith(
+                  color: p.on(verdictHue), fontWeight: FontWeight.w600)),
+        ]),
+        const SizedBox(height: S.x2),
+        for (final t in trends)
+          Builder(builder: (c) {
+            final (name, icon, hue, now) = meta(t.key, t.recent);
+            final was = meta(t.key, t.prior).$4;
+            final b = better(t);
+            final arrow = t.recent > t.prior
+                ? LucideIcons.trendingUp
+                : t.recent < t.prior
+                    ? LucideIcons.trendingDown
+                    : LucideIcons.minus;
+            return Padding(
+              padding: const EdgeInsets.symmetric(vertical: S.x2),
+              child: Row(children: [
+                metricDisc(c, icon, hue, size: 28),
+                const SizedBox(width: S.x3),
+                Expanded(
+                    child:
+                        Text(name, style: F.body.copyWith(color: p.ink2))),
+                Text('$was → $now',
+                    style: F.cap.copyWith(color: p.ink3)),
+                const SizedBox(width: S.x2),
+                Icon(arrow,
+                    size: 16,
+                    color: p.on(b > 0
+                        ? C.green
+                        : b < 0
+                            ? C.gold
+                            : C.n500)),
+              ]),
+            );
+          }),
+      ]),
+    );
   }
 }

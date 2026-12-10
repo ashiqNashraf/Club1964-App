@@ -10167,5 +10167,35 @@
         "type": "int"
       }
     }
-  }
+  },
+  "homeRingsExercise": "Упражнения {have} / {goal} мин",
+  "@homeRingsExercise": {
+    "placeholders": {
+      "have": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRingsStand": "Стоя {have} / {goal} ч",
+  "@homeRingsStand": {
+    "placeholders": {
+      "have": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "homeHealthScore": "Индекс здоровья",
+  "homeHealthScoreSub": "Восстановление, сон, сердце и активность вместе",
+  "homeActivitiesToday": "Активности за сегодня",
+  "healthHealthspanTitle": "Здоровое долголетие",
+  "healthHealthspanSub": "Последние 30 дней против предыдущих 30",
+  "healthHealthspanBetter": "Тенденция к улучшению",
+  "healthHealthspanWorse": "Некоторые показатели хуже",
+  "healthHealthspanSteady": "Стабильно"
 }

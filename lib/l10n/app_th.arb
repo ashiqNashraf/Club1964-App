@@ -18004,5 +18004,15 @@
   "healthLastRecorded": "บันทึกล่าสุด · {day}",
   "profileHealthSyncSub": "ดึงการออกกำลังกาย ชีพจรขณะพัก และค่าที่วัดมาโดยอัตโนมัติ",
   "profileHealthSyncDenied": "{store} ไม่อนุญาตให้อ่านข้อมูล จึงไม่ได้ดึงอะไรมา",
-  "profileHealthSyncDone": "เชื่อมต่อ {store} แล้ว: ออกกำลังกาย {workouts} ครั้ง และค่าที่วัด {readings} รายการ ข้อมูลใหม่จะเข้ามาเอง"
+  "profileHealthSyncDone": "เชื่อมต่อ {store} แล้ว: ออกกำลังกาย {workouts} ครั้ง และค่าที่วัด {readings} รายการ ข้อมูลใหม่จะเข้ามาเอง",
+  "homeRingsExercise": "ออกกำลัง {have} / {goal} นาที",
+  "homeRingsStand": "ยืน {have} / {goal} ชม.",
+  "homeHealthScore": "คะแนนสุขภาพ",
+  "homeHealthScoreSub": "การฟื้นตัว การนอน หัวใจ และกิจกรรมรวมกัน",
+  "homeActivitiesToday": "กิจกรรมวันนี้",
+  "healthHealthspanTitle": "ช่วงชีวิตสุขภาพดี",
+  "healthHealthspanSub": "30 วันล่าสุดเทียบกับ 30 วันก่อนหน้า",
+  "healthHealthspanBetter": "แนวโน้มดีขึ้น",
+  "healthHealthspanWorse": "บางค่าลดลง",
+  "healthHealthspanSteady": "คงที่"
 }

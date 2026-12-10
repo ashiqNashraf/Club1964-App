@@ -87,7 +87,8 @@ import 'package:share_plus/share_plus.dart' show Share, XFile;
 import 'ai_briefing.dart' show AiBriefingScreen;
 import 'coach.dart';
 import 'detected_activities.dart';
-import 'day_timeline.dart' show DayTimelineScreen;
+import 'day_steps.dart' show DayStepSpan, hourlySteps;
+import 'day_timeline.dart' show DayTimelineScreen, Moment, dayMoments;
 import 'health_screen.dart' show skinTempText;
 import 'metric_detail.dart';
 import 'readiness_detail.dart';
@@ -2143,6 +2144,20 @@ class HomeData {
   final bool rhrProvisional;
   final bool hrvProvisional;
 
+  /// Movement minutes (`active_min`), the Exercise ring.
+  final Metric activeMin;
+
+  /// Hours of the day with stepping in them, the Stand ring. Null when no
+  /// step spans were stored for the day.
+  final int? standHours;
+
+  /// Last night's stress score (0-100) and its level token.
+  final Metric stress;
+  final String? stressLevel;
+
+  /// Today's sleep, naps and sessions, in time order.
+  final List<Moment> activities;
+
   const HomeData({
     this.name,
     this.dayId,
@@ -2178,6 +2193,11 @@ class HomeData {
     this.resp = Metric.empty,
     this.spo2 = Metric.empty,
     this.skinTemp,
+    this.activeMin = Metric.empty,
+    this.standHours,
+    this.stress = Metric.empty,
+    this.stressLevel,
+    this.activities = const [],
   });
 
   /// The three illness fields, replaced together. Test-facing sugar, and they
@@ -2218,6 +2238,11 @@ class HomeData {
         resp: resp,
         spo2: spo2,
         skinTemp: skinTemp,
+        activeMin: activeMin,
+        standHours: standHours,
+        stress: stress,
+        stressLevel: stressLevel,
+        activities: activities,
       );
 
   /// A day OTHER than today, for the Home day switcher.
@@ -2382,6 +2407,43 @@ class HomeData {
         ? null
         : await LocalDb.readinessAbsentDiag(
             (today['status'] as Map?)?['today_day']?.toString());
+    final stressBlock = today['stress'];
+    // Stand: hours with stepping, off the same hourly split the Steps screen
+    // draws. ponytail: 25 steps in an hour counts as "moved this hour"; an
+    // accelerometer stand detector is the upgrade.
+    int? standHours;
+    try {
+      final st = await repo.getDaySteps(todayDay);
+      final spans = [
+        for (final s in (st['spans'] as List? ?? const []))
+          if (s is Map &&
+              s['start_ts'] is num &&
+              s['end_ts'] is num &&
+              s['steps'] is num)
+            DayStepSpan(
+              startTs: (s['start_ts'] as num).toInt(),
+              endTs: (s['end_ts'] as num).toInt(),
+              steps: (s['steps'] as num).toInt(),
+              fromBand: s['source'] != 'phone',
+            ),
+      ];
+      if (spans.isNotEmpty) {
+        final (band, phone) = hourlySteps(spans);
+        standHours = [
+          for (var h = 0; h < 24; h++)
+            if ((band[h] ?? 0) + (phone[h] ?? 0) >= 25) h,
+        ].length;
+      }
+    } catch (_) {}
+    var activities = const <Moment>[];
+    try {
+      final tl = await repo.getDayTimeline(todayDay);
+      // Spans only (sleep, naps, sessions): a point moment is a day extreme.
+      activities = [
+        for (final m in dayMoments(timeline: tl, l: l))
+          if (m.until != null) m,
+      ];
+    } catch (_) {}
 
     return HomeData(
       name: profile['name']?.toString(),
@@ -2430,6 +2492,11 @@ class HomeData {
           ? (strain['strain_target'] as Map).cast<String, dynamic>()
           : null,
       insightsStale: staleReasonOf(cd),
+      activeMin: metricOf(d('active_min')),
+      standHours: standHours,
+      stress: metricOf(stressBlock is Map ? stressBlock['score'] : null),
+      stressLevel: stressBlock is Map ? stressBlock['level']?.toString() : null,
+      activities: activities,
     );
   }
 }
@@ -3166,10 +3233,19 @@ class _HomeScreenState extends State<HomeScreen> with RevisionReload {
         ],
         // Vitals only already lists these as At a glance tiles.
         if (!VitalsOnlyMode.instance.on) ...[
+          HealthScoreCard(d),
+          const SizedBox(height: S.x3),
           HealthMonitorCard(d),
           const SizedBox(height: S.x3),
           ActivityRingsCard(d),
           const SizedBox(height: S.x3),
+          if (isToday) ...[
+            StressCard(d, onBreathe: () => go(c, const CalmBreathing())),
+            const SizedBox(height: S.x3),
+            TodayActivitiesCard(d.activities,
+                onTap: () => go(c, const DayTimelineScreen())),
+            const SizedBox(height: S.x3),
+          ],
         ],
 
         // ── the rollup was withheld, not absent ──

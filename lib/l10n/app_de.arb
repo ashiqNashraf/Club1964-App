@@ -4402,5 +4402,15 @@
   "healthLastRecorded": "Zuletzt gemessen · {day}",
   "profileHealthSyncSub": "Workouts, Ruhepuls und Messwerte automatisch übernehmen",
   "profileHealthSyncDenied": "{store} hat keinen Lesezugriff erlaubt. Es wurde nichts übernommen.",
-  "profileHealthSyncDone": "Mit {store} verbunden: {workouts} Workouts und {readings} Messwerte. Neue Daten kommen ab jetzt von selbst."
+  "profileHealthSyncDone": "Mit {store} verbunden: {workouts} Workouts und {readings} Messwerte. Neue Daten kommen ab jetzt von selbst.",
+  "homeRingsExercise": "Training {have} / {goal} Min.",
+  "homeRingsStand": "Stehen {have} / {goal} Std.",
+  "homeHealthScore": "Gesundheitswert",
+  "homeHealthScoreSub": "Erholung, Schlaf, Herz und Aktivität zusammen",
+  "homeActivitiesToday": "Heutige Aktivitäten",
+  "healthHealthspanTitle": "Gesundheitsspanne",
+  "healthHealthspanSub": "Letzte 30 Tage gegenüber den 30 davor",
+  "healthHealthspanBetter": "Tendenz gesünder",
+  "healthHealthspanWorse": "Einige Werte lassen nach",
+  "healthHealthspanSteady": "Stabil"
 }

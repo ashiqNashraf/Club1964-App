@@ -4402,5 +4402,15 @@
   "healthLastRecorded": "पिछली रिकॉर्डिंग · {day}",
   "profileHealthSyncSub": "वर्कआउट, आराम की धड़कन और रीडिंग अपने-आप लाएँ",
   "profileHealthSyncDenied": "{store} ने पढ़ने की अनुमति नहीं दी। कुछ नहीं लाया गया।",
-  "profileHealthSyncDone": "{store} से जुड़ गया: {workouts} वर्कआउट और {readings} रीडिंग। नया डेटा अब अपने-आप आएगा।"
+  "profileHealthSyncDone": "{store} से जुड़ गया: {workouts} वर्कआउट और {readings} रीडिंग। नया डेटा अब अपने-आप आएगा।",
+  "homeRingsExercise": "व्यायाम {have} / {goal} मिनट",
+  "homeRingsStand": "खड़े रहना {have} / {goal} घंटे",
+  "homeHealthScore": "हेल्थ स्कोर",
+  "homeHealthScoreSub": "रिकवरी, नींद, दिल और गतिविधि एक साथ",
+  "homeActivitiesToday": "आज की गतिविधियाँ",
+  "healthHealthspanTitle": "हेल्थस्पैन",
+  "healthHealthspanSub": "पिछले 30 दिन बनाम उससे पहले के 30 दिन",
+  "healthHealthspanBetter": "सेहत बेहतर हो रही है",
+  "healthHealthspanWorse": "कुछ संकेत कमज़ोर",
+  "healthHealthspanSteady": "स्थिर"
 }
