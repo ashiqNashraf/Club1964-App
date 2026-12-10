@@ -431,12 +431,18 @@ enum SW {
       let zones = Self.zones(twoSided, p)
       // The dot, on the arc's centre line: 0 degrees is 3 o'clock, z = 0 is
       // the top (-90), each z is 50 degrees.
-      let angle = (-90 + min(max(z, -3), 3) / 3 * 150) * .pi / 180
+      // Typed in steps: the one-line Double/CGFloat mix timed out the type
+      // checker on Xcode 16.
+      let zc: Double = min(max(z, -3), 3)
+      let angle: Double = (-90.0 + zc / 3.0 * 150.0) * Double.pi / 180.0
+      let dx: CGFloat = r * CGFloat(cos(angle))
+      let dy: CGFloat = r * CGFloat(sin(angle))
+      let stroke = StrokeStyle(lineWidth: line, lineCap: .round)
       ZStack {
         ForEach(Array(zones.enumerated()), id: \.offset) { _, zone in
           Circle()
             .trim(from: Self.at(zone.0), to: Self.at(zone.1))
-            .stroke(zone.2, style: StrokeStyle(lineWidth: line, lineCap: .round))
+            .stroke(zone.2, style: stroke)
             .rotationEffect(.degrees(120)) // trim 0 at 7 o'clock, the arc's start
         }
         ZStack {
@@ -444,7 +450,7 @@ enum SW {
           Circle().fill(dotColor(p)).frame(width: line * 1.6, height: line * 1.6)
           Circle().fill(p.card).frame(width: line * 0.8, height: line * 0.8)
         }
-        .offset(x: r * cos(angle), y: r * sin(angle))
+        .offset(x: dx, y: dy)
         Image(systemName: symbol)
           .font(.system(size: size * 0.32, weight: .medium))
           .foregroundStyle(iconColor)
