@@ -4467,5 +4467,7 @@
   "pairChecklistOtherApp": "Fermez l’app WHOOP et toute autre app de bracelet, ou supprimez-les. Un bracelet connecté à une autre app n’apparaît pas dans la liste.",
   "pairChecklistForget": "Dans Réglages, Bluetooth, touchez le i à côté de WHOOP et choisissez Oublier cet appareil, s’il y figure.",
   "pairChecklistWake": "Retirez le bracelet, touchez le dessus jusqu’à ce qu’il clignote en bleu et gardez le téléphone à proximité.",
-  "bodyAnalysisRowSub": "Poids, masse grasse et âge physique"
+  "bodyAnalysisRowSub": "Poids, masse grasse et âge physique",
+  "healthNoEntitlement": "Cette copie de Club 1964 a été installée sans accès à Santé, l’iPhone ne peut donc pas vous le demander. Il revient seulement si l’app est réinstallée avec HealthKit autorisé.",
+  "healthTurnOnInSettings": "Ouvrez Réglages, Santé, Accès aux données et appareils, Club 1964, activez tout, puis touchez à nouveau Importer."
 }

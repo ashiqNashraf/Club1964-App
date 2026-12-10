@@ -4467,5 +4467,7 @@
   "pairChecklistOtherApp": "关闭 WHOOP 应用和其他手环应用，或将其删除。已连接到其他应用的手环不会出现在列表中。",
   "pairChecklistForget": "在“设置”“蓝牙”中，轻点 WHOOP 旁的 i，然后选择“忽略此设备”（如果列出）。",
   "pairChecklistWake": "取下手环，轻点顶部直到闪蓝光，并让手机靠近。",
-  "bodyAnalysisRowSub": "体重、体脂和健身年龄"
+  "bodyAnalysisRowSub": "体重、体脂和健身年龄",
+  "healthNoEntitlement": "此 Club 1964 副本安装时没有 Apple 健康访问权限，因此 iPhone 无法向你请求。只有在允许 HealthKit 的情况下重新安装应用才能恢复。",
+  "healthTurnOnInSettings": "打开“设置”“健康”“数据访问与设备”“Club 1964”，打开全部，然后再次轻点导入。"
 }

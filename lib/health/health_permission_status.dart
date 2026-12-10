@@ -97,6 +97,28 @@ class HealthPermissionSummary {
   bool get allAuthorized => total > 0 && authorized == total;
 }
 
+/// Club 1964: why Apple Health refused a request. [entitlement] is true when
+/// HealthKit says this copy of the app carries no HealthKit entitlement (the
+/// installer removed it), so no sheet can ever appear; [detail] is
+/// HealthKit's own message. Null off iOS, without a store, or when HealthKit
+/// gave no error (the user's own choice).
+Future<({bool entitlement, String detail})?> appleHealthRefusal(
+    {MethodChannel channel =
+        const MethodChannel('openstrap/health_auth')}) async {
+  try {
+    final r = await channel.invokeMapMethod<String, Object?>('probe');
+    if (r == null || r['available'] != true) return null;
+    final detail = (r['message'] ?? '').toString();
+    if (detail.isEmpty) return null;
+    return (
+      entitlement: detail.toLowerCase().contains('entitlement'),
+      detail: detail,
+    );
+  } catch (_) {
+    return null;
+  }
+}
+
 /// Reads per-type write status. Implemented by the native channel bridge;
 /// injectable so tests can mock the platform reply.
 abstract class HealthAuthReader {

@@ -47,6 +47,26 @@ enum HealthAuthBridge {
         store.requestAuthorization(toShare: nil, read: [t]) { ok, _ in
           DispatchQueue.main.async { result(ok) }
         }
+      // Club 1964: why a request came back refused. The `health` plugin
+      // returns a bare false; HealthKit's own error says whether this copy of
+      // the app was installed without the HealthKit entitlement.
+      case "probe":
+        guard HKHealthStore.isHealthDataAvailable(),
+              let t = HKObjectType.quantityType(forIdentifier: .bodyMass) else {
+          result(["available": false])
+          return
+        }
+        store.requestAuthorization(toShare: nil, read: [t]) { ok, error in
+          let ns = error as NSError?
+          DispatchQueue.main.async {
+            result([
+              "available": true,
+              "ok": ok,
+              "code": ns?.code ?? 0,
+              "message": ns?.localizedDescription ?? "",
+            ])
+          }
+        }
       case "vo2maxSamples":
         guard HKHealthStore.isHealthDataAvailable(),
               let t = HKSampleType.quantityType(forIdentifier: .vo2Max) else {

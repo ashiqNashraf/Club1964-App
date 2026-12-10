@@ -20265,5 +20265,7 @@
   "pairChecklistOtherApp": "Close the WHOOP app and any other band app, or delete them. A band that is connected to another app does not show in the list.",
   "pairChecklistForget": "In Settings, Bluetooth, tap the i next to WHOOP and choose Forget This Device, if it is listed.",
   "pairChecklistWake": "Take the band off, tap the top until it flashes blue, and keep the phone close.",
-  "bodyAnalysisRowSub": "Weight, body fat and fitness age"
+  "bodyAnalysisRowSub": "Weight, body fat and fitness age",
+  "healthNoEntitlement": "This copy of Club 1964 was installed without Apple Health access, so the iPhone cannot ask you for it. It comes back only when the app is installed again with HealthKit allowed.",
+  "healthTurnOnInSettings": "Open Settings, Health, Data Access & Devices, Club 1964, turn on all, then tap Import again."
 }

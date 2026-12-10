@@ -4467,5 +4467,7 @@
   "pairChecklistOtherApp": "Cierra la app de WHOOP y cualquier otra app de pulseras, o elimínalas. Una pulsera conectada a otra app no aparece en la lista.",
   "pairChecklistForget": "En Ajustes, Bluetooth, toca la i junto a WHOOP y elige Omitir este dispositivo, si aparece.",
   "pairChecklistWake": "Quítate la pulsera, toca la parte superior hasta que parpadee en azul y mantén el teléfono cerca.",
-  "bodyAnalysisRowSub": "Peso, grasa corporal y edad física"
+  "bodyAnalysisRowSub": "Peso, grasa corporal y edad física",
+  "healthNoEntitlement": "Esta copia de Club 1964 se instaló sin acceso a Salud, así que el iPhone no puede pedírtelo. Solo vuelve si la app se instala de nuevo con HealthKit permitido.",
+  "healthTurnOnInSettings": "Abre Ajustes, Salud, Acceso a datos y dispositivos, Club 1964, activa todo y vuelve a tocar Importar."
 }

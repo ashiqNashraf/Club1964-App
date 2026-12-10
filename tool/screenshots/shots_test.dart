@@ -13,11 +13,20 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
+import 'package:openstrap_edge/health/health_measurement_import.dart'
+    show kKindBodyFat, kKindVo2max, kKindWeight;
+import 'package:openstrap_edge/health/health_store_view.dart'
+    show StoreSnapshot;
 import 'package:openstrap_edge/l10n/app_localizations.dart';
 import 'package:openstrap_edge/models/metric.dart';
 import 'package:openstrap_edge/state/app_state.dart';
 import 'package:openstrap_edge/sync/paired_device.dart';
 import 'package:openstrap_edge/ui2/activity/day_strain.dart';
+import 'package:openstrap_edge/ui2/onboarding/pairing.dart'
+    show PairPhase, PairingView;
+import 'package:openstrap_edge/ui2/screens/body_screen.dart'
+    show BodyData, BodyTrendCard, FitnessAgeCard;
+import 'package:openstrap_edge/ui2/screens/store_cards.dart' show BodyCard;
 import 'package:openstrap_edge/ui2/screens/screens.dart';
 import 'package:openstrap_edge/ui2/ui2.dart';
 import '../../test/support/lexend.dart';
@@ -72,7 +81,56 @@ Map<String, Widget Function()> _screens() {
   final onset = _today.subtract(const Duration(minutes: 70));
   final wake = _today.add(const Duration(hours: 6, minutes: 52));
   final o = _ts(onset);
+  // Club 1964: a scale every other day for 90 days, and an Apple Watch VO2max.
+  final now = _ts(_today.add(const Duration(hours: 7)));
+  final body = BodyData(
+    series: {
+      kKindWeight: [
+        for (var i = 0; i < 45; i++)
+          (value: 76.8 - i * .04 + (i % 3) * .2, source: 'Withings', ts: now - i * 2 * 86400),
+      ],
+      kKindBodyFat: [
+        for (var i = 0; i < 45; i++)
+          (value: 18.2 + i * .03 - (i % 4) * .1, source: 'Withings', ts: now - i * 2 * 86400),
+      ],
+      kKindVo2max: [
+        for (var i = 0; i < 12; i++)
+          (value: 47.1 - i * .15, source: 'Apple Watch', ts: now - i * 7 * 86400),
+      ],
+    },
+  );
   return {
+    'body-analysis': () => SafeArea(
+          child: ListView(
+            padding: const EdgeInsets.all(S.x4),
+            children: [
+              const NavBar('Body analysis'),
+              const SizedBox(height: S.x3),
+              FitnessAgeCard(data: body, sex: 'm', ageYears: 31),
+              for (final k in [kKindWeight, kKindBodyFat, kKindVo2max]) ...[
+                const SizedBox(height: S.x3),
+                BodyTrendCard(k, body.series[k]!),
+              ],
+            ],
+          ),
+        ),
+    'body-entry': () => SafeArea(
+          child: ListView(
+            padding: const EdgeInsets.all(S.x4),
+            children: const [
+              BodyCard(data: StoreSnapshot()),
+              FitnessAgeCard(
+                  data: BodyData(runVo2max: (value: 46.3, ts: 1786000000)),
+                  sex: 'm',
+                  ageYears: 31,
+                  compact: true),
+            ],
+          ),
+        ),
+    'pairing': () => PairingView(
+        phase: PairPhase.idle, onPair: () {}, onSkip: () {}),
+    'pairing-not-in-list': () => PairingView(
+        phase: PairPhase.cancelled, onPair: () {}, onSkip: () {}),
     'today': () => HomeScreen(
           data: HomeData(
             // A generic name: these images are public.
@@ -201,7 +259,9 @@ void main() {
 
   for (final e in _screens().entries) {
     testWidgets('screenshot ${e.key}', (t) async {
-      t.view.physicalSize = const Size(390 * 3, 844 * 3);
+      // The pairing and body screens scroll; show them whole.
+      final tall = e.key.startsWith('pairing') || e.key == 'body-analysis';
+      t.view.physicalSize = Size(390 * 3, (tall ? 1400 : 844) * 3.0);
       t.view.devicePixelRatio = 3;
       addTearDown(t.view.reset);
       // ignore: invalid_use_of_visible_for_testing_member

@@ -32,7 +32,7 @@ import '../../data/off_lookup.dart';
 import '../../health/health_export.dart' show HealthExporter, HealthLinkState;
 import '../../health/health_import_state.dart';
 import '../../health/health_permission_status.dart'
-    show HealthPermissionSummary, HealthWriteAuth;
+    show HealthPermissionSummary, HealthWriteAuth, appleHealthRefusal;
 import '../../health/health_profile_import.dart';
 import '../../l10n/app_localizations.dart';
 import '../../platform/tasker_bridge.dart';
@@ -2080,6 +2080,26 @@ class EditProfile extends StatelessWidget {
         // user has not asked us to read is how the whole set gets denied at
         // once.
         if (!await importer.requestPermission()) {
+          // Club 1964: on iPhone, say which of the two it is. A copy installed
+          // without HealthKit can never show the sheet; one that has it was
+          // turned off in Settings.
+          if (isAppleHealth) {
+            final why = await appleHealthRefusal();
+            if (why != null && why.entitlement) {
+              return (
+                '${l?.healthNoEntitlement ?? 'This copy of Club 1964 was installed without Apple Health access, so the iPhone cannot ask you for it. It comes back only when the app is installed again with HealthKit allowed.'}\n${why.detail}',
+                true,
+                null,
+              );
+            }
+            return (
+              l?.healthTurnOnInSettings ??
+                  'Open Settings, Health, Data Access & Devices, Club 1964, '
+                      'turn on all, then tap Import again.',
+              true,
+              null,
+            );
+          }
           return (
             l?.settingsImportNoPermission(storeName) ??
                 '$storeName did not grant those fields. Nothing was read.',
