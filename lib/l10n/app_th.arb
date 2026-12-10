@@ -18063,5 +18063,10 @@
   "fitnessAgeHow": "อายุที่ค่า VO2max เฉลี่ยตรงกับของคุณ จากผู้ใหญ่สุขภาพดี 3,816 คนในนอร์เวย์ (การศึกษา HUNT)",
   "fitnessAgeNeedVo2": "ต้องมี VO2max บันทึกการวิ่งด้วย GPS ในแอป หรือให้ Apple Watch วัด",
   "fitnessAgeNeedSex": "ระบุเพศในโปรไฟล์เพื่อดูอายุฟิตเนส",
-  "vo2maxLabel": "VO2max"
+  "vo2maxLabel": "VO2max",
+  "pairChecklistTitle": "ก่อนจับคู่",
+  "pairChecklistNotInList": "ไม่พบสายรัดในรายการ?",
+  "pairChecklistOtherApp": "ปิดแอป WHOOP และแอปสายรัดอื่น ๆ หรือลบออก สายรัดที่เชื่อมต่อกับแอปอื่นอยู่จะไม่แสดงในรายการ",
+  "pairChecklistForget": "ในการตั้งค่า บลูทูธ แตะ i ข้าง WHOOP แล้วเลือกลืมอุปกรณ์นี้ ถ้ามีอยู่",
+  "pairChecklistWake": "ถอดสายรัดออก แตะด้านบนจนกระพริบเป็นสีฟ้า และวางโทรศัพท์ไว้ใกล้ ๆ"
 }

@@ -4461,5 +4461,10 @@
   "fitnessAgeHow": "平均 VO2max 与你相同的年龄，基于挪威 3816 名健康成年人（HUNT 研究）。",
   "fitnessAgeNeedVo2": "需要 VO2max。在应用中用 GPS 记录一次跑步，或让 Apple Watch 测量。",
   "fitnessAgeNeedSex": "在个人资料中设置性别即可查看体能年龄。",
-  "vo2maxLabel": "VO2max"
+  "vo2maxLabel": "VO2max",
+  "pairChecklistTitle": "配对前",
+  "pairChecklistNotInList": "列表中没有手环？",
+  "pairChecklistOtherApp": "关闭 WHOOP 应用和其他手环应用，或将其删除。已连接到其他应用的手环不会出现在列表中。",
+  "pairChecklistForget": "在“设置”“蓝牙”中，轻点 WHOOP 旁的 i，然后选择“忽略此设备”（如果列出）。",
+  "pairChecklistWake": "取下手环，轻点顶部直到闪蓝光，并让手机靠近。"
 }

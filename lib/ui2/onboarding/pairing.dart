@@ -367,6 +367,13 @@ class PairingView extends StatelessWidget {
               const SizedBox(height: S.x8),
               Center(child: CircularProgressIndicator(color: p.on(C.blue))),
             ],
+            // Club 1964: the usual reason a band is missing from the list is
+            // another app on this phone holding it, so say how to free it
+            // before the first scan and again when the list came up empty.
+            if (phase == PairPhase.idle || phase == PairPhase.cancelled) ...[
+              const SizedBox(height: S.x6),
+              _Checklist(wake: phase == PairPhase.cancelled),
+            ],
             ..._advice(c, phase, detail),
             const SizedBox(height: S.x8),
             BigButton(_cta(c, phase),
@@ -485,6 +492,56 @@ class PairingView extends StatelessWidget {
         ],
       _ => const [],
     };
+  }
+}
+
+/// Club 1964: what frees a band that is hidden from the list. A real
+/// sequence, so the steps are numbered. [wake] adds the last step, which the
+/// idle screen's own text already says.
+class _Checklist extends StatelessWidget {
+  final bool wake;
+  const _Checklist({this.wake = false});
+
+  @override
+  Widget build(BuildContext c) {
+    final p = P.of(c);
+    final l = AppLocalizations.of(c);
+    final steps = [
+      l?.pairChecklistOtherApp ??
+          'Close the WHOOP app and any other band app, or delete them. A band '
+              'that is connected to another app does not show in the list.',
+      l?.pairChecklistForget ??
+          'In Settings, Bluetooth, tap the i next to WHOOP and choose Forget '
+              'This Device, if it is listed.',
+      if (wake)
+        l?.pairChecklistWake ??
+            'Take the band off, tap the top until it flashes blue, and keep '
+                'the phone close.',
+    ];
+    return Surface(
+      key: const ValueKey('pair-checklist'),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(
+            wake
+                ? (l?.pairChecklistNotInList ?? 'Band not in the list?')
+                : (l?.pairChecklistTitle ?? 'Before you pair'),
+            style: F.head.copyWith(color: p.ink)),
+        for (var i = 0; i < steps.length; i++) ...[
+          const SizedBox(height: S.x3),
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            SizedBox(
+              width: 24,
+              child: Text('${i + 1}.',
+                  style: F.body.copyWith(
+                      color: p.on(C.blue), fontWeight: FontWeight.w600)),
+            ),
+            Expanded(
+                child:
+                    Text(steps[i], style: F.body.copyWith(color: p.ink2))),
+          ]),
+        ],
+      ]),
+    );
   }
 }
 

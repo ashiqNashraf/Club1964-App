@@ -4461,5 +4461,10 @@
   "fitnessAgeHow": "Das Alter, dessen durchschnittliche VO2max deiner entspricht, bei 3.816 gesunden Erwachsenen in Norwegen (HUNT-Studie).",
   "fitnessAgeNeedVo2": "Braucht eine VO2max. Zeichne einen Lauf mit GPS in der App auf oder lass eine Apple Watch sie messen.",
   "fitnessAgeNeedSex": "Gib dein Geschlecht im Profil an, um dein Fitnessalter zu sehen.",
-  "vo2maxLabel": "VO2max"
+  "vo2maxLabel": "VO2max",
+  "pairChecklistTitle": "Vor dem Koppeln",
+  "pairChecklistNotInList": "Band nicht in der Liste?",
+  "pairChecklistOtherApp": "Schließe die WHOOP-App und jede andere Band-App oder lösche sie. Ein Band, das mit einer anderen App verbunden ist, erscheint nicht in der Liste.",
+  "pairChecklistForget": "Tippe in Einstellungen, Bluetooth auf das i neben WHOOP und wähle Dieses Gerät ignorieren, falls es dort steht.",
+  "pairChecklistWake": "Nimm das Band ab, tippe oben darauf, bis es blau blinkt, und halte das Telefon nah daran."
 }

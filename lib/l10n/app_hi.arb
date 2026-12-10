@@ -4461,5 +4461,10 @@
   "fitnessAgeHow": "वह आयु जिसका औसत VO2max आपके बराबर है, नॉर्वे के 3,816 स्वस्थ वयस्कों में (HUNT अध्ययन)।",
   "fitnessAgeNeedVo2": "VO2max चाहिए। ऐप में GPS के साथ दौड़ रिकॉर्ड करें, या Apple Watch से मापें।",
   "fitnessAgeNeedSex": "फिटनेस आयु देखने के लिए प्रोफ़ाइल में अपना लिंग चुनें।",
-  "vo2maxLabel": "VO2max"
+  "vo2maxLabel": "VO2max",
+  "pairChecklistTitle": "पेयर करने से पहले",
+  "pairChecklistNotInList": "बैंड सूची में नहीं है?",
+  "pairChecklistOtherApp": "WHOOP ऐप और कोई भी दूसरा बैंड ऐप बंद करें या हटा दें। किसी दूसरे ऐप से जुड़ा बैंड सूची में नहीं दिखता।",
+  "pairChecklistForget": "सेटिंग्स, ब्लूटूथ में WHOOP के पास i पर टैप करें और इस डिवाइस को भूलें चुनें, अगर वह वहाँ है।",
+  "pairChecklistWake": "बैंड उतारें, ऊपर टैप करें जब तक वह नीला न चमके, और फ़ोन पास रखें।"
 }
