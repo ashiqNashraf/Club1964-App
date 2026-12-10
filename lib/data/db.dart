@@ -17551,6 +17551,24 @@ class LocalDb {
     );
   }
 
+  /// Club 1964: the newest finished session that earned a VO2max estimate,
+  /// as (value, start seconds). Null when no run has one yet.
+  static Future<({double value, int ts})?> latestSessionVo2max() async {
+    final db = await instance;
+    final rows = await db.query(
+      'sessions',
+      columns: ['vo2max_estimate', 'start_ts'],
+      where: "vo2max_estimate IS NOT NULL AND status = 'done'",
+      orderBy: 'start_ts DESC',
+      limit: 1,
+    );
+    if (rows.isEmpty) return null;
+    final v = rows.first['vo2max_estimate'];
+    final ts = rows.first['start_ts'];
+    if (v is! num || ts is! num) return null;
+    return (value: v.toDouble(), ts: ts.toInt());
+  }
+
   static Future<void> setSessionType(String id, String type) async {
     final db = await instance;
     await db.update(

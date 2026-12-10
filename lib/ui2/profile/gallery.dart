@@ -57,6 +57,8 @@ import '../../health/health_measurement_import.dart'
         kKindRhr,
         kKindSleep;
 import '../../health/health_store_view.dart' show StoreSnapshot, StoreTrend;
+import '../screens/body_screen.dart'
+    show BodyData, BodyTrendCard, FitnessAgeCard;
 import '../screens/store_cards.dart'
     show BodyCard, HealthHistoryCard, HealthStoreCard, StoreNightCard;
 import '../screens/today_cards.dart'
@@ -965,6 +967,19 @@ Map<String, Widget> extraCases() => {
             (t: 1786000000 + i * 86400, v: i < 7 ? 410.0 : 445.0)
         ],
       }, weekly: true),
+      'fitness_age': const FitnessAgeCard(
+          data: BodyData(runVo2max: (value: 46.3, ts: 1786000000)),
+          sex: 'm',
+          ageYears: 41),
+      'fitness_age_missing': const FitnessAgeCard(data: BodyData()),
+      'body_trend_weight': BodyTrendCard(kKindWeight, [
+        for (var i = 0; i < 40; i++)
+          (
+            value: 82.4 - i * 0.05,
+            source: 'Withings',
+            ts: 1786000000 - i * 2 * 86400,
+          ),
+      ]),
       'stress_card': const StressCard(_todayVitals),
       'today_activities': TodayActivitiesCard([
         Moment(

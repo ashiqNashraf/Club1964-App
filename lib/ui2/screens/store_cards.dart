@@ -11,6 +11,7 @@ import '../../health/health_store_view.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/decimal_text.dart' show displayFixed;
 import '../ui2.dart';
+import 'body_screen.dart' show BodyAnalysisScreen;
 import 'home_screen.dart' show prettyDay;
 import 'today_cards.dart' show metricDisc;
 
@@ -120,12 +121,18 @@ class _BodyCardState extends _StoreCardState<BodyCard> {
       padding: const EdgeInsets.only(top: S.x3),
       child: Surface(
         key: const ValueKey('health-body'),
+        semanticLabel: l?.bodyAnalysisOpen ?? 'See body analysis',
+        onTap: () => Navigator.of(c).push(MaterialPageRoute<void>(
+            builder: (_) => const BodyAnalysisScreen())),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             metricDisc(c, LucideIcons.personStanding, C.pink, size: 36),
             const SizedBox(width: S.x3),
-            Text(l?.storeBodyTitle ?? 'Body',
-                style: F.head.copyWith(color: p.ink)),
+            Expanded(
+              child: Text(l?.storeBodyTitle ?? 'Body',
+                  style: F.head.copyWith(color: p.ink)),
+            ),
+            Icon(LucideIcons.chevronRight, size: 18, color: p.ink3),
           ]),
           const SizedBox(height: S.x2),
           for (final (k, r) in rows)

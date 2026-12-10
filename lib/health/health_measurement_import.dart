@@ -24,6 +24,7 @@
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show MethodChannel;
 import 'package:health/health.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -50,6 +51,11 @@ const String kKindRhr = 'hs_rhr';
 /// HRV as the other app measured it: SDNN from Apple Watch, RMSSD from Health
 /// Connect. Not the band's RMSSD, and never compared with it as one series.
 const String kKindHrv = 'hs_hrv';
+
+/// VO2max (mL·kg⁻¹·min⁻¹) as an Apple Watch estimated it. Read through our own
+/// HealthKit bridge (the pinned plugin has no VO2max type). Shown with the
+/// watch's name, and the fitness-age card says it used it.
+const String kKindVo2max = 'hs_vo2max';
 
 /// One asleep stretch (any stage), its value the minutes it lasted. A night
 /// is the sum of one source's stretches that end on that day.
@@ -97,7 +103,37 @@ const Map<String, (double, double)> kImportedBounds = {
   kKindSleep: (1, 1440),
   kKindRhr: (25, 130),
   kKindHrv: (3, 300),
+  kKindVo2max: (10, 95),
 };
+
+/// PURE: the bridge's VO2max samples as `imported_measurement` rows, dropping
+/// our own, the implausible and the unnamed-by-uuid.
+@visibleForTesting
+List<Map<String, Object?>> vo2maxRowsFrom(List<Object?> samples,
+    {String ownId = ''}) {
+  final (lo, hi) = kImportedBounds[kKindVo2max]!;
+  return [
+    for (final e in samples)
+      if (e is Map &&
+          e['uuid'] is String &&
+          (e['uuid'] as String).isNotEmpty &&
+          e['ts'] is num &&
+          e['value'] is num &&
+          (e['value'] as num) >= lo &&
+          (e['value'] as num) <= hi &&
+          (ownId.isEmpty || e['source'] != ownId))
+        {
+          'uuid': e['uuid'],
+          'ts': (e['ts'] as num).toInt(),
+          'kind': kKindVo2max,
+          'value': (e['value'] as num).toDouble(),
+          'unit': 'ML_PER_KG_PER_MIN',
+          'source': (e['source']?.toString().trim().isEmpty ?? true)
+              ? 'Unknown app'
+              : e['source'].toString(),
+        },
+  ];
+}
 
 /// Turn raw health-store points into `imported_measurement` rows, dropping
 /// anything unusable. Pure, so the filtering is testable without a store.
@@ -163,6 +199,8 @@ class ImportedMeasurementImporter {
   final Health _health;
   final bool _isApple;
 
+  static const _bridge = MethodChannel('openstrap/health_auth');
+
   static const List<HealthDataType> _base = [
     HealthDataType.BLOOD_PRESSURE_SYSTOLIC,
     HealthDataType.BLOOD_PRESSURE_DIASTOLIC,
@@ -201,6 +239,13 @@ class ImportedMeasurementImporter {
       await _health.configure();
       final all = _all;
       final perms = [for (final _ in all) HealthDataAccess.READ];
+      if (_isApple) {
+        try {
+          await _bridge.invokeMethod<bool>('requestVo2maxRead');
+        } catch (e) {
+          debugPrint('[imported_measurement] vo2max permission: $e');
+        }
+      }
       final already = await _health.hasPermissions(all, permissions: perms);
       if (already == true) return true;
       return await _health.requestAuthorization(all, permissions: perms);
@@ -235,7 +280,31 @@ class ImportedMeasurementImporter {
     n += await _readWindow(
         sleepTypes, sleepStart.isAfter(start) ? sleepStart : start, end, ownId,
         soft: true);
+    if (_isApple) n += await _readVo2max(start, end, ownId);
     return n;
+  }
+
+  /// VO2max through the bridge. Soft like the sleep read: a refusal or an
+  /// older build without the method must not undo the main read.
+  Future<int> _readVo2max(DateTime start, DateTime end, String ownId) async {
+    try {
+      final raw = await _bridge.invokeMethod<List<Object?>>('vo2maxSamples',
+          {'since': start.millisecondsSinceEpoch ~/ 1000});
+      final rows = vo2maxRowsFrom(raw ?? const [], ownId: ownId);
+      final n = await LocalDb.putImportedMeasurements(rows);
+      if (rows.isNotEmpty) {
+        await LocalDb.deleteImportedMeasurementsMissing(
+          start.millisecondsSinceEpoch ~/ 1000,
+          end.millisecondsSinceEpoch ~/ 1000,
+          {kKindVo2max},
+          {for (final r in rows) r['uuid'] as String},
+        );
+      }
+      return n;
+    } catch (e) {
+      debugPrint('[imported_measurement] vo2max read: $e');
+      return 0;
+    }
   }
 
   Future<int> _readWindow(List<HealthDataType> types, DateTime start,

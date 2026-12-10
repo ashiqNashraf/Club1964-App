@@ -36,6 +36,43 @@ enum HealthAuthBridge {
           ])
         }
         result(out)
+      // Club 1964: VO2max is not in the pinned `health` plugin, so it is read
+      // here. READ only, asked from the same tap as the plugin's types.
+      case "requestVo2maxRead":
+        guard HKHealthStore.isHealthDataAvailable(),
+              let t = HKObjectType.quantityType(forIdentifier: .vo2Max) else {
+          result(false)
+          return
+        }
+        store.requestAuthorization(toShare: nil, read: [t]) { ok, _ in
+          DispatchQueue.main.async { result(ok) }
+        }
+      case "vo2maxSamples":
+        guard HKHealthStore.isHealthDataAvailable(),
+              let t = HKSampleType.quantityType(forIdentifier: .vo2Max) else {
+          result([])
+          return
+        }
+        let args = call.arguments as? [String: Any] ?? [:]
+        let since = (args["since"] as? NSNumber)?.doubleValue ?? 0
+        let pred = HKQuery.predicateForSamples(
+          withStart: Date(timeIntervalSince1970: since), end: Date(), options: [])
+        let sort = NSSortDescriptor(key: HKSampleSortIdentifierEndDate, ascending: false)
+        let unit = HKUnit(from: "ml/kg*min")
+        let q = HKSampleQuery(sampleType: t, predicate: pred, limit: 500,
+                              sortDescriptors: [sort]) { _, samples, _ in
+          var out: [[String: Any]] = []
+          for case let s as HKQuantitySample in samples ?? [] {
+            out.append([
+              "uuid": s.uuid.uuidString,
+              "ts": Int(s.endDate.timeIntervalSince1970),
+              "value": s.quantity.doubleValue(for: unit),
+              "source": s.sourceRevision.source.name,
+            ])
+          }
+          DispatchQueue.main.async { result(out) }
+        }
+        store.execute(q)
       default:
         result(FlutterMethodNotImplemented)
       }

@@ -4444,5 +4444,22 @@
   "healthWeeklyTitle": "Tu semana",
   "healthWeeklySub": "Últimos 7 días frente a los 7 anteriores",
   "storeNightTitle": "{store} tiene esta noche",
-  "storeNightBody": "{duration} dormido, de {source}. Se muestra tal cual; sin puntuar."
+  "storeNightBody": "{duration} dormido, de {source}. Se muestra tal cual; sin puntuar.",
+  "bodyAnalysisTitle": "Análisis corporal",
+  "bodyAnalysisOpen": "Ver análisis corporal",
+  "bodyAnalysisEmpty": "Aún no hay datos corporales. Una báscula que escriba en {store} los completa.",
+  "bodyChange30": "{delta} en 30 días",
+  "bodyNoChange30": "Sin cambios en 30 días",
+  "fitnessAgeTitle": "Edad física",
+  "fitnessAgeYounger": "{age} o menos",
+  "fitnessAgeOlder": "{age} o más",
+  "fitnessAgeVsYounger": "{years} años menos que tu edad",
+  "fitnessAgeVsOlder": "{years} años más que tu edad",
+  "fitnessAgeVsSame": "Igual que tu edad",
+  "fitnessAgeFrom": "VO2máx {value} de {source}, {day}",
+  "fitnessAgeYourRun": "tu carrera",
+  "fitnessAgeHow": "La edad cuya VO2máx media coincide con la tuya, en 3816 adultos sanos de Noruega (estudio HUNT).",
+  "fitnessAgeNeedVo2": "Necesita un VO2máx. Registra una carrera con GPS en la app o deja que un Apple Watch lo mida.",
+  "fitnessAgeNeedSex": "Indica tu sexo en el perfil para ver tu edad física.",
+  "vo2maxLabel": "VO2máx"
 }

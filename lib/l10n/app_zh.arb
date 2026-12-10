@@ -4444,5 +4444,22 @@
   "healthWeeklyTitle": "你的一周",
   "healthWeeklySub": "最近 7 天与之前 7 天对比",
   "storeNightTitle": "{store} 记录了这一晚",
-  "storeNightBody": "睡眠 {duration}，来自 {source}。按记录显示，不评分。"
+  "storeNightBody": "睡眠 {duration}，来自 {source}。按记录显示，不评分。",
+  "bodyAnalysisTitle": "身体分析",
+  "bodyAnalysisOpen": "查看身体分析",
+  "bodyAnalysisEmpty": "还没有身体数据。写入 {store} 的体重秤会填上这里。",
+  "bodyChange30": "30 天 {delta}",
+  "bodyNoChange30": "30 天无变化",
+  "fitnessAgeTitle": "体能年龄",
+  "fitnessAgeYounger": "{age} 岁或更年轻",
+  "fitnessAgeOlder": "{age} 岁或更大",
+  "fitnessAgeVsYounger": "比实际年龄年轻 {years} 岁",
+  "fitnessAgeVsOlder": "比实际年龄大 {years} 岁",
+  "fitnessAgeVsSame": "与实际年龄相同",
+  "fitnessAgeFrom": "VO2max {value}，来自{source}，{day}",
+  "fitnessAgeYourRun": "你的跑步",
+  "fitnessAgeHow": "平均 VO2max 与你相同的年龄，基于挪威 3816 名健康成年人（HUNT 研究）。",
+  "fitnessAgeNeedVo2": "需要 VO2max。在应用中用 GPS 记录一次跑步，或让 Apple Watch 测量。",
+  "fitnessAgeNeedSex": "在个人资料中设置性别即可查看体能年龄。",
+  "vo2maxLabel": "VO2max"
 }

@@ -20187,5 +20187,77 @@
         "type": "String"
       }
     }
-  }
+  },
+  "bodyAnalysisTitle": "Body analysis",
+  "bodyAnalysisOpen": "See body analysis",
+  "bodyAnalysisEmpty": "No body readings yet. A scale that writes to {store} fills this in.",
+  "@bodyAnalysisEmpty": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyChange30": "{delta} in 30 days",
+  "@bodyChange30": {
+    "placeholders": {
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyNoChange30": "No change in 30 days",
+  "fitnessAgeTitle": "Fitness age",
+  "fitnessAgeYounger": "{age} or younger",
+  "@fitnessAgeYounger": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "fitnessAgeOlder": "{age} or older",
+  "@fitnessAgeOlder": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "fitnessAgeVsYounger": "{years} yr younger than your age",
+  "@fitnessAgeVsYounger": {
+    "placeholders": {
+      "years": {
+        "type": "String"
+      }
+    }
+  },
+  "fitnessAgeVsOlder": "{years} yr older than your age",
+  "@fitnessAgeVsOlder": {
+    "placeholders": {
+      "years": {
+        "type": "String"
+      }
+    }
+  },
+  "fitnessAgeVsSame": "The same as your age",
+  "fitnessAgeFrom": "VO2max {value} from {source}, {day}",
+  "@fitnessAgeFrom": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "fitnessAgeYourRun": "your run",
+  "fitnessAgeHow": "The age whose average VO2max matches yours, among 3,816 healthy adults in Norway (HUNT study).",
+  "fitnessAgeNeedVo2": "Needs a VO2max. Record a run with GPS in the app, or let an Apple Watch measure one.",
+  "fitnessAgeNeedSex": "Set your sex in your profile to see your fitness age.",
+  "vo2maxLabel": "VO2max"
 }

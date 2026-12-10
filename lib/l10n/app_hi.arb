@@ -4444,5 +4444,22 @@
   "healthWeeklyTitle": "आपका सप्ताह",
   "healthWeeklySub": "पिछले 7 दिन बनाम उससे पहले के 7",
   "storeNightTitle": "{store} में यह रात है",
-  "storeNightBody": "{source} से {duration} नींद। जैसा दर्ज है वैसा दिखाया गया; स्कोर नहीं किया गया।"
+  "storeNightBody": "{source} से {duration} नींद। जैसा दर्ज है वैसा दिखाया गया; स्कोर नहीं किया गया।",
+  "bodyAnalysisTitle": "शरीर विश्लेषण",
+  "bodyAnalysisOpen": "शरीर विश्लेषण देखें",
+  "bodyAnalysisEmpty": "अभी शरीर की कोई रीडिंग नहीं। {store} में लिखने वाला स्केल इसे भरेगा।",
+  "bodyChange30": "30 दिनों में {delta}",
+  "bodyNoChange30": "30 दिनों में कोई बदलाव नहीं",
+  "fitnessAgeTitle": "फिटनेस आयु",
+  "fitnessAgeYounger": "{age} या कम",
+  "fitnessAgeOlder": "{age} या अधिक",
+  "fitnessAgeVsYounger": "आपकी उम्र से {years} वर्ष कम",
+  "fitnessAgeVsOlder": "आपकी उम्र से {years} वर्ष अधिक",
+  "fitnessAgeVsSame": "आपकी उम्र के बराबर",
+  "fitnessAgeFrom": "{source} से VO2max {value}, {day}",
+  "fitnessAgeYourRun": "आपकी दौड़",
+  "fitnessAgeHow": "वह आयु जिसका औसत VO2max आपके बराबर है, नॉर्वे के 3,816 स्वस्थ वयस्कों में (HUNT अध्ययन)।",
+  "fitnessAgeNeedVo2": "VO2max चाहिए। ऐप में GPS के साथ दौड़ रिकॉर्ड करें, या Apple Watch से मापें।",
+  "fitnessAgeNeedSex": "फिटनेस आयु देखने के लिए प्रोफ़ाइल में अपना लिंग चुनें।",
+  "vo2maxLabel": "VO2max"
 }

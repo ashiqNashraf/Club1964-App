@@ -205,6 +205,9 @@ const _notComponents = {
   'HrAlertDialog',
   // Club 1964: reads the band event file.
   'ConnectionLogScreen',
+  // Club 1964: reads the database and the profile (its cards are in the
+  // gallery: fitness_age, body_trend_weight).
+  'BodyAnalysisScreen',
   // shell and routing
   'AppShell', 'Domain', 'GalleryScreen',
   // WHOOP MG ECG routes: the Heart Screener entry reads the database and

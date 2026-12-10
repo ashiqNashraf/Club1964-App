@@ -18046,5 +18046,22 @@
   "healthWeeklyTitle": "สัปดาห์ของคุณ",
   "healthWeeklySub": "7 วันล่าสุดเทียบกับ 7 วันก่อนหน้า",
   "storeNightTitle": "{store} มีข้อมูลคืนนี้",
-  "storeNightBody": "นอน {duration} จาก {source} แสดงตามที่บันทึก ไม่คิดคะแนน"
+  "storeNightBody": "นอน {duration} จาก {source} แสดงตามที่บันทึก ไม่คิดคะแนน",
+  "bodyAnalysisTitle": "วิเคราะห์ร่างกาย",
+  "bodyAnalysisOpen": "ดูการวิเคราะห์ร่างกาย",
+  "bodyAnalysisEmpty": "ยังไม่มีข้อมูลร่างกาย เครื่องชั่งที่บันทึกลง {store} จะเติมข้อมูลนี้",
+  "bodyChange30": "{delta} ใน 30 วัน",
+  "bodyNoChange30": "ไม่เปลี่ยนแปลงใน 30 วัน",
+  "fitnessAgeTitle": "อายุฟิตเนส",
+  "fitnessAgeYounger": "{age} หรือน้อยกว่า",
+  "fitnessAgeOlder": "{age} หรือมากกว่า",
+  "fitnessAgeVsYounger": "อ่อนกว่าอายุจริง {years} ปี",
+  "fitnessAgeVsOlder": "แก่กว่าอายุจริง {years} ปี",
+  "fitnessAgeVsSame": "เท่ากับอายุจริง",
+  "fitnessAgeFrom": "VO2max {value} จาก {source}, {day}",
+  "fitnessAgeYourRun": "การวิ่งของคุณ",
+  "fitnessAgeHow": "อายุที่ค่า VO2max เฉลี่ยตรงกับของคุณ จากผู้ใหญ่สุขภาพดี 3,816 คนในนอร์เวย์ (การศึกษา HUNT)",
+  "fitnessAgeNeedVo2": "ต้องมี VO2max บันทึกการวิ่งด้วย GPS ในแอป หรือให้ Apple Watch วัด",
+  "fitnessAgeNeedSex": "ระบุเพศในโปรไฟล์เพื่อดูอายุฟิตเนส",
+  "vo2maxLabel": "VO2max"
 }

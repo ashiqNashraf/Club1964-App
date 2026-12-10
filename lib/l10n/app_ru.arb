@@ -10308,5 +10308,77 @@
         "type": "String"
       }
     }
-  }
+  },
+  "bodyAnalysisTitle": "Анализ тела",
+  "bodyAnalysisOpen": "Открыть анализ тела",
+  "bodyAnalysisEmpty": "Пока нет данных о теле. Их заполнят весы, которые пишут в {store}.",
+  "@bodyAnalysisEmpty": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyChange30": "{delta} за 30 дней",
+  "@bodyChange30": {
+    "placeholders": {
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyNoChange30": "Без изменений за 30 дней",
+  "fitnessAgeTitle": "Фитнес-возраст",
+  "fitnessAgeYounger": "{age} или меньше",
+  "@fitnessAgeYounger": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "fitnessAgeOlder": "{age} или больше",
+  "@fitnessAgeOlder": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "fitnessAgeVsYounger": "на {years} г. моложе вашего возраста",
+  "@fitnessAgeVsYounger": {
+    "placeholders": {
+      "years": {
+        "type": "String"
+      }
+    }
+  },
+  "fitnessAgeVsOlder": "на {years} г. старше вашего возраста",
+  "@fitnessAgeVsOlder": {
+    "placeholders": {
+      "years": {
+        "type": "String"
+      }
+    }
+  },
+  "fitnessAgeVsSame": "Совпадает с вашим возрастом",
+  "fitnessAgeFrom": "VO2max {value} из {source}, {day}",
+  "@fitnessAgeFrom": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "fitnessAgeYourRun": "вашей пробежки",
+  "fitnessAgeHow": "Возраст, чей средний VO2max совпадает с вашим, среди 3816 здоровых взрослых в Норвегии (исследование HUNT).",
+  "fitnessAgeNeedVo2": "Нужен VO2max. Запишите пробежку с GPS в приложении или дайте Apple Watch его измерить.",
+  "fitnessAgeNeedSex": "Укажите пол в профиле, чтобы увидеть фитнес-возраст.",
+  "vo2maxLabel": "VO2max"
 }
