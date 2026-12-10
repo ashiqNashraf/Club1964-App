@@ -3630,6 +3630,22 @@ class LocalDb {
     );
   }
 
+  /// Every row of several [kinds] in one read, newest first.
+  static Future<List<Map<String, dynamic>>> importedMeasurementsIn(
+    List<String> kinds, {
+    int limit = 50000,
+  }) async {
+    if (kinds.isEmpty) return const [];
+    final db = await instance;
+    return db.query(
+      'imported_measurement',
+      where: 'kind IN (${List.filled(kinds.length, '?').join(', ')})',
+      whereArgs: kinds,
+      orderBy: 'ts DESC',
+      limit: limit,
+    );
+  }
+
   // ── DEVICES (the things that measure) ─────────────────────────────────────
   /// The devices this phone knows about, one row each.
   ///

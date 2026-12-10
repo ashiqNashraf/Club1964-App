@@ -174,6 +174,8 @@ void main() {
         'through the disconnect edge)', syncCase((rig, timers) async {
       await _open(rig);
       rig.engine.liveArmed = true;
+      // Club 1964: the band is asked first; it does not answer here.
+      rig.engine.probeAnswer = false;
       rig.engine.quiet = const Duration(seconds: 31);
       await rig.app.foregroundCatchUp();
       expect(rig.engine.count('disconnect'), 1);

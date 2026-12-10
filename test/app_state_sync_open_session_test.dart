@@ -354,6 +354,8 @@ void main() {
         syncCase((rig, timers) async {
       await open(rig);
       rig.engine.liveArmed = true;
+      // Club 1964: the band is asked first; it does not answer here.
+      rig.engine.probeAnswer = false;
       rig.engine.quiet = const Duration(seconds: 45);
       await rig.app.openSession();
       await rig.waitFor(() => rig.engine.count('markReconnecting') >= 1);

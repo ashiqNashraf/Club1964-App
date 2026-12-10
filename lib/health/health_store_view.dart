@@ -168,8 +168,7 @@ StoreTrend? storeTrendOf(String kind, List<Map<String, dynamic>> rows,
 /// Every kind with enough history, read from the store's imported rows.
 Future<List<StoreTrend>> loadStoreTrends({DateTime? now}) async {
   final nowTs = (now ?? DateTime.now()).millisecondsSinceEpoch ~/ 1000;
-  final out = <StoreTrend>[];
-  for (final k in const [
+  const kinds = [
     kKindRhr,
     kKindHrv,
     kKindSleep,
@@ -177,11 +176,19 @@ Future<List<StoreTrend>> loadStoreTrends({DateTime? now}) async {
     kKindRespRate,
     kKindWeight,
     kKindBodyFat,
-  ]) {
-    try {
-      final rows = await LocalDb.importedMeasurements(k, limit: 20000);
-      if (storeTrendOf(k, rows, nowTs: nowTs) case final t?) out.add(t);
-    } catch (_) {}
+  ];
+  // One read for every kind: the Health tab opens with it.
+  final List<Map<String, dynamic>> all;
+  try {
+    all = await LocalDb.importedMeasurementsIn(kinds);
+  } catch (_) {
+    return const [];
   }
-  return out;
+  return [
+    for (final k in kinds)
+      if (storeTrendOf(k, [for (final r in all) if (r['kind'] == k) r],
+              nowTs: nowTs)
+          case final t?)
+        t,
+  ];
 }

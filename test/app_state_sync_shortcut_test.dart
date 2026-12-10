@@ -112,6 +112,8 @@ void main() {
       rig.app.initialized = true;
       rig.engine.up();
       rig.engine.liveArmed = true;
+      // Club 1964: the band is asked first; it does not answer here.
+      rig.engine.probeAnswer = false;
       rig.engine.quiet = const Duration(seconds: 45);
       final report = await rig.app.syncForShortcut(_task());
       expect(rig.engine.count('disconnect'), 1);
