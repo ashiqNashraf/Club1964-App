@@ -61,6 +61,7 @@ jobs:
             exit 1
           fi
           pw=$(printf '%s' "$KEYSTORE_PASSWORD" | tr -d '[:space:]')
+          echo "::add-mask::$pw"
           echo "ANDROID_KEYSTORE_PASSWORD is ${#pw} characters (the Club 1964 one is 28)."
           if ! keytool -list -keystore "$RUNNER_TEMP/release.jks" -storepass "$pw" -alias club1964 >/dev/null 2>&1; then
             echo "::error::ANDROID_KEYSTORE_PASSWORD does not open the key. Paste ANDROID_KEYSTORE_PASSWORD.txt again."
