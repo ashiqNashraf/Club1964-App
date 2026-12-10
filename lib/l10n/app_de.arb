@@ -4412,5 +4412,9 @@
   "healthHealthspanSub": "Letzte 30 Tage gegenüber den 30 davor",
   "healthHealthspanBetter": "Tendenz gesünder",
   "healthHealthspanWorse": "Einige Werte lassen nach",
-  "healthHealthspanSteady": "Stabil"
+  "healthHealthspanSteady": "Stabil",
+  "storeBodyTitle": "Körper",
+  "storeBodyFat": "Körperfett",
+  "storeLeanMass": "Magermasse",
+  "storeCardTitle": "Aus {store}"
 }

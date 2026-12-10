@@ -105,6 +105,9 @@
          Connect silently returns nothing for an undeclared permission rather
          than failing, so an omission here looks exactly like an empty store. -->
     <uses-permission android:name="android.permission.health.READ_WEIGHT" />
+    <uses-permission android:name="android.permission.health.READ_OXYGEN_SATURATION" />
+    <uses-permission android:name="android.permission.health.READ_BODY_FAT" />
+    <uses-permission android:name="android.permission.health.READ_LEAN_BODY_MASS" />
     <!-- WRITE_WEIGHT: a paired scale's weighings are exported to Health Connect
          (lib/health/health_weight_export.dart). Only the scale's own readings;
          the weight read above never goes back out. -->

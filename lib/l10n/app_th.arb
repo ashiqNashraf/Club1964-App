@@ -18014,5 +18014,9 @@
   "healthHealthspanSub": "30 วันล่าสุดเทียบกับ 30 วันก่อนหน้า",
   "healthHealthspanBetter": "แนวโน้มดีขึ้น",
   "healthHealthspanWorse": "บางค่าลดลง",
-  "healthHealthspanSteady": "คงที่"
+  "healthHealthspanSteady": "คงที่",
+  "storeBodyTitle": "ร่างกาย",
+  "storeBodyFat": "ไขมันในร่างกาย",
+  "storeLeanMass": "มวลกล้ามเนื้อ",
+  "storeCardTitle": "จาก {store}"
 }

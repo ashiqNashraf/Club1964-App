@@ -1070,7 +1070,11 @@ class _ProfileHomeState extends State<ProfileHome> {
   Future<void> _connectHealth(BuildContext c) async {
     final l = AppLocalizations.of(c);
     final messenger = ScaffoldMessenger.of(c);
+    final app = c.read<AppState>();
     final res = await AutoHealthSync.connect();
+    // Two-way from the one tap: the reads above, and the daily write of the
+    // band's sleep, heart and energy back into the store.
+    if (!app.healthSyncEnabled) await app.setHealthSync(true);
     if (!mounted) return;
     messenger.showSnackBar(SnackBar(
         content: Text(res == null

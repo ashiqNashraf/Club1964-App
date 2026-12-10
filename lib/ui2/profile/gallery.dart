@@ -47,10 +47,12 @@ import '../../models/metric.dart';
 import '../../models/activity_suggestion.dart';
 import '../screens/detected_activities.dart';
 import '../screens/band_status_card.dart' show BandSnapshot, BandStatusCard;
+import '../../health/health_measurement_import.dart'
+    show kKindWeight, kKindBmi, kKindBodyFat, kKindSpo2, kKindRespRate;
+import '../../health/health_store_view.dart' show StoreSnapshot;
+import '../screens/store_cards.dart' show BodyCard, HealthStoreCard;
 import '../screens/today_cards.dart'
     show ActivityRingsCard, HealthMonitorCard, HealthScoreCard, StressCard, TodayActivitiesCard;
-import '../screens/day_timeline.dart' show Moment;
-import '../screens/health_screen.dart' show HealthspanCard;
 import '../guides/help_entry.dart';
 import '../screens/slot_scrub.dart';
 import '../activity/catalogue.dart';
@@ -105,6 +107,17 @@ const _ringsMeasured = HomeData(
 );
 
 /// A full day for the Health monitor and Activity rings cards.
+const _storeSnap = StoreSnapshot(
+  latest: {
+    kKindWeight: (value: 72.4, source: 'Withings', ts: 1786950000),
+    kKindBmi: (value: 23.1, source: 'Withings', ts: 1786950000),
+    kKindBodyFat: (value: 18.6, source: 'Withings', ts: 1786950000),
+    kKindSpo2: (value: 97, source: 'Apple Watch', ts: 1786950000),
+    kKindRespRate: (value: 14.2, source: 'Apple Watch', ts: 1786950000),
+  },
+  night: (min: 452, source: 'Apple Watch', day: '2026-08-16'),
+);
+
 const _todayVitals = HomeData(
   dayId: '2026-08-16',
   readiness: Metric(value: 78, confidence: .8, tier: MetricTier.high),
@@ -888,6 +901,8 @@ Map<String, Widget> extraCases() => {
       'health_monitor': const HealthMonitorCard(_todayVitals),
       'activity_rings': const ActivityRingsCard(_todayVitals),
       'health_score': const HealthScoreCard(_todayVitals),
+      'health_store': const HealthStoreCard(data: _storeSnap),
+      'health_body': const BodyCard(data: _storeSnap),
       'healthspan': HealthspanCard({
         'hrv': [
           for (var i = 0; i < 60; i++)

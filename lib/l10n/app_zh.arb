@@ -4412,5 +4412,9 @@
   "healthHealthspanSub": "最近 30 天对比之前 30 天",
   "healthHealthspanBetter": "趋势向好",
   "healthHealthspanWorse": "部分指标下滑",
-  "healthHealthspanSteady": "保持稳定"
+  "healthHealthspanSteady": "保持稳定",
+  "storeBodyTitle": "身体",
+  "storeBodyFat": "体脂率",
+  "storeLeanMass": "去脂体重",
+  "storeCardTitle": "来自 {store}"
 }

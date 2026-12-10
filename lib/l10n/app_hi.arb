@@ -4412,5 +4412,9 @@
   "healthHealthspanSub": "पिछले 30 दिन बनाम उससे पहले के 30 दिन",
   "healthHealthspanBetter": "सेहत बेहतर हो रही है",
   "healthHealthspanWorse": "कुछ संकेत कमज़ोर",
-  "healthHealthspanSteady": "स्थिर"
+  "healthHealthspanSteady": "स्थिर",
+  "storeBodyTitle": "शरीर",
+  "storeBodyFat": "बॉडी फैट",
+  "storeLeanMass": "लीन मास",
+  "storeCardTitle": "{store} से"
 }

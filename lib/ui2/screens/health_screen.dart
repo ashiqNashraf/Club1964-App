@@ -40,6 +40,7 @@ import 'findings_log.dart';
 import 'slot_scrub.dart';
 import 'home_screen.dart';
 import 'today_cards.dart' show metricDisc;
+import 'store_cards.dart' show BodyCard;
 import 'investigate.dart';
 import 'metric_detail.dart';
 import 'wellness_screen.dart';
@@ -1040,6 +1041,7 @@ class _HealthScreenState extends State<HealthScreen> with RevisionReload {
         const SizedBox(height: S.x3),
         HealthspanCard(d.charts),
       ],
+      if (widget.data == null) const BodyCard(),
       // The active wearable's heart rows, each with its class, source line
       // and reason. Nothing on a WHOOP-only install, nor when handed data.
       if (widget.data == null) const WearableCells(kHealthWearableRows),

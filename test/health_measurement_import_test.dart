@@ -107,6 +107,34 @@ void main() {
         reason: 'existing systolic rows keep their key');
   });
 
+  test('HealthKit fractions become percents; a night is minutes asleep', () {
+    final rows = rowsFrom([
+      _p(HealthDataType.BODY_FAT_PERCENTAGE, 0.22, uuid: 'f'),
+      _p(HealthDataType.BLOOD_OXYGEN, 97, uuid: 'o'),
+      HealthDataPoint(
+        uuid: 's',
+        value: NumericHealthValue(numericValue: 0),
+        type: HealthDataType.SLEEP_DEEP,
+        unit: HealthDataUnit.MINUTE,
+        dateFrom: DateTime(2026, 8, 1, 2),
+        dateTo: DateTime(2026, 8, 1, 3, 30),
+        sourceId: 'w',
+        sourcePlatform: HealthPlatformType.appleHealth,
+        sourceDeviceId: 'dev',
+        sourceName: 'Apple Watch',
+      ),
+    ]);
+    expect(rows.map((r) => r['value']), [22.0, 97.0, 90.0]);
+    expect(rows.map((r) => r['kind']), [kKindBodyFat, kKindSpo2, kKindSleep]);
+  });
+
+  test('our own export read back is skipped', () {
+    final rows = rowsFrom(
+        [_p(HealthDataType.WEIGHT, 72, uuid: 'w', source: 'club.app')],
+        ownId: 'club.app');
+    expect(rows, isEmpty);
+  });
+
   test('a type we do not import is ignored, not mis-filed', () {
     final rows = rowsFrom([_p(HealthDataType.HEART_RATE, 60, uuid: 'h')]);
     expect(rows, isEmpty);

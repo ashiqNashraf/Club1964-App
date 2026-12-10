@@ -10197,5 +10197,16 @@
   "healthHealthspanSub": "Последние 30 дней против предыдущих 30",
   "healthHealthspanBetter": "Тенденция к улучшению",
   "healthHealthspanWorse": "Некоторые показатели хуже",
-  "healthHealthspanSteady": "Стабильно"
+  "healthHealthspanSteady": "Стабильно",
+  "storeBodyTitle": "Тело",
+  "storeBodyFat": "Жир",
+  "storeLeanMass": "Сухая масса",
+  "storeCardTitle": "Из {store}",
+  "@storeCardTitle": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  }
 }

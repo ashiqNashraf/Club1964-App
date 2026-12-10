@@ -448,7 +448,7 @@ class StressCard extends StatelessWidget {
             const SizedBox(height: 2),
             Text(
                 [
-                  if (level != null) level,
+                  ?level,
                   l?.homeBreatheTitle ?? 'Breathe',
                 ].join(' · '),
                 style: F.cap.copyWith(color: p.ink3)),

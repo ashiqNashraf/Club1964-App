@@ -20076,5 +20076,16 @@
   "healthHealthspanSub": "Last 30 days against the 30 before",
   "healthHealthspanBetter": "Trending healthier",
   "healthHealthspanWorse": "Some signs slipping",
-  "healthHealthspanSteady": "Holding steady"
+  "healthHealthspanSteady": "Holding steady",
+  "storeBodyTitle": "Body",
+  "storeBodyFat": "Body fat",
+  "storeLeanMass": "Lean mass",
+  "storeCardTitle": "From {store}",
+  "@storeCardTitle": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  }
 }

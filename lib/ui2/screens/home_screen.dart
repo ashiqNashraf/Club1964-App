@@ -80,6 +80,7 @@ import '../ui2.dart';
 import '../guides/help_entry.dart';
 import 'band_status_card.dart';
 import 'today_cards.dart';
+import 'store_cards.dart' show HealthStoreCard;
 import 'calm_breathing.dart' show CalmBreathing;
 import '../../integrations/day_report.dart' show DayReportData, writeDayReport;
 import '../activity/share.dart' show shareOrigin;
@@ -3240,6 +3241,7 @@ class _HomeScreenState extends State<HomeScreen> with RevisionReload {
           ActivityRingsCard(d),
           const SizedBox(height: S.x3),
           if (isToday) ...[
+            const HealthStoreCard(),
             StressCard(d, onBreathe: () => go(c, const CalmBreathing())),
             const SizedBox(height: S.x3),
             TodayActivitiesCard(d.activities,

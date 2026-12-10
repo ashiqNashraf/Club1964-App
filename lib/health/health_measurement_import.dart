@@ -25,6 +25,7 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
 import 'package:health/health.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../data/db.dart';
 
@@ -35,12 +36,39 @@ const String kKindDiastolic = 'bp_diastolic';
 const String kKindGlucose = 'glucose';
 const String kKindBodyTemp = 'body_temp';
 
+// Club 1964: the body and overnight readings Apple Health / Health Connect
+// hold from a scale, a watch or another app. Same rule as the rest of this
+// table: shown with the source's name, never blended into a band number.
+const String kKindWeight = 'hs_weight';
+const String kKindBmi = 'hs_bmi';
+const String kKindBodyFat = 'hs_body_fat';
+const String kKindLeanMass = 'hs_lean_mass';
+const String kKindSpo2 = 'hs_spo2';
+const String kKindRespRate = 'hs_resp_rate';
+
+/// One asleep stretch (any stage), its value the minutes it lasted. A night
+/// is the sum of one source's stretches that end on that day.
+const String kKindSleep = 'hs_sleep';
+
 const Map<HealthDataType, String> kImportedKinds = {
   HealthDataType.BLOOD_PRESSURE_SYSTOLIC: kKindSystolic,
   HealthDataType.BLOOD_PRESSURE_DIASTOLIC: kKindDiastolic,
   HealthDataType.BLOOD_GLUCOSE: kKindGlucose,
   HealthDataType.BODY_TEMPERATURE: kKindBodyTemp,
+  HealthDataType.WEIGHT: kKindWeight,
+  HealthDataType.BODY_MASS_INDEX: kKindBmi,
+  HealthDataType.BODY_FAT_PERCENTAGE: kKindBodyFat,
+  HealthDataType.LEAN_BODY_MASS: kKindLeanMass,
+  HealthDataType.BLOOD_OXYGEN: kKindSpo2,
+  HealthDataType.RESPIRATORY_RATE: kKindRespRate,
+  HealthDataType.SLEEP_ASLEEP: kKindSleep,
+  HealthDataType.SLEEP_LIGHT: kKindSleep,
+  HealthDataType.SLEEP_DEEP: kKindSleep,
+  HealthDataType.SLEEP_REM: kKindSleep,
 };
+
+/// Kinds HealthKit reports as a 0-1 fraction and Health Connect as a percent.
+const Set<String> _kPercentKinds = {kKindBodyFat, kKindSpo2};
 
 /// Plausibility bounds per kind, in the plugin's canonical unit (mmHg, mg/dL,
 /// °C). A reading outside these is a bad record — a cuff error code, a stuck
@@ -52,12 +80,20 @@ const Map<String, (double, double)> kImportedBounds = {
   kKindDiastolic: (20, 200),
   kKindGlucose: (10, 1000),
   kKindBodyTemp: (25, 45),
+  kKindWeight: (20, 400),
+  kKindBmi: (10, 80),
+  kKindBodyFat: (2, 75),
+  kKindLeanMass: (10, 200),
+  kKindSpo2: (70, 100),
+  kKindRespRate: (4, 40),
+  kKindSleep: (1, 1440),
 };
 
 /// Turn raw health-store points into `imported_measurement` rows, dropping
 /// anything unusable. Pure, so the filtering is testable without a store.
 @visibleForTesting
-List<Map<String, Object?>> rowsFrom(List<HealthDataPoint> points) {
+List<Map<String, Object?>> rowsFrom(List<HealthDataPoint> points,
+    {String ownId = ''}) {
   final out = <Map<String, Object?>>[];
   final seen = <String>{};
   // Health Connect reports both halves of one blood-pressure reading under the
@@ -70,9 +106,20 @@ List<Map<String, Object?>> rowsFrom(List<HealthDataPoint> points) {
   for (final p in points) {
     final kind = kImportedKinds[p.type];
     if (kind == null) continue;
-    final v = p.value;
-    if (v is! NumericHealthValue) continue;
-    final value = v.numericValue.toDouble();
+    // Our own export read back adds nothing and would count a night twice.
+    if (ownId.isNotEmpty &&
+        (p.sourceId == ownId || p.sourceName == ownId)) {
+      continue;
+    }
+    final double value;
+    if (kind == kKindSleep) {
+      value = p.dateTo.difference(p.dateFrom).inSeconds / 60;
+    } else {
+      final v = p.value;
+      if (v is! NumericHealthValue) continue;
+      final raw = v.numericValue.toDouble();
+      value = _kPercentKinds.contains(kind) && raw <= 1 ? raw * 100 : raw;
+    }
     final bounds = kImportedBounds[kind];
     if (bounds != null && (value < bounds.$1 || value > bounds.$2)) continue;
     // A record with no uuid cannot be updated or deduplicated later, and the
@@ -106,21 +153,42 @@ class ImportedMeasurementImporter {
   final Health _health;
   final bool _isApple;
 
-  static const List<HealthDataType> types = [
+  static const List<HealthDataType> _base = [
     HealthDataType.BLOOD_PRESSURE_SYSTOLIC,
     HealthDataType.BLOOD_PRESSURE_DIASTOLIC,
     HealthDataType.BLOOD_GLUCOSE,
     HealthDataType.BODY_TEMPERATURE,
+    HealthDataType.WEIGHT,
+    HealthDataType.BODY_FAT_PERCENTAGE,
+    HealthDataType.LEAN_BODY_MASS,
+    HealthDataType.BLOOD_OXYGEN,
+    HealthDataType.RESPIRATORY_RATE,
   ];
+
+  static const List<HealthDataType> sleepTypes = [
+    HealthDataType.SLEEP_ASLEEP,
+    HealthDataType.SLEEP_LIGHT,
+    HealthDataType.SLEEP_DEEP,
+    HealthDataType.SLEEP_REM,
+  ];
+
+  /// Health Connect has no BMI record; HealthKit does.
+  List<HealthDataType> get types => [
+        ..._base,
+        if (_isApple) HealthDataType.BODY_MASS_INDEX,
+      ];
+
+  List<HealthDataType> get _all => [...types, ...sleepTypes];
 
   /// READ only. This app writes none of these and never will.
   Future<bool> requestPermission() async {
     try {
       await _health.configure();
-      final perms = [for (final _ in types) HealthDataAccess.READ];
-      final already = await _health.hasPermissions(types, permissions: perms);
+      final all = _all;
+      final perms = [for (final _ in all) HealthDataAccess.READ];
+      final already = await _health.hasPermissions(all, permissions: perms);
       if (already == true) return true;
-      return await _health.requestAuthorization(types, permissions: perms);
+      return await _health.requestAuthorization(all, permissions: perms);
     } catch (e) {
       debugPrint('[imported_measurement] permission: $e');
       return false;
@@ -141,12 +209,41 @@ class ImportedMeasurementImporter {
         ? DateTime(end.year - 1, end.month, end.day)
         : end.subtract(const Duration(days: 30));
     await _health.configure();
-    final points = await _health.getHealthDataFromTypes(
-      types: types,
-      startTime: start,
-      endTime: end,
-    );
-    final rows = rowsFrom(points);
+    var ownId = '';
+    try {
+      ownId = (await PackageInfo.fromPlatform()).packageName;
+    } catch (_) {}
+    // Sleep stages are dozens of records a night: two months is plenty for
+    // "the nights the band missed", and keeps the table small.
+    final sleepStart = end.subtract(const Duration(days: 60));
+    var n = await _readWindow(types, start, end, ownId);
+    n += await _readWindow(
+        sleepTypes, sleepStart.isAfter(start) ? sleepStart : start, end, ownId,
+        soft: true);
+    return n;
+  }
+
+  Future<int> _readWindow(List<HealthDataType> types, DateTime start,
+      DateTime end, String ownId,
+      {bool soft = false}) async {
+    final List<HealthDataPoint> points;
+    try {
+      points = await _health.getHealthDataFromTypes(
+        types: types,
+        startTime: start,
+        endTime: end,
+      );
+    } catch (e) {
+      // The main read's failure surfaces to the caller; the sleep read is a
+      // second group and must not undo the first.
+      if (!soft) rethrow;
+      debugPrint('[imported_measurement] sleep read: $e');
+      return 0;
+    }
+    final rows = rowsFrom([
+      for (final p in points)
+        if (types.contains(p.type)) p
+    ], ownId: ownId);
     final n = await LocalDb.putImportedMeasurements(rows);
     // A reading deleted or edited in the health app stops coming back, so the
     // upsert never removes it. Prune only kinds this read actually returned:
