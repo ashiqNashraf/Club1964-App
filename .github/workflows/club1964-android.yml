@@ -4,8 +4,12 @@ name: club1964-android
 # the iPhone IPA. Started by hand from the Actions tab.
 #
 # Based on the upstream `build.yml` android job, minus what a personal fork does not have: no
-# release keystore (Gradle falls back to the debug key, fine for installing by hand), no Firebase
-# files (the Gradle script skips the Firebase plugins without them), no backend URLs.
+# Firebase files (the Gradle script skips the Firebase plugins without them), no backend URLs.
+#
+# Signing: every APK is signed with the one Club 1964 release key, so a new APK installs over the
+# old one and keeps the app's data. The key lives in two repo secrets, ANDROID_KEYSTORE_BASE64
+# and ANDROID_KEYSTORE_PASSWORD (alias club1964, key password = store password). Without them
+# the build stops instead of quietly signing with a throwaway debug key.
 
 on:
   workflow_dispatch:
@@ -40,10 +44,26 @@ jobs:
           echo "COMPANION_URL=" > .env
           echo "BACKEND_URL=" >> .env
 
+      - name: Restore release keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Add the ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD repo secrets first."
+            exit 1
+          fi
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+
       - run: flutter pub get
 
       # One APK for every phone CPU (arm, arm64, x86_64).
       - name: Build APK
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: club1964
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: flutter build apk --release --target-platform android-arm,android-arm64,android-x64 --dart-define-from-file=.env
 
       - name: Check name and package
@@ -52,6 +72,14 @@ jobs:
           "$aapt2" dump badging build/app/outputs/flutter-apk/app-release.apk | grep -E "^package:|application-label:" | tee "$RUNNER_TEMP/badging.txt"
           grep -q "name='com.club1964.app'" "$RUNNER_TEMP/badging.txt"
           grep -q "application-label:'Club 1964'" "$RUNNER_TEMP/badging.txt"
+
+      # The certificate's SHA-256 is public. Pinning it means a wrong secret can never publish
+      # an APK that refuses to install over the one on the phone.
+      - name: Check the signing key
+        run: |
+          apksigner=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
+          "$apksigner" verify --print-certs build/app/outputs/flutter-apk/app-release.apk | tee "$RUNNER_TEMP/certs.txt"
+          grep -qi "SHA-256 digest: 9b536a1f6914cd49dbe92de218ad26b22bdede7d9a0e8c27079e8339f48e3841" "$RUNNER_TEMP/certs.txt"
 
       - name: Name the APK
         run: |
