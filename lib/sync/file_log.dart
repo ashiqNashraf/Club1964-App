@@ -86,6 +86,7 @@ class FileLog {
 
   static const String _eventsName = 'band_events.log';
   static const int _eventsKeep = 300;
+  static const String _tab = '\t', _nl = '\n';
 
   static Future<File?> _eventsFile() async {
     await _ensure();
@@ -100,14 +101,11 @@ class FileLog {
       final f = await _eventsFile();
       if (f == null) return;
       final t = (at ?? DateTime.now()).toIso8601String();
-      await f.writeAsString('$t	$line
-', mode: FileMode.append);
+      await f.writeAsString('$t$_tab$line$_nl', mode: FileMode.append);
       if (await f.length() > 64 * 1024) {
         final lines = await f.readAsLines();
         await f.writeAsString(
-            '${lines.sublist(lines.length - _eventsKeep).join('
-')}
-');
+            '${lines.sublist(lines.length - _eventsKeep).join(_nl)}$_nl');
       }
     } catch (_) {}
   }
@@ -118,8 +116,7 @@ class FileLog {
       final f = await _eventsFile();
       if (f == null || !await f.exists()) return const [];
       return [
-        for (final l in (await f.readAsLines()).reversed)
-          if (parseEvent(l) case final e?) e,
+        for (final l in (await f.readAsLines()).reversed) ?parseEvent(l),
       ];
     } catch (_) {
       return const [];
@@ -127,7 +124,7 @@ class FileLog {
   }
 
   static (DateTime, String)? parseEvent(String l) {
-    final i = l.indexOf('	');
+    final i = l.indexOf(_tab);
     if (i <= 0) return null;
     final t = DateTime.tryParse(l.substring(0, i));
     return t == null ? null : (t, l.substring(i + 1));
