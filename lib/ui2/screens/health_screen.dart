@@ -2158,11 +2158,11 @@ class HealthspanCard extends StatelessWidget {
                   l?.healthHealthspanSub ??
                       'Last 30 days against the 30 before',
                   style: F.cap.copyWith(color: p.ink3)),
+              Text(verdict,
+                  style: F.cap.copyWith(
+                      color: p.on(verdictHue), fontWeight: FontWeight.w600)),
             ]),
           ),
-          Text(verdict,
-              style: F.cap.copyWith(
-                  color: p.on(verdictHue), fontWeight: FontWeight.w600)),
         ]),
         const SizedBox(height: S.x2),
         for (final t in trends)
@@ -2181,10 +2181,14 @@ class HealthspanCard extends StatelessWidget {
                 metricDisc(c, icon, hue, size: 28),
                 const SizedBox(width: S.x3),
                 Expanded(
-                    child:
-                        Text(name, style: F.body.copyWith(color: p.ink2))),
-                Text('$was → $now',
-                    style: F.cap.copyWith(color: p.ink3)),
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(name, style: F.body.copyWith(color: p.ink2)),
+                        Text('$was → $now',
+                            style: F.cap.copyWith(color: p.ink3)),
+                      ]),
+                ),
                 const SizedBox(width: S.x2),
                 Icon(arrow,
                     size: 16,
