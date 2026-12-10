@@ -42,6 +42,7 @@ import 'metric_detail.dart';
 import 'naps.dart';
 import 'rough_night.dart';
 import 'sleep_live_tap.dart';
+import 'store_cards.dart' show StoreNightCard;
 import 'today_cards.dart' show ScorePart, metricDisc, scoreSurface;
 
 /// Nights of history before a personal normal is claimed at all. Below this the
@@ -831,6 +832,8 @@ class _SleepDetailState extends State<SleepDetail> with RevisionReload {
               'Wear your device overnight and sync in the morning'),
           icon: rejected ? LucideIcons.undo2 : LucideIcons.moon,
         ),
+        // Club 1964: a night the band missed, as Apple Health has it.
+        if (!rejected && widget.data == null) StoreNightCard(day: doorDay),
         // Undo goes back to automatic, which needs the whole night window.
         // "I was asleep" does not: a bedtime after midnight still lands, and
         // the write is refused (and said so) when it doesn't.

@@ -2785,7 +2785,8 @@ class DeviceDetailView extends StatelessWidget {
                               ? (l?.devicesNothingBankedYet ?? 'Nothing banked yet')
                               : '',
                           chevron: false),
-                      if (s.isBand && _pairedSerial(c) case final serial?) ...[
+                      if (s.isBand)
+                        if (_pairedSerial(c) case final serial?) ...[
                         Divider(color: p.line, height: 1),
                         SetRow(LucideIcons.hash, C.n500,
                             l?.devicesSerial ?? 'Serial number',

@@ -69,6 +69,30 @@ class StoreSnapshot {
   return (min: best.value, source: best.key, day: day);
 }
 
+/// PURE: the night [day] (the wake day) in [rows], picked like
+/// [newestNight]; null when the store has nothing for it.
+({double min, String source, String day})? storeNightOn(
+        List<Map<String, dynamic>> rows, String day) =>
+    newestNight([
+      for (final r in rows)
+        if (r['ts'] is num &&
+            dayLabelOf(DateTime.fromMillisecondsSinceEpoch(
+                    (r['ts'] as num).toInt() * 1000)) ==
+                day)
+          r,
+    ]);
+
+/// The store's night for [day], read from the imported rows.
+Future<({double min, String source, String day})?> loadStoreNight(
+    String day) async {
+  try {
+    return storeNightOn(
+        await LocalDb.importedMeasurements(kKindSleep, limit: 2000), day);
+  } catch (_) {
+    return null;
+  }
+}
+
 /// One kind's history, analysed on the phone: how much there is, its overall
 /// average, the last 30 days against the 30 before, and its range.
 class StoreTrend {

@@ -4442,5 +4442,7 @@
   "sleepScoreTiming": "Einschlafzeit vs. üblich",
   "devicesSerial": "Seriennummer",
   "healthWeeklyTitle": "Deine Woche",
-  "healthWeeklySub": "Letzte 7 Tage gegen die 7 davor"
+  "healthWeeklySub": "Letzte 7 Tage gegen die 7 davor",
+  "storeNightTitle": "{store} hat diese Nacht",
+  "storeNightBody": "{duration} geschlafen, von {source}. So gezeigt wie aufgezeichnet, nicht bewertet."
 }

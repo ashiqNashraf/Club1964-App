@@ -340,7 +340,6 @@ class HealthScoreCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext c) {
-    final p = P.of(c);
     final l = AppLocalizations.of(c);
     final hs = healthScoreOf(d, l);
     if (hs == null) return const SizedBox.shrink();

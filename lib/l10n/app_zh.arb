@@ -4442,5 +4442,7 @@
   "sleepScoreTiming": "入睡时间与平时",
   "devicesSerial": "序列号",
   "healthWeeklyTitle": "你的一周",
-  "healthWeeklySub": "最近 7 天与之前 7 天对比"
+  "healthWeeklySub": "最近 7 天与之前 7 天对比",
+  "storeNightTitle": "{store} 记录了这一晚",
+  "storeNightBody": "睡眠 {duration}，来自 {source}。按记录显示，不评分。"
 }

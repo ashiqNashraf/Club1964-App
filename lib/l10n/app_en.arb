@@ -20168,5 +20168,24 @@
   "sleepScoreTiming": "Bedtime vs your usual",
   "devicesSerial": "Serial number",
   "healthWeeklyTitle": "Your week",
-  "healthWeeklySub": "Last 7 days against the 7 before"
+  "healthWeeklySub": "Last 7 days against the 7 before",
+  "storeNightTitle": "{store} has this night",
+  "@storeNightTitle": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "storeNightBody": "{duration} asleep, from {source}. Shown as recorded; not scored.",
+  "@storeNightBody": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  }
 }

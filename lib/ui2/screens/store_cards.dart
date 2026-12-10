@@ -305,3 +305,66 @@ class _HealthHistoryCardState extends State<HealthHistoryCard> {
     );
   }
 }
+
+/// A night the band did not record, as Apple Health / Health Connect has it
+/// (a watch, the phone, another app), named and never scored: the store's
+/// sleep is shown, not blended into the band's numbers.
+class StoreNightCard extends StatefulWidget {
+  final String day;
+
+  /// Gallery only: the night to show instead of reading the store.
+  final ({double min, String source, String day})? night;
+  const StoreNightCard({super.key, required this.day, this.night});
+
+  @override
+  State<StoreNightCard> createState() => _StoreNightCardState();
+}
+
+class _StoreNightCardState extends State<StoreNightCard> {
+  late Future<({double min, String source, String day})?> _f = _load();
+
+  Future<({double min, String source, String day})?> _load() =>
+      widget.night != null ? Future.value(widget.night) : loadStoreNight(widget.day);
+
+  @override
+  void didUpdateWidget(StoreNightCard old) {
+    super.didUpdateWidget(old);
+    if (old.day != widget.day || old.night != widget.night) _f = _load();
+  }
+
+  @override
+  Widget build(BuildContext c) => FutureBuilder(
+        future: _f,
+        builder: (c, snap) {
+          final n = snap.data;
+          if (n == null) return const SizedBox.shrink();
+          final p = P.of(c);
+          final l = AppLocalizations.of(c);
+          return Padding(
+            padding: const EdgeInsets.only(top: S.x3),
+            child: Surface(
+              key: const ValueKey('sleep-store-night'),
+              child: Row(children: [
+                metricDisc(c, LucideIcons.moon, C.indigo, size: 36),
+                const SizedBox(width: S.x3),
+                Expanded(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                            l?.storeNightTitle(storeName) ??
+                                '$storeName has this night',
+                            style: F.head.copyWith(color: p.ink)),
+                        Text(
+                            l?.storeNightBody(_hm(n.min), n.source) ??
+                                '${_hm(n.min)} asleep, from ${n.source}. '
+                                    'Shown as recorded; not scored.',
+                            style: F.cap.copyWith(color: p.ink3)),
+                      ]),
+                ),
+              ]),
+            ),
+          );
+        },
+      );
+}

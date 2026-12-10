@@ -4442,5 +4442,7 @@
   "sleepScoreTiming": "सोने का समय बनाम सामान्य",
   "devicesSerial": "सीरियल नंबर",
   "healthWeeklyTitle": "आपका सप्ताह",
-  "healthWeeklySub": "पिछले 7 दिन बनाम उससे पहले के 7"
+  "healthWeeklySub": "पिछले 7 दिन बनाम उससे पहले के 7",
+  "storeNightTitle": "{store} में यह रात है",
+  "storeNightBody": "{source} से {duration} नींद। जैसा दर्ज है वैसा दिखाया गया; स्कोर नहीं किया गया।"
 }

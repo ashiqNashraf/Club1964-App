@@ -18044,5 +18044,7 @@
   "sleepScoreTiming": "เวลาเข้านอนเทียบปกติ",
   "devicesSerial": "หมายเลขซีเรียล",
   "healthWeeklyTitle": "สัปดาห์ของคุณ",
-  "healthWeeklySub": "7 วันล่าสุดเทียบกับ 7 วันก่อนหน้า"
+  "healthWeeklySub": "7 วันล่าสุดเทียบกับ 7 วันก่อนหน้า",
+  "storeNightTitle": "{store} มีข้อมูลคืนนี้",
+  "storeNightBody": "นอน {duration} จาก {source} แสดงตามที่บันทึก ไม่คิดคะแนน"
 }

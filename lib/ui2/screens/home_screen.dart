@@ -3262,7 +3262,7 @@ class _HomeScreenState extends State<HomeScreen> with RevisionReload {
                 l?.homeConnectStoreTitle(storeName) ?? 'Connect $storeName',
                 l?.homeConnectStoreBody(storeName) ??
                     'Bring in everything $storeName already holds and analyse '
-                        'it here, and keep the band's sleep and heart there too.',
+                        "it here, and keep the band's sleep and heart there too.",
                 fix: l?.homeConnectStoreFix ?? 'Connect',
                 icon: LucideIcons.heartPulse,
                 tint: C.red,

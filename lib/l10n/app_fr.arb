@@ -4442,5 +4442,7 @@
   "sleepScoreTiming": "Coucher vs habitude",
   "devicesSerial": "Numéro de série",
   "healthWeeklyTitle": "Ta semaine",
-  "healthWeeklySub": "7 derniers jours contre les 7 précédents"
+  "healthWeeklySub": "7 derniers jours contre les 7 précédents",
+  "storeNightTitle": "{store} a cette nuit",
+  "storeNightBody": "{duration} de sommeil, de {source}. Affiché tel quel, sans score."
 }

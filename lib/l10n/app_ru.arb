@@ -10289,5 +10289,24 @@
   "sleepScoreTiming": "Отход ко сну и обычное",
   "devicesSerial": "Серийный номер",
   "healthWeeklyTitle": "Ваша неделя",
-  "healthWeeklySub": "Последние 7 дней против 7 предыдущих"
+  "healthWeeklySub": "Последние 7 дней против 7 предыдущих",
+  "storeNightTitle": "В {store} есть эта ночь",
+  "@storeNightTitle": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "storeNightBody": "{duration} сна, источник {source}. Показано как записано, без оценки.",
+  "@storeNightBody": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  }
 }

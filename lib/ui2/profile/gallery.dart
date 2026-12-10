@@ -58,7 +58,7 @@ import '../../health/health_measurement_import.dart'
         kKindSleep;
 import '../../health/health_store_view.dart' show StoreSnapshot, StoreTrend;
 import '../screens/store_cards.dart'
-    show BodyCard, HealthHistoryCard, HealthStoreCard;
+    show BodyCard, HealthHistoryCard, HealthStoreCard, StoreNightCard;
 import '../screens/today_cards.dart'
     show ActivityRingsCard, HealthMonitorCard, HealthScoreCard, StressCard, TodayActivitiesCard;
 import '../guides/help_entry.dart';
@@ -909,6 +909,9 @@ Map<String, Widget> extraCases() => {
       'health_monitor': const HealthMonitorCard(_todayVitals),
       'activity_rings': const ActivityRingsCard(_todayVitals),
       'health_score': const HealthScoreCard(_todayVitals),
+      'sleep_store_night': const StoreNightCard(
+          day: '2026-12-09',
+          night: (min: 431, source: 'Apple Watch', day: '2026-12-09')),
       'sleep_score': const SleepScoreCard(SleepData(
         night: {
           'duration_min': 432,
