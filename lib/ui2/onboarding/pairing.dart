@@ -367,19 +367,20 @@ class PairingView extends StatelessWidget {
               const SizedBox(height: S.x8),
               Center(child: CircularProgressIndicator(color: p.on(C.blue))),
             ],
-            // Club 1964: the usual reason a band is missing from the list is
-            // another app on this phone holding it, so say how to free it
-            // before the first scan and again when the list came up empty.
-            if (phase == PairPhase.idle || phase == PairPhase.cancelled) ...[
-              const SizedBox(height: S.x6),
-              _Checklist(wake: phase == PairPhase.cancelled),
-            ],
             ..._advice(c, phase, detail),
             const SizedBox(height: S.x8),
             BigButton(_cta(c, phase),
                 icon: LucideIcons.radio,
                 color: C.blue,
                 onTap: busy ? null : onPair),
+            // Club 1964: the usual reason a band is missing from the list is
+            // another app on this phone holding it, so say how to free it
+            // before the first scan and again when the list came up empty.
+            // Under the button, which stays where it always was.
+            if (phase == PairPhase.idle || phase == PairPhase.cancelled) ...[
+              const SizedBox(height: S.x4),
+              _Checklist(wake: phase == PairPhase.cancelled),
+            ],
             ..._skip(c),
           ],
         ),
