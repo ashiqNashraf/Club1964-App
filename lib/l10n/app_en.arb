@@ -20088,5 +20088,13 @@
       }
     }
   },
-  "coachStarterWeekly": "Write my weekly report: sleep, recovery, strain and one thing to change"
+  "coachStarterWeekly": "Write my weekly report: sleep, recovery, strain and one thing to change",
+  "connLogTitle": "Connection history",
+  "connLogRowSub": "When the band connected and dropped",
+  "connLogEmptyTitle": "Nothing recorded yet",
+  "connLogEmptyBody": "Connects and drops of the band are listed here as they happen.",
+  "connLogConnected": "Connected",
+  "connLogDropped": "Connection lost",
+  "connLogSilent": "No data for 2 minutes, reconnecting",
+  "connLogReconnecting": "Reconnecting"
 }

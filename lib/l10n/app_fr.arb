@@ -4417,5 +4417,13 @@
   "storeBodyFat": "Masse grasse",
   "storeLeanMass": "Masse maigre",
   "storeCardTitle": "Depuis {store}",
-  "coachStarterWeekly": "Rédige mon bilan de la semaine : sommeil, récupération, effort et une chose à changer"
+  "coachStarterWeekly": "Rédige mon bilan de la semaine : sommeil, récupération, effort et une chose à changer",
+  "connLogTitle": "Historique de connexion",
+  "connLogRowSub": "Quand le bracelet s’est connecté et déconnecté",
+  "connLogEmptyTitle": "Rien d’enregistré pour l’instant",
+  "connLogEmptyBody": "Les connexions et coupures du bracelet s’affichent ici au fil de l’eau.",
+  "connLogConnected": "Connecté",
+  "connLogDropped": "Connexion perdue",
+  "connLogSilent": "Aucune donnée depuis 2 minutes, reconnexion",
+  "connLogReconnecting": "Reconnexion"
 }

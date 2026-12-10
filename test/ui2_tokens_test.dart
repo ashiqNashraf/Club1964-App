@@ -203,6 +203,8 @@ const _notComponents = {
   'LiveRouteMap',
   // settings dialog, pumped by test/hr_alert_dialog_test.dart
   'HrAlertDialog',
+  // Club 1964: reads the band event file.
+  'ConnectionLogScreen',
   // shell and routing
   'AppShell', 'Domain', 'GalleryScreen',
   // WHOOP MG ECG routes: the Heart Screener entry reads the database and

@@ -80,6 +80,59 @@ class FileLog {
     } catch (_) {}
   }
 
+  // ── Band link events ── a short, timestamped history of connects and drops
+  // the person can read in the app (Devices › Connection history). The main
+  // log has no timestamps and is for issue reports; this one is for people.
+
+  static const String _eventsName = 'band_events.log';
+  static const int _eventsKeep = 300;
+
+  static Future<File?> _eventsFile() async {
+    await _ensure();
+    final f = _file;
+    return f == null ? null : File('${f.parent.path}/$_eventsName');
+  }
+
+  /// Appends one link event, stamped now. Trims to the newest [_eventsKeep]
+  /// lines once the file passes ~64 KB. Never throws.
+  static Future<void> event(String line, {DateTime? at}) async {
+    try {
+      final f = await _eventsFile();
+      if (f == null) return;
+      final t = (at ?? DateTime.now()).toIso8601String();
+      await f.writeAsString('$t	$line
+', mode: FileMode.append);
+      if (await f.length() > 64 * 1024) {
+        final lines = await f.readAsLines();
+        await f.writeAsString(
+            '${lines.sublist(lines.length - _eventsKeep).join('
+')}
+');
+      }
+    } catch (_) {}
+  }
+
+  /// The stored link events, newest first.
+  static Future<List<(DateTime, String)>> events() async {
+    try {
+      final f = await _eventsFile();
+      if (f == null || !await f.exists()) return const [];
+      return [
+        for (final l in (await f.readAsLines()).reversed)
+          if (parseEvent(l) case final e?) e,
+      ];
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  static (DateTime, String)? parseEvent(String l) {
+    final i = l.indexOf('	');
+    if (i <= 0) return null;
+    final t = DateTime.tryParse(l.substring(0, i));
+    return t == null ? null : (t, l.substring(i + 1));
+  }
+
   static Future<String?> path() async {
     await _ensure();
     return _file?.path;
@@ -96,4 +149,19 @@ class FileLog {
       }
     } catch (_) {}
   }
+}
+
+/// The kind of band link event a log line records, or null for any other line.
+enum LinkEvent { connected, dropped, silent, reconnecting }
+
+LinkEvent? linkEventOf(String line) {
+  if (line.startsWith('Connected + subscribed')) return LinkEvent.connected;
+  if (line.startsWith('Link down')) return LinkEvent.dropped;
+  if (line.contains('bouncing the link')) return LinkEvent.silent;
+  if (line.startsWith('Connection dropped') ||
+      line.contains('stale link') ||
+      line.contains('reconnecting.')) {
+    return LinkEvent.reconnecting;
+  }
+  return null;
 }

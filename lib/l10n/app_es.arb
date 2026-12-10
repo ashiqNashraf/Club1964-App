@@ -4417,5 +4417,13 @@
   "storeBodyFat": "Grasa corporal",
   "storeLeanMass": "Masa magra",
   "storeCardTitle": "De {store}",
-  "coachStarterWeekly": "Escribe mi informe semanal: sueño, recuperación, esfuerzo y una cosa que cambiar"
+  "coachStarterWeekly": "Escribe mi informe semanal: sueño, recuperación, esfuerzo y una cosa que cambiar",
+  "connLogTitle": "Historial de conexión",
+  "connLogRowSub": "Cuándo se conectó y se desconectó la banda",
+  "connLogEmptyTitle": "Aún no hay registros",
+  "connLogEmptyBody": "Las conexiones y desconexiones de la banda aparecen aquí cuando ocurren.",
+  "connLogConnected": "Conectada",
+  "connLogDropped": "Conexión perdida",
+  "connLogSilent": "Sin datos durante 2 minutos, reconectando",
+  "connLogReconnecting": "Reconectando"
 }

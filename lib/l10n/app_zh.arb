@@ -4417,5 +4417,13 @@
   "storeBodyFat": "体脂率",
   "storeLeanMass": "去脂体重",
   "storeCardTitle": "来自 {store}",
-  "coachStarterWeekly": "写我的每周报告：睡眠、恢复、负荷，以及一件需要改变的事"
+  "coachStarterWeekly": "写我的每周报告：睡眠、恢复、负荷，以及一件需要改变的事",
+  "connLogTitle": "连接记录",
+  "connLogRowSub": "手环何时连接、何时断开",
+  "connLogEmptyTitle": "暂无记录",
+  "connLogEmptyBody": "手环的连接与断开会在发生时列在这里。",
+  "connLogConnected": "已连接",
+  "connLogDropped": "连接中断",
+  "connLogSilent": "2 分钟无数据，正在重连",
+  "connLogReconnecting": "正在重连"
 }

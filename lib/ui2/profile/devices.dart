@@ -103,6 +103,7 @@ import '../ui2.dart';
 import 'profile.dart';
 import 'settings.dart' show backToRoot;
 import 'wearable_numbers.dart' show DeviceUseSwitch, WearableDayScreen;
+import 'connection_log.dart' show ConnectionLogScreen;
 
 /// Measurement quality, which is the ONLY thing that decides precedence.
 enum SourceTier {
@@ -2784,6 +2785,13 @@ class DeviceDetailView extends StatelessWidget {
                               ? (l?.devicesNothingBankedYet ?? 'Nothing banked yet')
                               : '',
                           chevron: false),
+                      Divider(color: p.line, height: 1),
+                      SetRow(LucideIcons.history, C.blue,
+                          l?.connLogTitle ?? 'Connection history',
+                          sub: l?.connLogRowSub ??
+                              'When the band connected and dropped',
+                          onTap: () =>
+                              goto(c, const ConnectionLogScreen())),
                       // A wearable with a column in the metric x device
                       // table: what we measure from it, and its own values.
                       // Developer mode only, as the wearable flags are (R6).

@@ -4417,5 +4417,13 @@
   "storeBodyFat": "Körperfett",
   "storeLeanMass": "Magermasse",
   "storeCardTitle": "Aus {store}",
-  "coachStarterWeekly": "Schreib meinen Wochenbericht: Schlaf, Erholung, Belastung und eine Sache zum Ändern"
+  "coachStarterWeekly": "Schreib meinen Wochenbericht: Schlaf, Erholung, Belastung und eine Sache zum Ändern",
+  "connLogTitle": "Verbindungsverlauf",
+  "connLogRowSub": "Wann das Band verbunden war und abbrach",
+  "connLogEmptyTitle": "Noch nichts aufgezeichnet",
+  "connLogEmptyBody": "Verbindungen und Abbrüche des Bands erscheinen hier, sobald sie passieren.",
+  "connLogConnected": "Verbunden",
+  "connLogDropped": "Verbindung verloren",
+  "connLogSilent": "2 Minuten keine Daten, verbinde neu",
+  "connLogReconnecting": "Neu verbinden"
 }

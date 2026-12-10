@@ -4417,5 +4417,13 @@
   "storeBodyFat": "बॉडी फैट",
   "storeLeanMass": "लीन मास",
   "storeCardTitle": "{store} से",
-  "coachStarterWeekly": "मेरी साप्ताहिक रिपोर्ट लिखो: नींद, रिकवरी, स्ट्रेन और बदलने लायक एक बात"
+  "coachStarterWeekly": "मेरी साप्ताहिक रिपोर्ट लिखो: नींद, रिकवरी, स्ट्रेन और बदलने लायक एक बात",
+  "connLogTitle": "कनेक्शन इतिहास",
+  "connLogRowSub": "बैंड कब जुड़ा और कब कटा",
+  "connLogEmptyTitle": "अभी कुछ दर्ज नहीं",
+  "connLogEmptyBody": "बैंड के जुड़ने और कटने की घटनाएँ होते ही यहाँ दिखेंगी।",
+  "connLogConnected": "जुड़ा",
+  "connLogDropped": "कनेक्शन टूटा",
+  "connLogSilent": "2 मिनट से डेटा नहीं, फिर से जोड़ रहे हैं",
+  "connLogReconnecting": "फिर से जोड़ रहे हैं"
 }
