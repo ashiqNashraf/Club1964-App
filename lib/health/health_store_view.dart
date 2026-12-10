@@ -186,9 +186,7 @@ Future<List<StoreTrend>> loadStoreTrends({DateTime? now}) async {
   }
   return [
     for (final k in kinds)
-      if (storeTrendOf(k, [for (final r in all) if (r['kind'] == k) r],
-              nowTs: nowTs)
-          case final t?)
-        t,
+      ?storeTrendOf(k, [for (final r in all) if (r['kind'] == k) r],
+          nowTs: nowTs),
   ];
 }
