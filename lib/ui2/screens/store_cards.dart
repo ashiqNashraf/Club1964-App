@@ -30,6 +30,12 @@ import 'today_cards.dart' show metricDisc;
     kKindRespRate => (LucideIcons.wind, C.teal,
         l?.healthRowRespRate ?? 'Respiratory rate',
         '${displayFixed(v, 1)} br/min'),
+    kKindRhr => (LucideIcons.heart, C.red,
+        l?.healthRowRestingHr ?? 'Resting heart rate', '${v.round()} bpm'),
+    kKindHrv => (LucideIcons.activity, C.purple, l?.healthRowHrv ?? 'HRV',
+        '${v.round()} ms'),
+    kKindSleep => (LucideIcons.moon, C.indigo, l?.homeRingSleep ?? 'Sleep',
+        _hm(v)),
     _ => (LucideIcons.circleHelp, C.n500, kind, displayFixed(v, 1)),
   };
 }
@@ -179,6 +185,123 @@ class _HealthStoreCardState extends _StoreCardState<HealthStoreCard> {
             }),
         ]),
       ),
+    );
+  }
+}
+
+/// Which way is better for a kind: 1 higher, -1 lower, 0 no side.
+int _betterWay(String kind) => switch (kind) {
+      kKindHrv || kKindSleep || kKindSpo2 => 1,
+      kKindRhr => -1,
+      _ => 0,
+    };
+
+/// Everything Apple Health / Health Connect already held, analysed on the
+/// phone: per kind, how much history, its average, the last 30 days against
+/// the 30 before, its range, and who measured it.
+class HealthHistoryCard extends StatefulWidget {
+  final List<StoreTrend>? trends;
+  const HealthHistoryCard({super.key, this.trends});
+
+  @override
+  State<HealthHistoryCard> createState() => _HealthHistoryCardState();
+}
+
+class _HealthHistoryCardState extends State<HealthHistoryCard> {
+  late final Future<List<StoreTrend>> _f = widget.trends != null
+      ? Future.value(widget.trends!)
+      : loadStoreTrends();
+
+  @override
+  Widget build(BuildContext c) => FutureBuilder<List<StoreTrend>>(
+        future: _f,
+        builder: (c, snap) {
+          final t = snap.data;
+          if (t == null || t.isEmpty) return const SizedBox.shrink();
+          return Padding(
+            padding: const EdgeInsets.only(top: S.x3),
+            child: _body(c, t),
+          );
+        },
+      );
+
+  Widget _body(BuildContext c, List<StoreTrend> trends) {
+    final p = P.of(c);
+    final l = AppLocalizations.of(c);
+    final total = trends.fold<int>(0, (a, t) => a + t.n);
+    final first = trends.map((t) => t.firstTs).reduce((a, b) => a < b ? a : b);
+    return Surface(
+      key: const ValueKey('health-store-history'),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          metricDisc(c, LucideIcons.history, C.teal, size: 36),
+          const SizedBox(width: S.x3),
+          Expanded(
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                      l?.storeHistoryTitle(storeName) ??
+                          'Your $storeName history',
+                      style: F.head.copyWith(color: p.ink)),
+                  Text(
+                      l?.storeHistorySub('$total', _dayOf(l, first)) ??
+                          '$total readings since ${_dayOf(l, first)}, '
+                              'analysed on this phone',
+                      style: F.cap.copyWith(color: p.ink3)),
+                ]),
+          ),
+        ]),
+        const SizedBox(height: S.x2),
+        for (final t in trends)
+          Builder(builder: (c) {
+            final (icon, hue, label, avg) = storeRowOf(l, t.kind, t.mean);
+            final recent = t.recent == null
+                ? null
+                : storeRowOf(l, t.kind, t.recent!).$4;
+            final lo = storeRowOf(l, t.kind, t.min).$4;
+            final hi = storeRowOf(l, t.kind, t.max).$4;
+            final r = t.recent, pr = t.prior;
+            final way = _betterWay(t.kind);
+            final moved = r != null && pr != null && (r - pr).abs() > pr.abs() * .02;
+            final good = moved && way != 0 ? ((r > pr) == (way > 0)) : null;
+            return Padding(
+              padding: const EdgeInsets.symmetric(vertical: S.x2),
+              child: Row(children: [
+                metricDisc(c, icon, hue),
+                const SizedBox(width: S.x3),
+                Expanded(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(label, style: F.body.copyWith(color: p.ink)),
+                        Text(
+                            [
+                              l?.storeHistoryAvg(avg) ?? 'Average $avg',
+                              if (recent != null)
+                                l?.storeHistoryRecent(recent) ??
+                                    'last 30 days $recent',
+                              '$lo – $hi',
+                            ].join(' · '),
+                            style: F.cap.copyWith(color: p.ink2)),
+                        Text(
+                            l?.storeHistoryFrom('${t.n}', t.sources.join(', ')) ??
+                                '${t.n} readings · ${t.sources.join(', ')}',
+                            style: F.cap.copyWith(color: p.ink3)),
+                      ]),
+                ),
+                if (moved)
+                  Icon(r > pr ? LucideIcons.trendingUp : LucideIcons.trendingDown,
+                      size: 18,
+                      color: p.on(good == null
+                          ? C.n500
+                          : good
+                              ? C.green
+                              : C.gold)),
+              ]),
+            );
+          }),
+      ]),
     );
   }
 }

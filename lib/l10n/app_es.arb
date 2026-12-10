@@ -4425,5 +4425,22 @@
   "connLogConnected": "Conectada",
   "connLogDropped": "Conexión perdida",
   "connLogSilent": "Sin datos durante 2 minutos, reconectando",
-  "connLogReconnecting": "Reconectando"
+  "connLogReconnecting": "Reconectando",
+  "storeHistoryTitle": "Tu historial de {store}",
+  "storeHistorySub": "{count} lecturas desde {day}, analizadas en este teléfono",
+  "storeHistoryAvg": "Media {value}",
+  "storeHistoryRecent": "últimos 30 días {value}",
+  "storeHistoryFrom": "{count} lecturas · {sources}",
+  "coachStarterHealthHistory": "Analiza mi historial de Apple Health y dime qué ha cambiado",
+  "homeConnectStoreTitle": "Conectar {store}",
+  "homeConnectStoreBody": "Trae todo lo que ya tiene {store} y analízalo aquí; el sueño y el corazón de la pulsera también van allí.",
+  "homeConnectStoreFix": "Conectar",
+  "sleepScoreTitle": "Puntuación de sueño",
+  "sleepScoreSub": "Horas, eficiencia y horario, frente a ti",
+  "sleepScoreDuration": "Horas frente a necesidad",
+  "sleepScoreEfficiency": "Eficiencia",
+  "sleepScoreTiming": "Hora de dormir frente a lo habitual",
+  "devicesSerial": "Número de serie",
+  "healthWeeklyTitle": "Tu semana",
+  "healthWeeklySub": "Últimos 7 días frente a los 7 anteriores"
 }

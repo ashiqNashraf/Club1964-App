@@ -157,15 +157,8 @@ class HealthUploader {
         return (gz, sha256.convert(gz).toString());
       });
 
-  Future<bool> _onWifi() async {
-    try {
-      final res = await Connectivity().checkConnectivity();
-      return res.contains(ConnectivityResult.wifi) ||
-          res.contains(ConnectivityResult.ethernet);
-    } catch (_) {
-      return false; // unknown → don't burn mobile data
-    }
-  }
+  // unknown → don't burn mobile data
+  Future<bool> _onWifi() => onUnmeteredNetwork();
 
   Future<bool> _charging() async {
     try {
@@ -174,5 +167,17 @@ class HealthUploader {
     } catch (_) {
       return false;
     }
+  }
+}
+
+/// Whether the phone is on Wi-Fi or ethernet right now. [onError] is the
+/// answer when the check itself fails.
+Future<bool> onUnmeteredNetwork({bool onError = false}) async {
+  try {
+    final res = await Connectivity().checkConnectivity();
+    return res.contains(ConnectivityResult.wifi) ||
+        res.contains(ConnectivityResult.ethernet);
+  } catch (_) {
+    return onError;
   }
 }

@@ -5,7 +5,10 @@ import '../../l10n/display_text.dart';
 // what stood out → the signals underneath → the one thing to do tonight. Same
 // screen, layered by scroll depth; there is no advanced mode to switch into.
 //
-// There is no sleep score. No composite exists in the pipeline, and inventing
+// Club 1964 adds a sleep score on top (sleepScoreOf, at the end of this
+// file): the owner asked for one. Each of its parts is a number this screen
+// already shows, and the parts are listed under it. Upstream's reasoning:
+// there is no sleep score. No composite exists in the pipeline, and inventing
 // one here would mean choosing weights in a UI file. What replaces it is the
 // comparison every "86" is a lossy summary of: last night against the middle
 // half of the user's OWN recent nights, per measure, with the night count
@@ -39,7 +42,7 @@ import 'metric_detail.dart';
 import 'naps.dart';
 import 'rough_night.dart';
 import 'sleep_live_tap.dart';
-import 'today_cards.dart' show metricDisc;
+import 'today_cards.dart' show ScorePart, metricDisc, scoreSurface;
 
 /// Nights of history before a personal normal is claimed at all. Below this the
 /// quartiles of three or four nights are noise wearing a band's clothing.
@@ -937,6 +940,10 @@ class _SleepDetailState extends State<SleepDetail> with RevisionReload {
           }),
         ),
         const SizedBox(height: S.x2),
+      ],
+      if (!VitalsOnlyMode.instance.on) ...[
+        SleepScoreCard(d),
+        const SizedBox(height: S.x3),
       ],
       if (_deviceNight(d) case final dn?)
         _night(c, p, d, dn, device: dn)
@@ -2849,5 +2856,78 @@ class _Strip extends StatelessWidget {
         },
       ),
     );
+  }
+}
+
+/// PURE: the night as a 0–100 score, or null with fewer than two parts.
+/// Every part is a number the app already shows, on its own scale:
+///  * duration against the sleep need the app learned (capped at 100);
+///  * efficiency, time asleep over time in bed, as a percent;
+///  * timing, how close sleep onset was to your own usual (median of recent
+///    nights), losing a point per minute off it.
+/// ponytail: equal weights and a linear timing scale; tune once real nights
+/// show which part tracks how people feel.
+({int score, List<ScorePart> parts})? sleepScoreOf(SleepData d,
+    [AppLocalizations? l]) {
+  final n = d.night;
+  final parts = <ScorePart>[];
+  final tst = (n['duration_min'] as num?)?.toDouble();
+  final need = d.need.value?.toDouble();
+  if (tst != null && need != null && need > 0) {
+    parts.add((
+      name: l?.sleepScoreDuration ?? 'Hours vs need',
+      icon: LucideIcons.moon,
+      hue: C.indigo,
+      score: (tst / need * 100).clamp(0, 100).round(),
+    ));
+  }
+  final eff = (n['efficiency'] as num?)?.toDouble();
+  if (eff != null && eff > 0 && eff <= 1) {
+    parts.add((
+      name: l?.sleepScoreEfficiency ?? 'Efficiency',
+      icon: LucideIcons.bed,
+      hue: C.teal,
+      score: (eff * 100).round(),
+    ));
+  }
+  final onset = (n['onset_ts'] as num?)?.toInt();
+  if (onset != null && d.onsetHistory.length >= 3) {
+    int minOfDay(int ts) {
+      final t = DateTime.fromMillisecondsSinceEpoch(ts * 1000);
+      // Evenings and early mornings on one line: noon is the seam.
+      return ((t.hour + 12) % 24) * 60 + t.minute;
+    }
+    final usual = [for (final h in d.onsetHistory) minOfDay(h)]..sort();
+    final median = usual[usual.length ~/ 2];
+    final off = (minOfDay(onset) - median).abs();
+    parts.add((
+      name: l?.sleepScoreTiming ?? 'Bedtime vs your usual',
+      icon: LucideIcons.alarmClock,
+      hue: C.purple,
+      score: (100 - off).clamp(0, 100),
+    ));
+  }
+  if (parts.length < 2) return null;
+  final score =
+      (parts.fold<int>(0, (a, p) => a + p.score) / parts.length).round();
+  return (score: score, parts: parts);
+}
+
+/// The night\'s sleep score, with its parts.
+class SleepScoreCard extends StatelessWidget {
+  final SleepData d;
+  const SleepScoreCard(this.d, {super.key});
+
+  @override
+  Widget build(BuildContext c) {
+    final l = AppLocalizations.of(c);
+    final s = sleepScoreOf(d, l);
+    if (s == null) return const SizedBox.shrink();
+    return scoreSurface(
+        c,
+        const ValueKey('sleep-score'),
+        s,
+        l?.sleepScoreTitle ?? 'Sleep score',
+        l?.sleepScoreSub ?? 'Hours, efficiency and timing, against you');
   }
 }

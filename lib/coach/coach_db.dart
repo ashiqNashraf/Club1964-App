@@ -67,6 +67,7 @@ class CoachDb {
     'v_baselines',
     'v_insights',
     'v_ecg_readings',
+    'v_health_store',
   };
 
   // Keywords that must never appear as standalone tokens (anything mutating or

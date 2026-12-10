@@ -4425,5 +4425,22 @@
   "connLogConnected": "已连接",
   "connLogDropped": "连接中断",
   "connLogSilent": "2 分钟无数据，正在重连",
-  "connLogReconnecting": "正在重连"
+  "connLogReconnecting": "正在重连",
+  "storeHistoryTitle": "你的 {store} 历史",
+  "storeHistorySub": "自 {day} 起 {count} 条读数，已在本机分析",
+  "storeHistoryAvg": "平均 {value}",
+  "storeHistoryRecent": "近 30 天 {value}",
+  "storeHistoryFrom": "{count} 条读数 · {sources}",
+  "coachStarterHealthHistory": "分析我的 Apple 健康历史，告诉我有哪些变化",
+  "homeConnectStoreTitle": "连接{store}",
+  "homeConnectStoreBody": "导入{store}中已有的全部数据并在此分析，手环的睡眠和心率也会写入那里。",
+  "homeConnectStoreFix": "连接",
+  "sleepScoreTitle": "睡眠评分",
+  "sleepScoreSub": "时长、效率和时间，与你自己相比",
+  "sleepScoreDuration": "时长与需求",
+  "sleepScoreEfficiency": "效率",
+  "sleepScoreTiming": "入睡时间与平时",
+  "devicesSerial": "序列号",
+  "healthWeeklyTitle": "你的一周",
+  "healthWeeklySub": "最近 7 天与之前 7 天对比"
 }

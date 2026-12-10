@@ -336,7 +336,10 @@ ResumeLinkAction resumeLinkAction(
   if (!isLinkStale(sinceLastRx, liveStreamArmed: liveStreamArmed)) {
     return ResumeLinkAction.trust;
   }
-  return liveStreamArmed ? ResumeLinkAction.reconnect : ResumeLinkAction.probe;
+  // Club 1964: always ask first. A live toggle the app believes is armed can
+  // have died on the band while the link itself is fine; a dead link cannot
+  // answer the probe (the reply is a notification), so it still goes.
+  return ResumeLinkAction.probe;
 }
 
 // ── plausibility gates (unix seconds) ────────────────────────────────────────

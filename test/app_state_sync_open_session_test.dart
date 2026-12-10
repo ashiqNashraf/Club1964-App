@@ -307,16 +307,18 @@ void main() {
       ticks.stop();
     }));
 
-    test('a quiet link with a live stream armed is torn down and reconnected',
+    test('a quiet link with a live stream armed is asked first; a reply keeps '
+        'the link and re-arms the stream (Club 1964)',
         syncCase((rig, timers) async {
       await open(rig);
       rig.engine.liveArmed = true;
       rig.engine.quiet = const Duration(seconds: 45);
+      rig.engine.probeAnswer = true;
       await rig.app.openSession();
-      expect(rig.engine.count('probe'), 0);
-      expect(rig.engine.count('disconnect'), 1);
-      expect(rig.engine.count('connect'), greaterThanOrEqualTo(1));
-      expect(rig.app.logLines.any((l) => l.contains('Resume: no BLE data for 45s with a live stream armed — stale link, reconnecting.')), isTrue);
+      await rig.waitFor(() => rig.engine.count('probe') >= 1);
+      expect(rig.engine.count('disconnect'), 0);
+      expect(rig.engine.count('connect'), 0);
+      expect(rig.engine.count('reconcile'), greaterThanOrEqualTo(1));
       await rig.quiesce();
     }));
 

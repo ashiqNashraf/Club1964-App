@@ -6590,6 +6590,7 @@ class LocalDb {
       'v_baselines',
       'v_insights',
       'v_ecg_readings',
+      'v_health_store',
     ];
     for (final v in views) {
       await db.execute('DROP VIEW IF EXISTS $v');
@@ -6796,6 +6797,17 @@ class LocalDb {
              sample_count, sample_rate_hz, sample_unit,
              min_uv, max_uv, rms_uv, missing_segments
       FROM ecg_reading
+    ''');
+    // Club 1964: what Apple Health / Health Connect held from other apps and
+    // devices (weight, body fat, SpO2, breathing rate, resting HR, HRV, sleep
+    // stretches), each with its source. Read so the coach can analyse the
+    // history; never joined into a band number. Cuff and meter kinds stay out.
+    await db.execute('''
+      CREATE VIEW IF NOT EXISTS v_health_store AS
+      SELECT strftime('%Y-%m-%d', ts, 'unixepoch', 'localtime') AS date,
+             ts, substr(kind, 4) AS kind, value, unit, source
+      FROM imported_measurement
+      WHERE substr(kind, 1, 3) = 'hs_'
     ''');
   }
 

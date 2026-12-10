@@ -48,9 +48,17 @@ import '../../models/activity_suggestion.dart';
 import '../screens/detected_activities.dart';
 import '../screens/band_status_card.dart' show BandSnapshot, BandStatusCard;
 import '../../health/health_measurement_import.dart'
-    show kKindWeight, kKindBmi, kKindBodyFat, kKindSpo2, kKindRespRate;
-import '../../health/health_store_view.dart' show StoreSnapshot;
-import '../screens/store_cards.dart' show BodyCard, HealthStoreCard;
+    show
+        kKindWeight,
+        kKindBmi,
+        kKindBodyFat,
+        kKindSpo2,
+        kKindRespRate,
+        kKindRhr,
+        kKindSleep;
+import '../../health/health_store_view.dart' show StoreSnapshot, StoreTrend;
+import '../screens/store_cards.dart'
+    show BodyCard, HealthHistoryCard, HealthStoreCard;
 import '../screens/today_cards.dart'
     show ActivityRingsCard, HealthMonitorCard, HealthScoreCard, StressCard, TodayActivitiesCard;
 import '../guides/help_entry.dart';
@@ -901,8 +909,39 @@ Map<String, Widget> extraCases() => {
       'health_monitor': const HealthMonitorCard(_todayVitals),
       'activity_rings': const ActivityRingsCard(_todayVitals),
       'health_score': const HealthScoreCard(_todayVitals),
+      'sleep_score': const SleepScoreCard(SleepData(
+        night: {
+          'duration_min': 432,
+          'efficiency': .91,
+          'onset_ts': 1765400400,
+        },
+        need: Metric(value: 470, unit: 'min', confidence: .8),
+        onsetHistory: [1765313400, 1765227300, 1765141200, 1765055100],
+      )),
       'health_store': const HealthStoreCard(data: _storeSnap),
       'health_body': const BodyCard(data: _storeSnap),
+      'health_store_history': HealthHistoryCard(trends: [
+        StoreTrend(
+            kind: kKindRhr,
+            n: 340,
+            sources: {'Apple Watch'},
+            firstTs: 1755000000,
+            mean: 56,
+            min: 49,
+            max: 66,
+            recent: 54,
+            prior: 57),
+        StoreTrend(
+            kind: kKindSleep,
+            n: 310,
+            sources: {'Apple Watch'},
+            firstTs: 1755000000,
+            mean: 418,
+            min: 240,
+            max: 560,
+            recent: 432,
+            prior: 405),
+      ]),
       'healthspan': HealthspanCard({
         'hrv': [
           for (var i = 0; i < 60; i++)
@@ -913,6 +952,16 @@ Map<String, Widget> extraCases() => {
             (t: 1786000000 + i * 86400, v: i < 30 ? 57.0 : 54.0)
         ],
       }),
+      'health_weekly': HealthspanCard({
+        'hrv': [
+          for (var i = 0; i < 14; i++)
+            (t: 1786000000 + i * 86400, v: i < 7 ? 64.0 : 70.0)
+        ],
+        'sleep': [
+          for (var i = 0; i < 14; i++)
+            (t: 1786000000 + i * 86400, v: i < 7 ? 410.0 : 445.0)
+        ],
+      }, weekly: true),
       'stress_card': const StressCard(_todayVitals),
       'today_activities': TodayActivitiesCard([
         Moment(

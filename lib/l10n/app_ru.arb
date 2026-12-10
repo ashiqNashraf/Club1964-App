@@ -10217,5 +10217,77 @@
   "connLogConnected": "Подключено",
   "connLogDropped": "Связь потеряна",
   "connLogSilent": "Нет данных 2 минуты, переподключение",
-  "connLogReconnecting": "Переподключение"
+  "connLogReconnecting": "Переподключение",
+  "storeHistoryTitle": "Ваша история в {store}",
+  "@storeHistoryTitle": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "storeHistorySub": "{count} измерений с {day}, проанализировано на телефоне",
+  "@storeHistorySub": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "storeHistoryAvg": "Среднее {value}",
+  "@storeHistoryAvg": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "storeHistoryRecent": "за 30 дней {value}",
+  "@storeHistoryRecent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "storeHistoryFrom": "{count} измерений · {sources}",
+  "@storeHistoryFrom": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "coachStarterHealthHistory": "Проанализируй мою историю Apple Health и скажи, что изменилось",
+  "homeConnectStoreTitle": "Подключить {store}",
+  "@homeConnectStoreTitle": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "homeConnectStoreBody": "Загрузите всё, что уже есть в {store}, и анализируйте здесь; сон и пульс браслета тоже попадут туда.",
+  "@homeConnectStoreBody": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "homeConnectStoreFix": "Подключить",
+  "sleepScoreTitle": "Оценка сна",
+  "sleepScoreSub": "Длительность, эффективность и время, по вашим меркам",
+  "sleepScoreDuration": "Часы и потребность",
+  "sleepScoreEfficiency": "Эффективность",
+  "sleepScoreTiming": "Отход ко сну и обычное",
+  "devicesSerial": "Серийный номер",
+  "healthWeeklyTitle": "Ваша неделя",
+  "healthWeeklySub": "Последние 7 дней против 7 предыдущих"
 }

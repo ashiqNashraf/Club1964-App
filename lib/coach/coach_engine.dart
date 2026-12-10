@@ -1458,6 +1458,11 @@ class CoachEngine {
         'missing_segments) — WHOOP MG ECG readings, SUMMARY only (the '
         'category is the band\'s own result); the waveform is in '
         'get_ecg_reading. '
+        'v_health_store(date,ts,kind,value,unit,source) — readings from Apple '
+        'Health / Health Connect made by OTHER apps and devices; kind ∈ weight,'
+        'bmi,body_fat,lean_mass,spo2,resp_rate,rhr,hrv,sleep (sleep rows are '
+        'asleep stretches in minutes: SUM per date AND source, never across '
+        'sources); always name the source, never mix with band numbers. '
         'Read-only, derived only — no other tables. Dates are \'YYYY-MM-DD\'; '
         'timestamps are epoch seconds. Prefer aggregates (AVG/MIN/MAX/COUNT) over '
         'SELECT *. Results are capped at 200 rows.',

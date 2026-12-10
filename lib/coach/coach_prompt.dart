@@ -140,6 +140,12 @@ results cap at 200. If a query is rejected, read the reason and fix it.
   sample_count, sample_rate_hz, sample_unit, min_uv, max_uv, rms_uv,
   missing_segments) — WHOOP MG ECG readings, summary only; `category` is the
   band's. The waveform is in `get_ecg_reading(reading_id)`.
+- v_health_store(date, ts, kind, value, unit, source) — readings OTHER apps and
+  devices saved in Apple Health / Health Connect, imported automatically; kind
+  ∈ weight, bmi, body_fat, lean_mass, spo2, resp_rate, rhr, hrv, sleep. Sleep
+  rows are asleep stretches in minutes: SUM per date and source, never add two
+  sources together. Always say which app measured it; never blend these with
+  the band's own numbers (their HRV is often SDNN, not the band's RMSSD).
 
 TODAY's recovery, strain and sleep: call `get_today()`. It is exactly what the
 Home screen shows. Today's readiness in v_daily/v_metric is that same final

@@ -4231,6 +4231,8 @@ class BleEngine {
   }
 
   // ── keep-alive + periodic backfill ──────────────────────────────────────────
+  bool _fuseProbing = false;
+
   void _keepAliveFire(_Session session) {
     if (_session != session || !session.connected) return;
     final lastTick = _lastKeepAliveTickMono;
@@ -4254,14 +4256,30 @@ class BleEngine {
           'tick — liveness clock restarted, probing the band.');
     }
     if (silence.inSeconds > kLivenessFuseSeconds) {
-      _log('No data for >${kLivenessFuseSeconds}s — bouncing the link.');
-      unawaited(
-        _teardownSession(intentional: false).then((_) {
+      // Club 1964: ask before bouncing. A quiet band that answers a battery
+      // poll is a live link (its reply stamps rx and resets this clock); only
+      // an unanswered probe tears the link down. One probe in flight at most.
+      if (_fuseProbing) return;
+      _fuseProbing = true;
+      unawaited(() async {
+        try {
+          final alive = await probeLink();
+          if (_session != session || !session.connected) return;
+          if (alive) {
+            _log('No data for >${kLivenessFuseSeconds}s, but the band '
+                'answered — keeping the link.');
+            unawaited(_reconcileLive());
+            return;
+          }
+          _log('No data for >${kLivenessFuseSeconds}s — bouncing the link.');
+          await _teardownSession(intentional: false);
           _setPhase(
             BleConnState.idle,
           ); // surfaces 'disconnected' → caller reconnects
-        }),
-      );
+        } finally {
+          _fuseProbing = false;
+        }
+      }());
       return;
     }
     if (shouldPauseMaintenanceTraffic(

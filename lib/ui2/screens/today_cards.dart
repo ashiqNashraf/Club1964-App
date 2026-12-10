@@ -344,9 +344,23 @@ class HealthScoreCard extends StatelessWidget {
     final l = AppLocalizations.of(c);
     final hs = healthScoreOf(d, l);
     if (hs == null) return const SizedBox.shrink();
+    return scoreSurface(
+        c,
+        const ValueKey('home-health-score'),
+        hs,
+        l?.homeHealthScore ?? 'Health score',
+        l?.homeHealthScoreSub ?? 'Recovery, sleep, heart and activity together');
+  }
+}
+
+/// A 0–100 score as a ring, with every part that made it listed under it.
+/// Shared by the Health score on Today and the Sleep score.
+Widget scoreSurface(BuildContext c, Key key,
+    ({int score, List<ScorePart> parts}) hs, String title, String sub) {
+    final p = P.of(c);
     final hue = scoreHue(hs.score);
     return Surface(
-      key: const ValueKey('home-health-score'),
+      key: key,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           SizedBox(
@@ -368,13 +382,9 @@ class HealthScoreCard extends StatelessWidget {
             child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(l?.homeHealthScore ?? 'Health score',
-                      style: F.head.copyWith(color: p.ink)),
+                  Text(title, style: F.head.copyWith(color: p.ink)),
                   const SizedBox(height: 2),
-                  Text(
-                      l?.homeHealthScoreSub ??
-                          'Recovery, sleep, heart and activity together',
-                      style: F.cap.copyWith(color: p.ink3)),
+                  Text(sub, style: F.cap.copyWith(color: p.ink3)),
                 ]),
           ),
         ]),
@@ -412,7 +422,6 @@ class HealthScoreCard extends StatelessWidget {
           ),
       ]),
     );
-  }
 }
 
 /// Last night's stress, with a door to a minute of slow breathing.

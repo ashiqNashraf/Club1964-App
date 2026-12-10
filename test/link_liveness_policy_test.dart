@@ -79,11 +79,10 @@ void main() {
         ResumeLinkAction.trust,
       );
     });
-    test('stale with a live stream armed → reconnect (a stream that stopped)',
-        () {
+    test('stale with a live stream armed → probe first (Club 1964)', () {
       expect(
         resumeLinkAction(const Duration(seconds: 31), liveStreamArmed: true),
-        ResumeLinkAction.reconnect,
+        ResumeLinkAction.probe,
       );
     });
     test('stale with no stream armed → probe, never guess', () {

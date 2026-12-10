@@ -18027,5 +18027,22 @@
   "connLogConnected": "เชื่อมต่อแล้ว",
   "connLogDropped": "การเชื่อมต่อหลุด",
   "connLogSilent": "ไม่มีข้อมูล 2 นาที กำลังเชื่อมต่อใหม่",
-  "connLogReconnecting": "กำลังเชื่อมต่อใหม่"
+  "connLogReconnecting": "กำลังเชื่อมต่อใหม่",
+  "storeHistoryTitle": "ประวัติใน {store} ของคุณ",
+  "storeHistorySub": "{count} ค่าตั้งแต่ {day} วิเคราะห์บนโทรศัพท์นี้",
+  "storeHistoryAvg": "เฉลี่ย {value}",
+  "storeHistoryRecent": "30 วันล่าสุด {value}",
+  "storeHistoryFrom": "{count} ค่า · {sources}",
+  "coachStarterHealthHistory": "วิเคราะห์ประวัติ Apple Health ของฉันและบอกว่ามีอะไรเปลี่ยนไป",
+  "homeConnectStoreTitle": "เชื่อมต่อ {store}",
+  "homeConnectStoreBody": "นำข้อมูลทั้งหมดที่มีใน {store} มาวิเคราะห์ที่นี่ และส่งข้อมูลการนอนและหัวใจจากสายรัดไปที่นั่นด้วย",
+  "homeConnectStoreFix": "เชื่อมต่อ",
+  "sleepScoreTitle": "คะแนนการนอน",
+  "sleepScoreSub": "ชั่วโมง ประสิทธิภาพ และเวลา เทียบกับตัวคุณ",
+  "sleepScoreDuration": "ชั่วโมงเทียบความต้องการ",
+  "sleepScoreEfficiency": "ประสิทธิภาพ",
+  "sleepScoreTiming": "เวลาเข้านอนเทียบปกติ",
+  "devicesSerial": "หมายเลขซีเรียล",
+  "healthWeeklyTitle": "สัปดาห์ของคุณ",
+  "healthWeeklySub": "7 วันล่าสุดเทียบกับ 7 วันก่อนหน้า"
 }

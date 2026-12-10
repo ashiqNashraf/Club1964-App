@@ -154,6 +154,12 @@ class _CoachScreenState extends State<CoachScreen> {
             'Write my weekly report: sleep, recovery, strain and one thing to change'
       ),
       (
+        LucideIcons.history,
+        C.teal,
+        l?.coachStarterHealthHistory ??
+            'Analyse my Apple Health history and tell me what changed'
+      ),
+      (
         LucideIcons.activity,
         C.purple,
         l?.coachStarterHrvChart ?? 'Chart my HRV over the last month'

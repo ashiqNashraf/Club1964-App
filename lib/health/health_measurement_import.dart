@@ -45,6 +45,11 @@ const String kKindBodyFat = 'hs_body_fat';
 const String kKindLeanMass = 'hs_lean_mass';
 const String kKindSpo2 = 'hs_spo2';
 const String kKindRespRate = 'hs_resp_rate';
+const String kKindRhr = 'hs_rhr';
+
+/// HRV as the other app measured it: SDNN from Apple Watch, RMSSD from Health
+/// Connect. Not the band's RMSSD, and never compared with it as one series.
+const String kKindHrv = 'hs_hrv';
 
 /// One asleep stretch (any stage), its value the minutes it lasted. A night
 /// is the sum of one source's stretches that end on that day.
@@ -61,6 +66,9 @@ const Map<HealthDataType, String> kImportedKinds = {
   HealthDataType.LEAN_BODY_MASS: kKindLeanMass,
   HealthDataType.BLOOD_OXYGEN: kKindSpo2,
   HealthDataType.RESPIRATORY_RATE: kKindRespRate,
+  HealthDataType.RESTING_HEART_RATE: kKindRhr,
+  HealthDataType.HEART_RATE_VARIABILITY_SDNN: kKindHrv,
+  HealthDataType.HEART_RATE_VARIABILITY_RMSSD: kKindHrv,
   HealthDataType.SLEEP_ASLEEP: kKindSleep,
   HealthDataType.SLEEP_LIGHT: kKindSleep,
   HealthDataType.SLEEP_DEEP: kKindSleep,
@@ -87,6 +95,8 @@ const Map<String, (double, double)> kImportedBounds = {
   kKindSpo2: (70, 100),
   kKindRespRate: (4, 40),
   kKindSleep: (1, 1440),
+  kKindRhr: (25, 130),
+  kKindHrv: (3, 300),
 };
 
 /// Turn raw health-store points into `imported_measurement` rows, dropping
@@ -172,10 +182,15 @@ class ImportedMeasurementImporter {
     HealthDataType.SLEEP_REM,
   ];
 
-  /// Health Connect has no BMI record; HealthKit does.
+  /// Health Connect has no BMI record; HealthKit does. HRV is SDNN on
+  /// HealthKit and RMSSD on Health Connect.
   List<HealthDataType> get types => [
         ..._base,
+        HealthDataType.RESTING_HEART_RATE,
         if (_isApple) HealthDataType.BODY_MASS_INDEX,
+        _isApple
+            ? HealthDataType.HEART_RATE_VARIABILITY_SDNN
+            : HealthDataType.HEART_RATE_VARIABILITY_RMSSD,
       ];
 
   List<HealthDataType> get _all => [...types, ...sleepTypes];

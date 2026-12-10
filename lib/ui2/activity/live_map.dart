@@ -24,7 +24,7 @@ import '../theme.dart';
 import 'tiles.dart' show kTileUserAgent, mapTileFilter;
 
 const _tileUrl =
-    'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+    'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png';
 
 /// Closest the camera zooms in by itself: a few blocks of context. A tight box
 /// early in a run would otherwise fit to rooftops.
@@ -232,7 +232,8 @@ class _LiveRouteMapState extends State<LiveRouteMap> {
       userAgentPackageName: 'wtf.openstrap.openstrap_edge',
       tileProvider: tiles,
       maxNativeZoom: _maxNativeZoom,
-      retinaMode: RetinaMode.isHighDensity(context),
+      // Club 1964: standard tiles, about a quarter of the data of @2x.
+      retinaMode: false,
     );
     if (p.dark) {
       layer = ColorFiltered(

@@ -523,9 +523,13 @@ class SyncController {
             'stale link, reconnecting.');
         return false;
       case ResumeLinkAction.probe:
+        final armed = engine.liveEnabled;
         final ok = await engine.probeLink();
-        _log('$where: quiet link (${quiet}s, no stream armed) — probe '
-            '${ok ? 'answered, reusing the link' : 'unanswered, reconnecting'}.');
+        _log('$where: quiet link (${quiet}s, stream ${armed ? 'armed' : 'off'}) '
+            '— probe ${ok ? 'answered, reusing the link' : 'unanswered, reconnecting'}.');
+        // The link is fine but a stream that was armed went quiet: re-arm it
+        // rather than tearing the link down.
+        if (ok && armed) unawaited(engine.reconcileLiveStreams());
         return ok;
     }
   }

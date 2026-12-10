@@ -1400,9 +1400,10 @@ class AppState extends ChangeNotifier {
         deviceId = const Uuid().v4();
         await prefs.setString(_kDeviceId, deviceId);
       }
-      // Diagnostics are ON unless the user switched them off; Home shows a
-      // one-time notice (TelemetryNotice). Health-data sharing stays default OFF.
-      telemetryConsent = prefs.getBool(_kTelemetryConsent) ?? true;
+      // Club 1964: diagnostics are OFF until the user turns them on, as
+      // PRIVACY.md says; no data leaves the phone by default. Health-data
+      // sharing stays default OFF too.
+      telemetryConsent = prefs.getBool(_kTelemetryConsent) ?? false;
       healthShareConsent = prefs.getBool(_kHealthShareConsent) ?? false;
       consentChosen = prefs.getBool(_kConsentChosen) ?? false;
       CompanionClient.overrideUrl = prefs.getString(_kCompanionUrl);
@@ -3255,6 +3256,9 @@ class AppState extends ChangeNotifier {
         lang == _lastBriefingLang) {
       return; // one attempt per 10 min — never a retry storm
     }
+    // Club 1964: the automatic briefing waits for Wi-Fi, so it never spends
+    // mobile data by itself; opening the briefing still writes one at once.
+    if (!await onUnmeteredNetwork(onError: true)) return;
     try {
       final ai = await AiPrefs.load();
       final minOfDay = at.hour * 60 + at.minute;
@@ -7444,7 +7448,10 @@ class AppState extends ChangeNotifier {
       final target = plan.targetWake;
       final iosBackgrounded = _background && Platform.isIOS;
       final req = BandPromptPolicy.plan(
-        smartWake: plan.shouldEnable && target != null
+        // Club 1964: only with an alarm armed. A history-only plan had the
+        // band prompting every minute for ~2 h every night, a real cost on
+        // the band's battery for data the next offload brings anyway.
+        smartWake: plan.shouldEnable && target != null && armed != null
             ? BandPromptRequest.smartWake(
                 target: target,
                 // Use the extended lease (preSyncAt → targetWake) so the band

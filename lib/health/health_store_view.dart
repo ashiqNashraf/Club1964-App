@@ -68,3 +68,96 @@ class StoreSnapshot {
       byDay[day]!.entries.reduce((a, b) => a.value >= b.value ? a : b);
   return (min: best.value, source: best.key, day: day);
 }
+
+/// One kind's history, analysed on the phone: how much there is, its overall
+/// average, the last 30 days against the 30 before, and its range.
+class StoreTrend {
+  final String kind;
+  final int n;
+  final Set<String> sources;
+  final int firstTs;
+  final double mean, min, max;
+  final double? recent, prior;
+  const StoreTrend({
+    required this.kind,
+    required this.n,
+    required this.sources,
+    required this.firstTs,
+    required this.mean,
+    required this.min,
+    required this.max,
+    this.recent,
+    this.prior,
+  });
+}
+
+/// PURE: [rows] (`ts` seconds, `value`, `source`) as a [StoreTrend], or null
+/// below [minN] readings. Sleep is summed per night and source first, then the
+/// longest source per night stands for that night, as [newestNight] does.
+StoreTrend? storeTrendOf(String kind, List<Map<String, dynamic>> rows,
+    {required int nowTs, int minN = 7}) {
+  var pts = <(int, double, String)>[
+    for (final r in rows)
+      if (r['ts'] is num && r['value'] is num)
+        ((r['ts'] as num).toInt(), (r['value'] as num).toDouble(),
+            r['source']?.toString() ?? ''),
+  ];
+  if (kind == kKindSleep) {
+    final byNight = <String, Map<String, (int, double)>>{};
+    for (final (ts, v, src) in pts) {
+      final day =
+          dayLabelOf(DateTime.fromMillisecondsSinceEpoch(ts * 1000));
+      final m = byNight.putIfAbsent(day, () => {});
+      final cur = m[src];
+      m[src] = (cur == null || ts > cur.$1 ? ts : cur.$1, (cur?.$2 ?? 0) + v);
+    }
+    pts = [
+      for (final m in byNight.values)
+        () {
+          final best = m.entries.reduce((a, b) => a.value.$2 >= b.value.$2 ? a : b);
+          return (best.value.$1, best.value.$2, best.key);
+        }(),
+    ];
+  }
+  if (pts.length < minN) return null;
+  double avg(Iterable<double> v) => v.reduce((a, b) => a + b) / v.length;
+  const day = 86400;
+  final recent = [for (final p in pts) if (p.$1 > nowTs - 30 * day) p.$2];
+  final prior = [
+    for (final p in pts)
+      if (p.$1 <= nowTs - 30 * day && p.$1 > nowTs - 60 * day) p.$2
+  ];
+  final values = [for (final p in pts) p.$2];
+  return StoreTrend(
+    kind: kind,
+    n: pts.length,
+    sources: {for (final p in pts) p.$3},
+    firstTs: pts.map((p) => p.$1).reduce((a, b) => a < b ? a : b),
+    mean: avg(values),
+    min: values.reduce((a, b) => a < b ? a : b),
+    max: values.reduce((a, b) => a > b ? a : b),
+    recent: recent.length >= 3 ? avg(recent) : null,
+    prior: prior.length >= 3 ? avg(prior) : null,
+  );
+}
+
+/// Every kind with enough history, read from the store's imported rows.
+Future<List<StoreTrend>> loadStoreTrends({DateTime? now}) async {
+  final nowTs = (now ?? DateTime.now()).millisecondsSinceEpoch ~/ 1000;
+  final out = <StoreTrend>[];
+  for (final k in const [
+    kKindRhr,
+    kKindHrv,
+    kKindSleep,
+    kKindSpo2,
+    kKindRespRate,
+    kKindWeight,
+    kKindBodyFat,
+  ]) {
+    try {
+      final rows = await LocalDb.importedMeasurements(k, limit: 20000);
+      if (storeTrendOf(k, rows, nowTs: nowTs) case final t?) out.add(t);
+    } catch (_) {}
+  }
+  return out;
+}

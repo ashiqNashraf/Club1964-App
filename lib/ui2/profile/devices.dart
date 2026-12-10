@@ -2785,6 +2785,12 @@ class DeviceDetailView extends StatelessWidget {
                               ? (l?.devicesNothingBankedYet ?? 'Nothing banked yet')
                               : '',
                           chevron: false),
+                      if (s.isBand && _pairedSerial(c) case final serial?) ...[
+                        Divider(color: p.line, height: 1),
+                        SetRow(LucideIcons.hash, C.n500,
+                            l?.devicesSerial ?? 'Serial number',
+                            value: serial, chevron: false),
+                      ],
                       Divider(color: p.line, height: 1),
                       SetRow(LucideIcons.history, C.blue,
                           l?.connLogTitle ?? 'Connection history',
@@ -3109,3 +3115,14 @@ Future<int?> _pickWearing(BuildContext c) async {
 /// month name is the whole point; `formatDay` already writes one.
 String formatDayTime(DateTime d, [AppLocalizations? l]) =>
     '${formatDay(d, l)}, ${formatClockOf(d)}';
+
+/// The paired band's serial, or null without one or without an AppState
+/// above (gallery, goldens).
+String? _pairedSerial(BuildContext c) {
+  try {
+    final v = c.select<AppState, String?>((a) => a.paired?.serial);
+    return v == null || v.isEmpty ? null : v;
+  } catch (_) {
+    return null;
+  }
+}

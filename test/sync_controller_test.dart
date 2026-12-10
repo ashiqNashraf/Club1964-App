@@ -719,11 +719,15 @@ void main() {
       r.engine.link = true;
       r.engine.liveArmed = true;
       r.engine.quiet = const Duration(seconds: 31);
+      // Club 1964: the band is asked first; only an unanswered probe
+      // reconnects.
+      r.engine.probeAnswer = false;
       await r.c.syncNow();
       await until(() => r.engine.count('runSync') == 1);
+      expect(r.trace.indexOf('probe'), lessThan(r.trace.indexOf('disconnect')));
       expect(r.trace.indexOf('disconnect'), lessThan(r.trace.indexOf('connect')));
       expect(r.engine.count('requestForegroundSync'), 0);
-      expect(r.logged('Sync now: no BLE data'), isTrue);
+      expect(r.logged('Sync now: quiet link'), isTrue);
     }));
 
     test('manual sync reconnects terminal history even when live data is fresh',

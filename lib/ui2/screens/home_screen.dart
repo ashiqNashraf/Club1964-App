@@ -74,6 +74,7 @@ import '../profile/alarm.dart'
     show AlarmArmState, alarmArmOf, alarmDoor, alarmGlanceCard;
 import '../profile/devices.dart' show RePair, formatDayTime;
 import '../profile/profile.dart';
+import '../../health/health_import_state.dart' show storeName;
 import '../profile/wearable_numbers.dart'
     show WearableCells, kHomeWearableRows;
 import '../ui2.dart';
@@ -3255,6 +3256,20 @@ class _HomeScreenState extends State<HomeScreen> with RevisionReload {
           ActivityRingsCard(d),
           const SizedBox(height: S.x3),
           if (isToday) ...[
+            if (widget.data == null &&
+                !c.select<AppState, bool>((a) => a.healthSyncEnabled)) ...[
+              StatusCard(
+                l?.homeConnectStoreTitle(storeName) ?? 'Connect $storeName',
+                l?.homeConnectStoreBody(storeName) ??
+                    'Bring in everything $storeName already holds and analyse '
+                        'it here, and keep the band's sleep and heart there too.',
+                fix: l?.homeConnectStoreFix ?? 'Connect',
+                icon: LucideIcons.heartPulse,
+                tint: C.red,
+                onFix: () => connectHealthStore(c),
+              ),
+              const SizedBox(height: S.x3),
+            ],
             if (widget.data == null) const HealthStoreCard(),
             StressCard(d, onBreathe: () => go(c, const CalmBreathing())),
             const SizedBox(height: S.x3),

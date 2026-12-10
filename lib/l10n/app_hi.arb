@@ -4425,5 +4425,22 @@
   "connLogConnected": "जुड़ा",
   "connLogDropped": "कनेक्शन टूटा",
   "connLogSilent": "2 मिनट से डेटा नहीं, फिर से जोड़ रहे हैं",
-  "connLogReconnecting": "फिर से जोड़ रहे हैं"
+  "connLogReconnecting": "फिर से जोड़ रहे हैं",
+  "storeHistoryTitle": "आपका {store} इतिहास",
+  "storeHistorySub": "{day} से {count} रीडिंग, इसी फ़ोन पर विश्लेषित",
+  "storeHistoryAvg": "औसत {value}",
+  "storeHistoryRecent": "पिछले 30 दिन {value}",
+  "storeHistoryFrom": "{count} रीडिंग · {sources}",
+  "coachStarterHealthHistory": "मेरा Apple Health इतिहास देखो और बताओ क्या बदला",
+  "homeConnectStoreTitle": "{store} कनेक्ट करें",
+  "homeConnectStoreBody": "{store} में पहले से मौजूद सब कुछ यहाँ लाएँ और विश्लेषण करें; बैंड की नींद और हृदय डेटा वहाँ भी जाएगा।",
+  "homeConnectStoreFix": "कनेक्ट करें",
+  "sleepScoreTitle": "नींद स्कोर",
+  "sleepScoreSub": "घंटे, दक्षता और समय, आपके अपने हिसाब से",
+  "sleepScoreDuration": "घंटे बनाम ज़रूरत",
+  "sleepScoreEfficiency": "दक्षता",
+  "sleepScoreTiming": "सोने का समय बनाम सामान्य",
+  "devicesSerial": "सीरियल नंबर",
+  "healthWeeklyTitle": "आपका सप्ताह",
+  "healthWeeklySub": "पिछले 7 दिन बनाम उससे पहले के 7"
 }

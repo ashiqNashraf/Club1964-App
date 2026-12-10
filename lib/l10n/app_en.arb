@@ -20096,5 +20096,77 @@
   "connLogConnected": "Connected",
   "connLogDropped": "Connection lost",
   "connLogSilent": "No data for 2 minutes, reconnecting",
-  "connLogReconnecting": "Reconnecting"
+  "connLogReconnecting": "Reconnecting",
+  "storeHistoryTitle": "Your {store} history",
+  "@storeHistoryTitle": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "storeHistorySub": "{count} readings since {day}, analysed on this phone",
+  "@storeHistorySub": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "storeHistoryAvg": "Average {value}",
+  "@storeHistoryAvg": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "storeHistoryRecent": "last 30 days {value}",
+  "@storeHistoryRecent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "storeHistoryFrom": "{count} readings · {sources}",
+  "@storeHistoryFrom": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "coachStarterHealthHistory": "Analyse my Apple Health history and tell me what changed",
+  "homeConnectStoreTitle": "Connect {store}",
+  "@homeConnectStoreTitle": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "homeConnectStoreBody": "Bring in everything {store} already holds and analyse it here, and keep the band's sleep and heart there too.",
+  "@homeConnectStoreBody": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "homeConnectStoreFix": "Connect",
+  "sleepScoreTitle": "Sleep score",
+  "sleepScoreSub": "Hours, efficiency and timing, against you",
+  "sleepScoreDuration": "Hours vs need",
+  "sleepScoreEfficiency": "Efficiency",
+  "sleepScoreTiming": "Bedtime vs your usual",
+  "devicesSerial": "Serial number",
+  "healthWeeklyTitle": "Your week",
+  "healthWeeklySub": "Last 7 days against the 7 before"
 }

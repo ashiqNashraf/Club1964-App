@@ -40,7 +40,7 @@ import 'findings_log.dart';
 import 'slot_scrub.dart';
 import 'home_screen.dart';
 import 'today_cards.dart' show metricDisc;
-import 'store_cards.dart' show BodyCard;
+import 'store_cards.dart' show BodyCard, HealthHistoryCard;
 import 'investigate.dart';
 import 'metric_detail.dart';
 import 'wellness_screen.dart';
@@ -1037,11 +1037,18 @@ class _HealthScreenState extends State<HealthScreen> with RevisionReload {
           ]),
         ),
       for (final g in gaps) ...[const SizedBox(height: S.x3), g],
+      if (healthspanTrends(d.charts, days: 7, minPoints: 4).isNotEmpty) ...[
+        const SizedBox(height: S.x3),
+        HealthspanCard(d.charts, weekly: true),
+      ],
       if (healthspanTrends(d.charts).isNotEmpty) ...[
         const SizedBox(height: S.x3),
         HealthspanCard(d.charts),
       ],
-      if (widget.data == null) const BodyCard(),
+      if (widget.data == null) ...[
+        const BodyCard(),
+        const HealthHistoryCard(),
+      ],
       // The active wearable's heart rows, each with its class, source line
       // and reason. Nothing on a WHOOP-only install, nor when handed data.
       if (widget.data == null) const WearableCells(kHealthWearableRows),
@@ -2069,7 +2076,8 @@ typedef SpanTrend = ({String key, double recent, double prior});
 /// mean of the 30 days ending at its newest point against the 30 days before
 /// that. A series with fewer than 7 points in either window is left out, so a
 /// two-week-old install shows nothing rather than a trend made of noise.
-List<SpanTrend> healthspanTrends(Map<String, List<ChartPoint>> charts) {
+List<SpanTrend> healthspanTrends(Map<String, List<ChartPoint>> charts,
+    {int days = 30, int minPoints = 7}) {
   const day = 86400;
   final out = <SpanTrend>[];
   for (final k in const ['hrv', 'resting_hr', 'sleep', 'resp_rate']) {
@@ -2078,13 +2086,13 @@ List<SpanTrend> healthspanTrends(Map<String, List<ChartPoint>> charts) {
     final newest = pts.map((p) => p.t).reduce((a, b) => a > b ? a : b);
     final recent = [
       for (final p in pts)
-        if (p.t > newest - 30 * day) p.v
+        if (p.t > newest - days * day) p.v
     ];
     final prior = [
       for (final p in pts)
-        if (p.t <= newest - 30 * day && p.t > newest - 60 * day) p.v
+        if (p.t <= newest - days * day && p.t > newest - 2 * days * day) p.v
     ];
-    if (recent.length < 7 || prior.length < 7) continue;
+    if (recent.length < minPoints || prior.length < minPoints) continue;
     double mean(List<double> v) => v.reduce((a, b) => a + b) / v.length;
     out.add((key: k, recent: mean(recent), prior: mean(prior)));
   }
@@ -2093,13 +2101,18 @@ List<SpanTrend> healthspanTrends(Map<String, List<ChartPoint>> charts) {
 
 class HealthspanCard extends StatelessWidget {
   final Map<String, List<ChartPoint>> charts;
-  const HealthspanCard(this.charts, {super.key});
+
+  /// Club 1964: true is the weekly report, this week against the one before.
+  final bool weekly;
+  const HealthspanCard(this.charts, {super.key, this.weekly = false});
 
   @override
   Widget build(BuildContext c) {
     final p = P.of(c);
     final l = AppLocalizations.of(c);
-    final trends = healthspanTrends(charts);
+    final trends = weekly
+        ? healthspanTrends(charts, days: 7, minPoints: 4)
+        : healthspanTrends(charts);
     if (trends.isEmpty) return const SizedBox.shrink();
     // Which way is better, per series. Breathing rate takes no side.
     int better(SpanTrend t) {
@@ -2144,19 +2157,26 @@ class HealthspanCard extends StatelessWidget {
         };
 
     return Surface(
-      key: const ValueKey('health-healthspan'),
+      key: ValueKey(weekly ? 'health-weekly' : 'health-healthspan'),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          metricDisc(c, LucideIcons.sprout, C.green, size: 36),
+          metricDisc(c, weekly ? LucideIcons.calendarDays : LucideIcons.sprout,
+              weekly ? C.blue : C.green,
+              size: 36),
           const SizedBox(width: S.x3),
           Expanded(
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(l?.healthHealthspanTitle ?? 'Healthspan',
+              Text(
+                  weekly
+                      ? (l?.healthWeeklyTitle ?? 'Your week')
+                      : (l?.healthHealthspanTitle ?? 'Healthspan'),
                   style: F.head.copyWith(color: p.ink)),
               Text(
-                  l?.healthHealthspanSub ??
-                      'Last 30 days against the 30 before',
+                  weekly
+                      ? (l?.healthWeeklySub ?? 'Last 7 days against the 7 before')
+                      : (l?.healthHealthspanSub ??
+                          'Last 30 days against the 30 before'),
                   style: F.cap.copyWith(color: p.ink3)),
               Text(verdict,
                   style: F.cap.copyWith(

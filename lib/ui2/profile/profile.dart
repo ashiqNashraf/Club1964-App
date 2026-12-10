@@ -1068,22 +1068,8 @@ class _ProfileHomeState extends State<ProfileHome> {
   /// One tap asks the health store for read access, then everything it will
   /// share comes in by itself on every foreground (see AutoHealthSync).
   Future<void> _connectHealth(BuildContext c) async {
-    final l = AppLocalizations.of(c);
-    final messenger = ScaffoldMessenger.of(c);
-    final app = c.read<AppState>();
-    final res = await AutoHealthSync.connect();
-    // Two-way from the one tap: the reads above, and the daily write of the
-    // band's sleep, heart and energy back into the store.
-    if (!app.healthSyncEnabled) await app.setHealthSync(true);
+    await connectHealthStore(c);
     if (!mounted) return;
-    messenger.showSnackBar(SnackBar(
-        content: Text(res == null
-            ? (l?.profileHealthSyncDenied(storeName) ??
-                '$storeName did not allow any reads. Nothing was brought in.')
-            : (l?.profileHealthSyncDone(
-                    storeName, res.workouts, res.readings) ??
-                'Connected to $storeName: ${res.workouts} workouts and '
-                    '${res.readings} readings. New data now comes in by itself.'))));
     setState(() {
       _stats = _load();
     });
@@ -1282,4 +1268,22 @@ class ProfileHomeView extends StatelessWidget {
     );
   }
 
+}
+
+/// The one tap that connects Apple Health / Health Connect both ways: reads
+/// what the store already holds (analysed on the phone), and writes the band's
+/// sleep, heart and energy back daily. Shared by Profile and Today.
+Future<void> connectHealthStore(BuildContext c) async {
+  final l = AppLocalizations.of(c);
+  final messenger = ScaffoldMessenger.of(c);
+  final app = c.read<AppState>();
+  final res = await AutoHealthSync.connect();
+  if (!app.healthSyncEnabled) await app.setHealthSync(true);
+  messenger.showSnackBar(SnackBar(
+      content: Text(res == null
+          ? (l?.profileHealthSyncDenied(storeName) ??
+              '$storeName did not allow any reads. Nothing was brought in.')
+          : (l?.profileHealthSyncDone(storeName, res.workouts, res.readings) ??
+              'Connected to $storeName: ${res.workouts} workouts and '
+                  '${res.readings} readings. New data now comes in by itself.'))));
 }

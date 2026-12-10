@@ -67,8 +67,11 @@ void main() {
     );
 
     rig.engine.debugFireKeepAlive();
-    await Future<void>.delayed(const Duration(milliseconds: 50));
+    // Club 1964: the fuse asks the band first; the fake never answers, so the
+    // bounce comes once the probe times out.
+    await Future<void>.delayed(const Duration(seconds: 6));
 
+    expect(rig.opcodes, contains(Cmd.getBatteryLevel));
     expect(rig.bounced, isTrue);
   });
 
@@ -81,8 +84,11 @@ void main() {
     );
 
     rig.engine.debugFireKeepAlive();
-    await Future<void>.delayed(const Duration(milliseconds: 50));
+    // Club 1964: the fuse asks the band first; the fake never answers, so the
+    // bounce comes once the probe times out.
+    await Future<void>.delayed(const Duration(seconds: 6));
 
+    expect(rig.opcodes, contains(Cmd.getBatteryLevel));
     expect(rig.bounced, isTrue);
   });
 
