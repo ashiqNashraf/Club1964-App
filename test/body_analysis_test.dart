@@ -1,6 +1,11 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:openstrap_edge/health/health_store_view.dart';
+import 'package:openstrap_edge/ui2/screens/store_cards.dart' show BodyCard;
 import 'package:openstrap_edge/health/health_measurement_import.dart';
 import 'package:openstrap_edge/ui2/screens/body_screen.dart';
+
+import 'support/pair_ui_support.dart' show pumpPair;
 
 const _day = 86400;
 
@@ -87,5 +92,25 @@ void main() {
     expect(rows.map((r) => r['uuid']), ['a', 'd']);
     expect(rows.first['kind'], kKindVo2max);
     expect(rows.last['source'], 'Unknown app');
+  });
+
+  testWidgets('the Body card stays as a way in without scale readings',
+      (t) async {
+    await pumpPair(t, const Scaffold(body: BodyCard(data: StoreSnapshot())));
+    expect(find.byKey(const ValueKey('health-body-empty')), findsOneWidget);
+    expect(find.text('Body analysis'), findsOneWidget);
+    expect(find.byKey(const ValueKey('health-body')), findsNothing);
+  });
+
+  testWidgets('with a reading it shows the reading', (t) async {
+    await pumpPair(
+        t,
+        const Scaffold(
+            body: BodyCard(
+                data: StoreSnapshot(latest: {
+          kKindWeight: (value: 80.0, source: 'Withings', ts: 1786000000)
+        }))));
+    expect(find.byKey(const ValueKey('health-body')), findsOneWidget);
+    expect(find.byKey(const ValueKey('health-body-empty')), findsNothing);
   });
 }

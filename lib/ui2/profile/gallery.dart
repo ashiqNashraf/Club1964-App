@@ -925,6 +925,7 @@ Map<String, Widget> extraCases() => {
       )),
       'health_store': const HealthStoreCard(data: _storeSnap),
       'health_body': const BodyCard(data: _storeSnap),
+      'health_body_empty': const BodyCard(data: StoreSnapshot()),
       'health_store_history': HealthHistoryCard(trends: [
         StoreTrend(
             kind: kKindRhr,

@@ -116,14 +116,40 @@ class _BodyCardState extends _StoreCardState<BodyCard> {
       for (final k in StoreSnapshot.bodyKinds)
         if (s.latest[k] case final r?) (k, r),
     ];
-    if (rows.isEmpty) return const SizedBox.shrink();
+    void open() => Navigator.of(c).push(
+        MaterialPageRoute<void>(builder: (_) => const BodyAnalysisScreen()));
+    // Club 1964: with no scale readings the card still leads to the body
+    // screen, which shows the fitness age and says what fills the rest in.
+    // Hiding it left the screen with no way in.
+    if (rows.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.only(top: S.x3),
+        child: Surface(
+          key: const ValueKey('health-body-empty'),
+          onTap: open,
+          child: Row(children: [
+            metricDisc(c, LucideIcons.personStanding, C.pink, size: 36),
+            const SizedBox(width: S.x3),
+            Expanded(
+              child:
+                  Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(l?.bodyAnalysisTitle ?? 'Body analysis',
+                    style: F.head.copyWith(color: p.ink)),
+                Text(l?.bodyAnalysisRowSub ?? 'Weight, body fat and fitness age',
+                    style: F.cap.copyWith(color: p.ink3)),
+              ]),
+            ),
+            Icon(LucideIcons.chevronRight, size: 18, color: p.ink3),
+          ]),
+        ),
+      );
+    }
     return Padding(
       padding: const EdgeInsets.only(top: S.x3),
       child: Surface(
         key: const ValueKey('health-body'),
         semanticLabel: l?.bodyAnalysisOpen ?? 'See body analysis',
-        onTap: () => Navigator.of(c).push(MaterialPageRoute<void>(
-            builder: (_) => const BodyAnalysisScreen())),
+        onTap: open,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             metricDisc(c, LucideIcons.personStanding, C.pink, size: 36),

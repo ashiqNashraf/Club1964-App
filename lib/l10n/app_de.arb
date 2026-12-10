@@ -4466,5 +4466,6 @@
   "pairChecklistNotInList": "Band nicht in der Liste?",
   "pairChecklistOtherApp": "Schließe die WHOOP-App und jede andere Band-App oder lösche sie. Ein Band, das mit einer anderen App verbunden ist, erscheint nicht in der Liste.",
   "pairChecklistForget": "Tippe in Einstellungen, Bluetooth auf das i neben WHOOP und wähle Dieses Gerät ignorieren, falls es dort steht.",
-  "pairChecklistWake": "Nimm das Band ab, tippe oben darauf, bis es blau blinkt, und halte das Telefon nah daran."
+  "pairChecklistWake": "Nimm das Band ab, tippe oben darauf, bis es blau blinkt, und halte das Telefon nah daran.",
+  "bodyAnalysisRowSub": "Gewicht, Körperfett und Fitnessalter"
 }
