@@ -25,6 +25,7 @@ import 'package:provider/provider.dart';
 
 import '../../compute/vendor_sleep.dart' show vendorStagesReported;
 import '../../data/day_label.dart';
+import 'coach.dart' show explainRow;
 import '../../data/local_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/decimal_text.dart';
@@ -996,6 +997,13 @@ class _SleepDetailState extends State<SleepDetail> with RevisionReload {
       // meant stepping back to Tuesday and then tapping Nerd stats landed
       // on last night — the same numbers every time, whichever day you
       // came from.
+      // Club 1964: ask the coach about the night shown.
+      explainRow(
+          c,
+          l?.explainSleepPrompt(_day ?? d.day ?? todayLabel()) ??
+              'Explain my sleep on the night ending ${_day ?? d.day ?? todayLabel()}: '
+                  'how it compares with my usual, and what would help tonight?'),
+      const SizedBox(height: S.x3),
       investigateRow(
           c, () => go(c, Investigate('sleep', day: _day ?? d.day))),
     ]);

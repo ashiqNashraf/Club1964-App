@@ -457,6 +457,8 @@ class _MoreSettingsState extends State<MoreSettings>
           app.setUpdateChecksEnabled(!app.updateChecksEnabled),
       hrAlertTarget: app.hrAlertEnabled ? app.hrAlertTarget : null,
       onHrAlert: () => _editHrAlert(c, app),
+      lowHrAlertTarget: app.lowHrAlertTarget,
+      onLowHrAlert: () => _editLowHrAlert(c, app),
       onToggleZoneAlert: () =>
           app.setZoneAlertEnabled(!app.zoneAlertEnabled),
       onCycleZoneAlertZone: () => app.setZoneAlertTargetZone(
@@ -675,12 +677,57 @@ Future<void> _editHrAlert(BuildContext c, AppState app) async {
   }
 }
 
+/// Club 1964: set or clear the low heart-rate limit.
+Future<void> _editLowHrAlert(BuildContext c, AppState app) async {
+  final messenger = ScaffoldMessenger.of(c);
+  final l = AppLocalizations.of(c);
+  final res = await showDialog<int>(
+    context: c,
+    builder: (_) => HrAlertDialog(
+      current: app.lowHrAlertTarget,
+      canTurnOff: app.lowHrAlertEnabled,
+      min: 30,
+      max: 100,
+      title: l?.settingsLowHrAlertRowTitle ?? 'Low heart rate alert',
+      hint: l?.settingsLowHrAlertDialogHint ?? 'Low limit (bpm)',
+      rangeError:
+          l?.settingsLowHrAlertRange ?? 'Enter a value from 30 to 100 bpm',
+    ),
+  );
+  if (res == null) return;
+  await app.setLowHrAlert(res < 0 ? null : res);
+  if (res < 0) return;
+  if (!await NotificationService.instance.ensurePermission() &&
+      messenger.mounted) {
+    messenger.showSnackBar(SnackBar(
+        content: Text(l?.settingsHrAlertNotifBlocked ??
+            'Notifications are blocked, so the alert cannot show. '
+                'Allow them in system settings.')));
+  }
+}
+
 /// Owns its controller, so it is disposed with the route and not mid-exit.
 @visibleForTesting
 class HrAlertDialog extends StatefulWidget {
-  const HrAlertDialog({super.key, required this.current, required this.canTurnOff});
+  const HrAlertDialog({
+    super.key,
+    required this.current,
+    required this.canTurnOff,
+    this.min = 60,
+    this.max = 220,
+    this.title,
+    this.hint,
+    this.rangeError,
+  });
   final int? current;
   final bool canTurnOff;
+
+  /// Club 1964: the same dialog sets the low limit, with its own range and words.
+  final int min;
+  final int max;
+  final String? title;
+  final String? hint;
+  final String? rangeError;
   @override
   State<HrAlertDialog> createState() => HrAlertDialogState();
 }
@@ -699,14 +746,18 @@ class HrAlertDialogState extends State<HrAlertDialog> {
   Widget build(BuildContext d) {
     final l = AppLocalizations.of(d);
     return AlertDialog(
-      title: Text(l?.settingsHrAlertRowTitle ?? 'Heart rate alert'),
+      title: Text(widget.title ??
+          l?.settingsHrAlertRowTitle ??
+          'Heart rate alert'),
       content: TextField(
         controller: ctl,
         autofocus: true,
         keyboardType: TextInputType.number,
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         decoration: InputDecoration(
-            hintText: l?.settingsHrAlertDialogHint ?? 'Target (bpm)',
+            hintText: widget.hint ??
+                l?.settingsHrAlertDialogHint ??
+                'Target (bpm)',
             errorText: err),
       ),
       actions: [
@@ -720,8 +771,9 @@ class HrAlertDialogState extends State<HrAlertDialog> {
         TextButton(
             onPressed: () {
               final v = int.tryParse(ctl.text);
-              if (v == null || v < 60 || v > 220) {
-                setState(() => err = l?.settingsHrAlertRange ??
+              if (v == null || v < widget.min || v > widget.max) {
+                setState(() => err = widget.rangeError ??
+                    l?.settingsHrAlertRange ??
                     'Enter a value from 60 to 220 bpm');
                 return;
               }
@@ -939,6 +991,9 @@ class MoreSettingsView extends StatelessWidget {
 
   /// Out-of-workout heart-rate target in bpm, or null while the alert is off.
   final int? hrAlertTarget;
+
+  /// Club 1964: low heart-rate limit in bpm, or null while that alert is off.
+  final int? lowHrAlertTarget;
   /// Buzz when the heart rate stays raised well after the usual bedtime.
   final bool bedtimeGuard;
   final VoidCallback? onToggleBedtimeGuard;
@@ -1034,6 +1089,7 @@ class MoreSettingsView extends StatelessWidget {
       onToggleZoneAlert,
       onCycleZoneAlertZone,
       onHrAlert,
+      onLowHrAlert,
       onToggleHrBroadcast,
       onReset;
 
@@ -1072,6 +1128,8 @@ class MoreSettingsView extends StatelessWidget {
     this.zoneAlertZone = 3,
     this.hrAlertTarget,
     this.onHrAlert,
+    this.lowHrAlertTarget,
+    this.onLowHrAlert,
     this.showHrBroadcast = true,
     this.hrBroadcast = false,
     this.hrBroadcastBusy = false,
@@ -1216,6 +1274,21 @@ class MoreSettingsView extends StatelessWidget {
                               '$hrAlertTarget bpm'),
                       chevron: false,
                       onTap: onHrAlert),
+                  // Club 1964: the low limit, beside the high one.
+                  SetRow(LucideIcons.heartPulse, C.blue,
+                      l?.settingsLowHrAlertRowTitle ?? 'Low heart rate alert',
+                      sub: l?.settingsLowHrAlertRowSub ??
+                          'Notify when your heart rate stays at or below a limit '
+                              'for 10 minutes while you are not in a workout. '
+                              'Only works while a heart rate sensor is '
+                              'connected and the app is running. A reminder '
+                              'you set, not a medical alert.',
+                      value: lowHrAlertTarget == null
+                          ? off
+                          : (l?.settingsHrAlertRowValue(lowHrAlertTarget!) ??
+                              '$lowHrAlertTarget bpm'),
+                      chevron: false,
+                      onTap: onLowHrAlert),
                   if (backgroundExempt != null)
                     SetRow(LucideIcons.batteryCharging, C.green,
                         l?.settingsKeepAliveRowTitle ??

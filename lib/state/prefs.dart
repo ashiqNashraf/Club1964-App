@@ -167,6 +167,13 @@ class Prefs {
   /// repeat it. Device-local state, not a setting.
   static const String hrAlertLastFired = 'hr_alert.last_fired_ms';
 
+  /// Club 1964: notify when live HR stays at or below this limit (bpm) outside
+  /// a workout. Same one-key shape as [hrAlertTarget]: absent or 0 is off.
+  static const String lowHrAlertTarget = 'hr_alert.low_target';
+
+  /// Epoch ms of the last presented low alert. Device-local state.
+  static const String lowHrAlertLastFired = 'hr_alert.low_last_fired_ms';
+
   /// Pause a run, walk, hike or ride by itself at a standstill and resume once
   /// moving again, from GPS speed. Off by default; read at the tick, so it
   /// takes effect mid-session.

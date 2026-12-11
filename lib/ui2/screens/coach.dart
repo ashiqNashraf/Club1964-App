@@ -43,6 +43,7 @@ import '../guides/guide_runner.dart' show GuideRunner;
 import '../../state/vitals_only.dart';
 import 'coach_figures.dart';
 import 'home_screen.dart' show go, pad, repoOf;
+import 'metric_detail.dart' show detailLinkRow;
 import 'journal_compose.dart' show OsTextField;
 import 'today_cards.dart' show metricDisc;
 
@@ -79,6 +80,25 @@ bool coachReadyNow(BuildContext c) {
   } catch (_) {
     return false;
   }
+}
+
+/// Club 1964: "Explain this" on the Recovery, Sleep and Strain screens. Sends
+/// [question] to the coach as the user's own turn in a new chat, so the model
+/// reads the numbers with its tools rather than being told them; with no
+/// model set up it opens the coach setup instead.
+Widget explainRow(BuildContext c, String question) {
+  final l = AppLocalizations.of(c);
+  return detailLinkRow(
+    c,
+    LucideIcons.sparkles,
+    l?.explainWithCoachTitle ?? 'Explain this',
+    l?.explainWithCoachSub ?? 'The coach reads your data and says why',
+    () => go(
+        c,
+        coachReadyNow(c)
+            ? CoachScreen(initialMessage: question, startNewSession: true)
+            : const CoachSetup()),
+  );
 }
 
 /// What the Profile row should say under "AI coach", or null when there is no
@@ -553,7 +573,10 @@ class _CoachScreenState extends State<CoachScreen> {
                   ],
                 ),
               ),
-            if (cfg.configured && _engine != null) _composer(c, p),
+            if (cfg.configured && _engine != null) ...[
+              _quickActions(c, p, cfg),
+              _composer(c, p),
+            ],
           ],
         ),
       ),
@@ -696,6 +719,74 @@ class _CoachScreenState extends State<CoachScreen> {
       padding: const EdgeInsets.fromLTRB(S.x4, S.x2, S.x4, S.x4),
       itemCount: _items.length,
       itemBuilder: (_, i) => _Bubble(item: _items[i]),
+    );
+  }
+
+  /// Club 1964: the four things people ask most, one tap each, above the
+  /// input in every state of the chat. Apple's on-device model cannot log or
+  /// plan, so it keeps only the two it can answer.
+  static List<(IconData, Color, String)> quickActions(
+      BuildContext c, CoachConfig cfg) {
+    final l = AppLocalizations.of(c);
+    final explain = (
+      LucideIcons.batteryCharging,
+      C.green,
+      l?.coachQuickExplainRecovery ?? 'Explain my recovery today'
+    );
+    final bedtime = (
+      LucideIcons.bedDouble,
+      C.indigo,
+      l?.coachQuickBedtime ?? 'When should I go to bed tonight?'
+    );
+    if (cfg.usesApple) return [explain, bedtime];
+    return [
+      (
+        LucideIcons.dumbbell,
+        C.purple,
+        l?.coachQuickPlanWorkout ?? 'Plan my workout for today'
+      ),
+      explain,
+      bedtime,
+      (
+        LucideIcons.utensils,
+        C.orange,
+        l?.coachQuickLogMeal ?? 'I want to log a meal'
+      ),
+    ];
+  }
+
+  Widget _quickActions(BuildContext c, P p, CoachConfig cfg) {
+    final acts = quickActions(c, cfg);
+    // Sized by its content, not a fixed height, so large text grows the row
+    // instead of clipping it.
+    return SingleChildScrollView(
+      key: const ValueKey('coach-quick-actions'),
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: S.x4, vertical: S.x1),
+      child: Row(
+        children: [
+          for (final (i, (icon, hue, text)) in acts.indexed) ...[
+            if (i > 0) const SizedBox(width: S.x2),
+            Pressable(
+              semanticLabel: text,
+              onTap: _busy ? null : () => _send(text),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                    horizontal: S.x3, vertical: S.x2),
+                decoration: BoxDecoration(
+                  color: p.wash(hue),
+                  borderRadius: R.rPill,
+                ),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  Icon(icon, size: 15, color: p.on(hue)),
+                  const SizedBox(width: S.x2),
+                  Text(text, style: F.cap.copyWith(color: p.ink)),
+                ]),
+              ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 

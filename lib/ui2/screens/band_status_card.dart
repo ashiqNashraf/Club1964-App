@@ -143,6 +143,26 @@ class _BandStatusCardState extends State<BandStatusCard> {
   /// Where this sync started, for the time-left estimate.
   (double, DateTime)? _syncStart;
 
+  /// Club 1964: a reconnect the user asked for is running.
+  bool _reconnecting = false;
+
+  Future<void> _reconnect() async {
+    AppState app;
+    try {
+      app = context.read<AppState>();
+    } catch (_) {
+      return;
+    }
+    setState(() => _reconnecting = true);
+    try {
+      await app.syncNow();
+    } catch (_) {
+      // The card's dot says whether it worked; nothing to add here.
+    } finally {
+      if (mounted) setState(() => _reconnecting = false);
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -192,8 +212,16 @@ class _BandStatusCardState extends State<BandStatusCard> {
         const BandSnapshot(paired: false);
     final syncing = widget.snapshot == null && syncingNowOf(c);
 
+    // Club 1964: a paired band that is not linked and not on its way gets a
+    // reconnect button on the card.
+    final offline = widget.snapshot == null &&
+        s.paired &&
+        !syncing &&
+        !const {'connected', 'connecting', 'scanning'}.contains(s.connection);
     final (statusWord, statusHue) = !s.paired
         ? (l?.homeBandNotPaired ?? 'No band paired', C.n500)
+        : _reconnecting
+            ? (l?.homeBandReconnecting ?? 'Reconnecting…', C.gold)
         : syncing
             ? (l?.homeBandSyncing ?? 'Syncing', C.gold)
             : switch (s.connection) {
@@ -316,6 +344,33 @@ class _BandStatusCardState extends State<BandStatusCard> {
             const SizedBox(height: S.x1),
             Text(progressText, style: F.cap.copyWith(color: p.ink2)),
           ],
+        ],
+        if (offline || _reconnecting) ...[
+          const SizedBox(height: S.x2),
+          Pressable(
+            key: const ValueKey('band-reconnect'),
+            semanticLabel: l?.homeBandTapToReconnect ?? 'Tap to reconnect',
+            onTap: _reconnecting ? null : _reconnect,
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                  horizontal: S.x3, vertical: S.x1),
+              decoration: BoxDecoration(
+                  color: p.wash(C.blue), borderRadius: R.rPill),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(LucideIcons.refreshCw, size: 14, color: p.on(C.blue)),
+                const SizedBox(width: S.x1),
+                Flexible(
+                  child: Text(
+                    _reconnecting
+                        ? (l?.homeBandReconnecting ?? 'Reconnecting…')
+                        : (l?.homeBandTapToReconnect ?? 'Tap to reconnect'),
+                    style: F.cap.copyWith(
+                        color: p.on(C.blue), fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ]),
+            ),
+          ),
         ],
       ],
     );

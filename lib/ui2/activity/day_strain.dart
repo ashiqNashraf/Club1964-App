@@ -22,6 +22,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../data/day_label.dart';
+import '../screens/coach.dart' show explainRow;
 import '../../data/local_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/date_text.dart';
@@ -322,6 +323,13 @@ class _DayStrainDetailState extends State<DayStrainDetail> {
           ..._zones(p, l, d),
           Section(l?.dayStrainInputsSection ?? 'What this is made of',
               _inputs(p, l, d)),
+          // Club 1964: ask the coach about the day shown.
+          const SizedBox(height: S.x5),
+          explainRow(
+              c,
+              l?.explainStrainPrompt(d.shownDay) ??
+                  'Explain my strain on ${d.shownDay}: what drove it, and '
+                      'does it fit my recovery?'),
         ],
       ],
       sub: sub,

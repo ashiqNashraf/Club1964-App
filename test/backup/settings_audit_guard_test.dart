@@ -30,6 +30,7 @@ const _mustTravel = {
   'log_day_rollover_min',
   // Only the target travels; the last-fired stamp stays on the phone.
   'hr_alert.target',
+  'hr_alert.low_target',
   'workout.zone_alert_enabled', 'workout.zone_alert_target_zone', 'workout.auto_pause', 'workout.ghost_buzz', 'workout.rpe_skips',
   'workout.interval_buzz', 'workout.interval_last', 'workout.routines', 'workout.show_map', 'workout.live_map',
   'workout.load_carried_last',
@@ -79,6 +80,7 @@ const _mustTravel = {
 
 const _mustStay = {
   'device_alerts.low_armed', 'hr_alert.last_fired_ms',
+  'hr_alert.low_last_fired_ms',
   'install_device_id', 'paired_remote_id', 'paired_serial', 'paired_generation',
   'paired_worn_on', 'ble.ask_add_pending',
   'consent_telemetry', 'consent_health_data', 'consent_chosen', 'ai_journal_reasons',

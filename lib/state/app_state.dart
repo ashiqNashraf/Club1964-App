@@ -2327,6 +2327,7 @@ class AppState extends ChangeNotifier {
   /// exactly what the live card sees and asks for nothing more. A null [hr]
   /// is a missing or invalid reading: it breaks the hold.
   void _hrAlertTick(String deviceId, {bool missing = false, DateTime? at}) {
+    _lowHrAlertTick(deviceId, missing: missing, at: at);
     final target = hrAlertTarget;
     if (target == null) return; // off by default: skip the device lookup
     final now = at ?? DateTime.now();
@@ -2402,6 +2403,106 @@ class AppState extends ChangeNotifier {
   /// localizedNotificationText parses this exact wording back to translate it.
   static String hrAlertBody(int bpm) =>
       'Your heart rate is at or above your $bpm bpm target.';
+
+  // ── Club 1964: low heart-rate alert ──────────────────────────────────────
+  // The same policy as the high alert, fed a mirrored reading (300 − bpm), so
+  // "at or below the limit" is its "at or above". Held 10 minutes, as phone
+  // makers' low-rate notices are, and with no exertion gate: a fall is not
+  // effort.
+  // ponytail: mirrored reuse of HrThresholdAlert; give the policy a direction
+  // flag if a third threshold alert ever appears.
+  static const int _lowHrMirror = 300;
+  final HrThresholdAlert _lowHrAlert =
+      HrThresholdAlert(hold: const Duration(minutes: 10))..stillOnly = false;
+
+  bool get lowHrAlertEnabled => lowHrAlertTarget != null;
+
+  /// Low limit in bpm (30..100), or null when off.
+  int? get lowHrAlertTarget {
+    final v = Prefs.getInt(Prefs.lowHrAlertTarget, 0);
+    return v >= 30 && v <= 100 ? v : null;
+  }
+
+  Future<void> setLowHrAlert(int? bpm) async {
+    final next = bpm == null ? 0 : bpm.clamp(30, 100);
+    if (next != Prefs.getInt(Prefs.lowHrAlertTarget, 0)) {
+      Prefs.setInt(Prefs.lowHrAlertTarget, next);
+      _lowHrAlertGen++;
+      _lowHrAlertRestored = true;
+      Prefs.setInt(Prefs.lowHrAlertLastFired, 0);
+      _lowHrAlert.reset();
+    }
+    notifyListeners();
+  }
+
+  bool _lowHrAlertRestored = false;
+  String? _lowHrAlertDevice;
+  bool _lowHrAlertInFlight = false;
+  int _lowHrAlertGen = 0;
+
+  void _lowHrAlertTick(String deviceId, {bool missing = false, DateTime? at}) {
+    final limit = lowHrAlertTarget;
+    if (limit == null) return;
+    final now = at ?? DateTime.now();
+    final monitored = liveHrDeviceId;
+    if (missing) {
+      if (monitored != null && monitored != deviceId) return;
+      _lowHrAlert.onSample(now, null);
+      return;
+    }
+    if (deviceId != monitored) return;
+    if (!_lowHrAlertRestored) {
+      _lowHrAlertRestored = true;
+      final ms = Prefs.getInt(Prefs.lowHrAlertLastFired, 0);
+      if (ms > 0) _lowHrAlert.restore(DateTime.fromMillisecondsSinceEpoch(ms));
+    }
+    _lowHrAlert.target = _lowHrMirror - limit;
+    if (_lowHrAlertDevice != monitored) {
+      _lowHrAlertDevice = monitored;
+      _lowHrAlert.breakHold();
+    }
+    final hr = liveHr;
+    if (!_lowHrAlert.onSample(
+        now, hr == null || hr <= 0 ? null : _lowHrMirror - hr,
+        workoutLive: activeWorkout != null, canAsk: !_lowHrAlertInFlight)) {
+      return;
+    }
+    unawaited(_fireLowHrAlert(now, limit, _lowHrAlertGen));
+  }
+
+  Future<void> _fireLowHrAlert(DateTime now, int bpm, int gen) async {
+    _lowHrAlertInFlight = true;
+    try {
+      final day = todayLabel(now);
+      final fired = await NotificationCenter.instance.emit(
+        NotificationEvent(
+          dedupeKey: '$day:low_hr_alert:${now.hour * 60 + now.minute}',
+          category: NotifCategory.health,
+          priority: NotifPriority.normal,
+          title: 'Low heart rate alert',
+          body: lowHrAlertBody(bpm),
+          date: day,
+          route: '/heart',
+        ),
+        allowPermissionPrompt: false,
+        stillWanted: () =>
+            gen == _lowHrAlertGen &&
+            lowHrAlertTarget == bpm &&
+            activeWorkout == null,
+      );
+      if (fired && gen == _lowHrAlertGen) {
+        final shownAt = DateTime.now();
+        _lowHrAlert.confirmFired(shownAt);
+        Prefs.setInt(Prefs.lowHrAlertLastFired, shownAt.millisecondsSinceEpoch);
+      }
+    } catch (_) {/* best-effort; the policy retries */} finally {
+      _lowHrAlertInFlight = false;
+    }
+  }
+
+  /// localizedNotificationText parses this exact wording back to translate it.
+  static String lowHrAlertBody(int bpm) =>
+      'Your heart rate has stayed at or below your $bpm bpm low limit.';
 
   /// The live-workout HR-zone-crossing haptic (see [ZoneCrossingAlert]). Off
   /// by default, and read fresh at [startWorkout] rather than watched mid-

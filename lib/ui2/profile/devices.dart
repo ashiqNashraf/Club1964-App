@@ -2052,6 +2052,35 @@ class TierRow extends StatelessWidget {
 
 // ══════════════════ DEVICE DETAIL ══════════════════
 
+/// Club 1964: battery readings as one point per hour for the last [hours]
+/// hours ending at [now]; an hour with no reading is null, so the line breaks
+/// rather than drawing a level nobody measured.
+List<double?> hourlyBatterySeries(List<Map<String, dynamic>> rows, DateTime now,
+    {int hours = 168}) {
+  final end = now.millisecondsSinceEpoch ~/ 1000;
+  final start = end - hours * 3600;
+  final sum = List<double>.filled(hours, 0);
+  final n = List<int>.filled(hours, 0);
+  for (final r in rows) {
+    final ts = (r['ts'] as num?)?.toInt();
+    final pct = (r['battery_pct'] as num?)?.toDouble();
+    if (ts == null || pct == null || ts < start || ts >= end) continue;
+    final i = (ts - start) ~/ 3600;
+    sum[i] += pct;
+    n[i]++;
+  }
+  return [for (var i = 0; i < hours; i++) n[i] == 0 ? null : sum[i] / n[i]];
+}
+
+/// Club 1964: seconds of recordings the band holds that are not on the phone
+/// yet: its newest banked second less the newest one here. Null when the band
+/// has not said what it holds or nothing has arrived yet.
+int? bandWaitingSeconds(int? newestSec, DateTime? lastRecordAt) {
+  if (newestSec == null || lastRecordAt == null) return null;
+  final w = newestSec - lastRecordAt.millisecondsSinceEpoch ~/ 1000;
+  return w < 0 ? 0 : w;
+}
+
 class DeviceDetail extends StatefulWidget {
   final HealthSource s;
   const DeviceDetail(this.s, {super.key});
@@ -2075,6 +2104,9 @@ class _DeviceDetailState extends State<DeviceDetail> {
   /// notification they may have dismissed.
   BatteryForecast? _forecast;
 
+  /// Club 1964: the last 7 days of battery, one point per hour.
+  List<double?>? _batteryHistory;
+
   /// This page shows the band's live BPM, so it owns the HR stream while
   /// mounted. Captured for `dispose`, which must not read `context`.
   AppState? _liveHrOwner;
@@ -2095,6 +2127,14 @@ class _DeviceDetailState extends State<DeviceDetail> {
       });
     }).catchError((_) {});
     _loadForecast();
+    final now = DateTime.now();
+    LocalDb.bandBatterySince(
+            now.millisecondsSinceEpoch ~/ 1000 - 168 * 3600)
+        .then((rows) {
+      if (mounted) {
+        setState(() => _batteryHistory = hourlyBatterySeries(rows, now));
+      }
+    }).catchError((_) {});
   }
 
   @override
@@ -2169,6 +2209,10 @@ class _DeviceDetailState extends State<DeviceDetail> {
             },
       health: _health,
       forecast: _forecast,
+      batteryHistory: _batteryHistory,
+      waitingSec: app == null
+          ? null
+          : bandWaitingSeconds(app.device.dataRangeNewest, app.lastRecordAt),
       onFind: app?.buzzBand,
       onInstallImage: (s.isBand && family == 'gen5')
           ? () => goto(c, const FirmwareFlashScreen())
@@ -2639,6 +2683,14 @@ class DeviceDetailView extends StatelessWidget {
   /// nothing.
   final BatteryForecast? forecast;
 
+  /// Club 1964: hourly battery for the last 7 days ([hourlyBatterySeries]);
+  /// null or under two readings draws no chart.
+  final List<double?>? batteryHistory;
+
+  /// Club 1964: recordings on the band not yet on the phone, in seconds
+  /// ([bandWaitingSeconds]); null hides the row.
+  final int? waitingSec;
+
   /// Opens the image-install screen. Non-null only on a WHOOP 5 band's page;
   /// null hides the row.
   final VoidCallback? onInstallImage;
@@ -2658,6 +2710,8 @@ class DeviceDetailView extends StatelessWidget {
       this.wornOnUnknown = false,
       this.onWearing,
       this.health,
+      this.batteryHistory,
+      this.waitingSec,
       this.forecast,
       this.sensorFirmwareReports});
 
@@ -2949,6 +3003,19 @@ class DeviceDetailView extends StatelessWidget {
                                   : (l?.devicesNothingBankedYet ??
                                       'Nothing banked yet'),
                           chevron: false),
+                      if (waitingSec case final w?) ...[
+                        Divider(color: p.line, height: 1),
+                        SetRow(LucideIcons.hardDriveDownload, C.blue,
+                            l?.devicesWaitingOnBand ?? 'Waiting on the band',
+                            key: const ValueKey('band-waiting'),
+                            value: w < 60
+                                ? (l?.devicesWaitingNothing ?? 'Nothing')
+                                : _waitingText(w, l),
+                            sub: l?.devicesWaitingOnBandSub ??
+                                'Recordings the band holds that are not on '
+                                    'this phone yet',
+                            chevron: false),
+                      ],
                       if (calibration != null) ...[
                         Divider(color: p.line, height: 1),
                         SetRow(LucideIcons.sliders, C.teal,
@@ -2992,6 +3059,36 @@ class DeviceDetailView extends StatelessWidget {
                       ],
                     ]),
                   ),
+                if ((batteryHistory?.where((v) => v != null).length ?? 0) >=
+                    2) ...[
+                  const SizedBox(height: S.x5),
+                  Surface(
+                    key: const ValueKey('band-battery-history'),
+                    child: ChartFrame(
+                      title: l?.devicesBatteryHistoryTitle ??
+                          'Battery, last 7 days',
+                      unit: '%',
+                      height: 140,
+                      yAxis: const AxisSpec(
+                          min: 0, max: 100, ticks: 3, format: axisInt),
+                      xLabels: [
+                        l?.devicesBatteryHistory7d ?? '7 days ago',
+                        l?.devicesBatteryHistoryNow ?? 'Now',
+                      ],
+                      series: batteryHistory!,
+                      footnote: l?.devicesBatteryHistoryFootnote ??
+                          'One point an hour from the band\'s own reports. A '
+                              'gap is an hour with no report.',
+                      child: CustomPaint(
+                        size: Size.infinite,
+                        painter: LineChart(batteryHistory!, p.on(C.green),
+                            axis: const AxisSpec(
+                                min: 0, max: 100, ticks: 3, format: axisInt),
+                            t: 1),
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: S.x5),
                 if (onForget != null)
                   Surface(
@@ -3022,6 +3119,15 @@ class DeviceDetailView extends StatelessWidget {
 /// that only moves in whole points, so it does not support a time of day, and
 /// printing one would claim a precision this cannot carry. "About" is doing
 /// real work in that sentence.
+/// Club 1964: "2 h 15 min" of recordings waiting on the band.
+String _waitingText(int sec, AppLocalizations? l) {
+  final m = sec ~/ 60;
+  if (m < 60) return l?.devicesWaitingMinutes(m) ?? '$m min';
+  final h = m ~/ 60;
+  final rm = m % 60;
+  return l?.devicesWaitingHoursMinutes(h, rm) ?? '$h h $rm min';
+}
+
 String? batteryTimeLeft(BatteryForecast? f, AppLocalizations? l) {
   final empty = f?.predictedEmptyAt;
   if (empty == null) return null;

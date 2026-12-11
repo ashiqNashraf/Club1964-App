@@ -10388,5 +10388,75 @@
   "pairChecklistWake": "Снимите браслет, нажимайте на верх, пока он не замигает синим, и держите телефон рядом.",
   "bodyAnalysisRowSub": "Вес, жир и фитнес-возраст",
   "healthNoEntitlement": "Эта копия Club 1964 установлена без доступа к Apple Health, поэтому iPhone не может его запросить. Он вернётся, только если переустановить приложение с разрешённым HealthKit.",
-  "healthTurnOnInSettings": "Откройте Настройки, Здоровье, Доступ к данным и устройства, Club 1964, включите всё и снова нажмите «Импорт»."
+  "healthTurnOnInSettings": "Откройте Настройки, Здоровье, Доступ к данным и устройства, Club 1964, включите всё и снова нажмите «Импорт».",
+  "explainWithCoachTitle": "Объяснить",
+  "explainWithCoachSub": "Коуч читает ваши данные и объясняет почему",
+  "coachQuickPlanWorkout": "Спланируй мою тренировку на сегодня",
+  "coachQuickExplainRecovery": "Объясни моё восстановление сегодня",
+  "coachQuickBedtime": "Когда мне лечь спать сегодня?",
+  "coachQuickLogMeal": "Хочу записать приём пищи",
+  "explainRecoveryPrompt": "Объясни моё восстановление за {day}: что его повысило или понизило и что мне делать сегодня?",
+  "@explainRecoveryPrompt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "explainSleepPrompt": "Объясни мой сон в ночь до {day}: как он соотносится с обычным и что поможет сегодня ночью?",
+  "@explainSleepPrompt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "explainStrainPrompt": "Объясни мою нагрузку за {day}: что её вызвало и соответствует ли она моему восстановлению?",
+  "@explainStrainPrompt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLowHrAlertRowTitle": "Оповещение о низком пульсе",
+  "settingsLowHrAlertRowSub": "Уведомлять, когда пульс 10 минут держится на пороге или ниже вне тренировки. Работает, только пока подключён датчик пульса и приложение запущено. Напоминание, которое вы настроили, а не медицинское оповещение.",
+  "settingsLowHrAlertDialogHint": "Нижний порог (уд/мин)",
+  "settingsLowHrAlertRange": "Введите значение от 30 до 100 уд/мин",
+  "notifLowHrAlertBody": "Ваш пульс держится на нижнем пороге {bpm} уд/мин или ниже.",
+  "@notifLowHrAlertBody": {
+    "placeholders": {
+      "bpm": {
+        "type": "int"
+      }
+    }
+  },
+  "devicesWaitingOnBand": "Ожидает на браслете",
+  "devicesWaitingNothing": "Ничего",
+  "devicesWaitingOnBandSub": "Записи на браслете, которых ещё нет на этом телефоне",
+  "devicesWaitingMinutes": "{m} мин",
+  "@devicesWaitingMinutes": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "devicesWaitingHoursMinutes": "{h} ч {m} мин",
+  "@devicesWaitingHoursMinutes": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "devicesBatteryHistoryTitle": "Заряд за 7 дней",
+  "devicesBatteryHistory7d": "7 дней назад",
+  "devicesBatteryHistoryNow": "Сейчас",
+  "devicesBatteryHistoryFootnote": "Одна точка в час по собственным отчётам браслета. Разрыв — час без отчёта.",
+  "homeBandReconnecting": "Переподключение…",
+  "homeBandTapToReconnect": "Нажмите, чтобы переподключить"
 }

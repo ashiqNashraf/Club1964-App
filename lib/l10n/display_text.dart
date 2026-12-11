@@ -112,6 +112,12 @@ String localizedNotificationText(AppLocalizations? l, String text) {
   if (hrAlert != null) {
     return l.notifHrAlertBody(int.parse(hrAlert[1]!));
   }
+  final lowHrAlert = RegExp(
+    r'^Your heart rate has stayed at or below your (\d+) bpm low limit\.$',
+  ).firstMatch(text);
+  if (lowHrAlert != null) {
+    return l.notifLowHrAlertBody(int.parse(lowHrAlert[1]!));
+  }
   // NotificationCenter.weeklyLookbackFinding: a flag list, or an RHR drift.
   final flagged =
       RegExp(r'^This week flagged: (.+)\. Details live on Health\.$')
@@ -568,6 +574,7 @@ String localizedText(AppLocalizations? l, String text) {
     "Step goal reached" => l.supplementStepGoalReached03be1a,
     "Steps" => l.settingsStepsRowTitle,
     "Heart rate alert" => l.settingsHrAlertRowTitle,
+    "Low heart rate alert" => l.settingsLowHrAlertRowTitle,
     "Still working out?" => l.supplementStillWorkingOut5f72c7,
     "Strain" => l.homeRingStrain,
     "Stress" => l.healthRowStress,

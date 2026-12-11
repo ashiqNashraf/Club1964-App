@@ -13,6 +13,7 @@ import 'package:openstrap_analytics/onehz.dart' show readinessCompositeMinBaseli
 import '../../compute/onehz_pipeline.dart'
     show readinessInputShortfallNote, readinessUnstableBaselineNote;
 import '../../data/day_label.dart';
+import 'coach.dart' show explainRow;
 import '../../data/db.dart';
 import '../../data/local_repository.dart';
 import '../../l10n/app_localizations.dart';
@@ -392,6 +393,13 @@ class _ReadinessDetailState extends State<ReadinessDetail> {
         // A past day opened from Home has to carry its day into Nerd stats;
         // without it Investigate falls back to the newest derived day and its
         // inputs stop matching the score above. d.day is null for today.
+        // Club 1964: ask the coach why, for the day shown.
+        explainRow(
+            c,
+            l?.explainRecoveryPrompt(d.day ?? todayLabel()) ??
+                'Explain my recovery for ${d.day ?? todayLabel()}: what raised '
+                    'or lowered it, and what should I do today?'),
+        const SizedBox(height: S.x3),
         investigateRow(c, () => go(c, Investigate('readiness', day: d.day))),
       ],
     ]);

@@ -20267,5 +20267,75 @@
   "pairChecklistWake": "Take the band off, tap the top until it flashes blue, and keep the phone close.",
   "bodyAnalysisRowSub": "Weight, body fat and fitness age",
   "healthNoEntitlement": "This copy of Club 1964 was installed without Apple Health access, so the iPhone cannot ask you for it. It comes back only when the app is installed again with HealthKit allowed.",
-  "healthTurnOnInSettings": "Open Settings, Health, Data Access & Devices, Club 1964, turn on all, then tap Import again."
+  "healthTurnOnInSettings": "Open Settings, Health, Data Access & Devices, Club 1964, turn on all, then tap Import again.",
+  "explainWithCoachTitle": "Explain this",
+  "explainWithCoachSub": "The coach reads your data and says why",
+  "coachQuickPlanWorkout": "Plan my workout for today",
+  "coachQuickExplainRecovery": "Explain my recovery today",
+  "coachQuickBedtime": "When should I go to bed tonight?",
+  "coachQuickLogMeal": "I want to log a meal",
+  "explainRecoveryPrompt": "Explain my recovery for {day}: what raised or lowered it, and what should I do today?",
+  "@explainRecoveryPrompt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "explainSleepPrompt": "Explain my sleep on the night ending {day}: how it compares with my usual, and what would help tonight?",
+  "@explainSleepPrompt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "explainStrainPrompt": "Explain my strain on {day}: what drove it, and does it fit my recovery?",
+  "@explainStrainPrompt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLowHrAlertRowTitle": "Low heart rate alert",
+  "settingsLowHrAlertRowSub": "Notify when your heart rate stays at or below a limit for 10 minutes while you are not in a workout. Only works while a heart rate sensor is connected and the app is running. A reminder you set, not a medical alert.",
+  "settingsLowHrAlertDialogHint": "Low limit (bpm)",
+  "settingsLowHrAlertRange": "Enter a value from 30 to 100 bpm",
+  "notifLowHrAlertBody": "Your heart rate has stayed at or below your {bpm} bpm low limit.",
+  "@notifLowHrAlertBody": {
+    "placeholders": {
+      "bpm": {
+        "type": "int"
+      }
+    }
+  },
+  "devicesWaitingOnBand": "Waiting on the band",
+  "devicesWaitingNothing": "Nothing",
+  "devicesWaitingOnBandSub": "Recordings the band holds that are not on this phone yet",
+  "devicesWaitingMinutes": "{m} min",
+  "@devicesWaitingMinutes": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "devicesWaitingHoursMinutes": "{h} h {m} min",
+  "@devicesWaitingHoursMinutes": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "devicesBatteryHistoryTitle": "Battery, last 7 days",
+  "devicesBatteryHistory7d": "7 days ago",
+  "devicesBatteryHistoryNow": "Now",
+  "devicesBatteryHistoryFootnote": "One point an hour from the band’s own reports. A gap is an hour with no report.",
+  "homeBandReconnecting": "Reconnecting…",
+  "homeBandTapToReconnect": "Tap to reconnect"
 }

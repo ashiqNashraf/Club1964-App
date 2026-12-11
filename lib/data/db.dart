@@ -9169,6 +9169,18 @@ class LocalDb {
     }, bestEffort: true);
   }
 
+  /// Club 1964: battery readings since [sinceSec] (unix seconds), oldest
+  /// first, for the band page's battery chart.
+  static Future<List<Map<String, dynamic>>> bandBatterySince(
+      int sinceSec) async {
+    final db = await instance;
+    return db.query('band_battery',
+        columns: ['ts', 'battery_pct'],
+        where: 'ts >= ? AND battery_pct IS NOT NULL',
+        whereArgs: [sinceSec],
+        orderBy: 'ts ASC');
+  }
+
   /// Recent battery samples (newest first), for the battery-health series.
   static Future<List<Map<String, dynamic>>> recentBandBatterySamples({
     int limit = 500,
