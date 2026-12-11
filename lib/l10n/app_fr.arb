@@ -4488,7 +4488,7 @@
   "devicesWaitingNothing": "Rien",
   "devicesWaitingOnBandSub": "Enregistrements que le bracelet garde et qui ne sont pas encore sur ce téléphone",
   "devicesWaitingMinutes": "{m} min",
-  "devicesWaitingHoursMinutes": "{h} h {m} min",
+  "devicesWaitingHoursMinutes": "{h} h et {m} min",
   "devicesBatteryHistoryTitle": "Batterie, 7 derniers jours",
   "devicesBatteryHistory7d": "Il y a 7 jours",
   "devicesBatteryHistoryNow": "Maintenant",

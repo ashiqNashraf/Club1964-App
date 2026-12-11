@@ -4488,7 +4488,7 @@
   "devicesWaitingNothing": "Nada",
   "devicesWaitingOnBandSub": "Registros que la pulsera guarda y que aún no están en este teléfono",
   "devicesWaitingMinutes": "{m} min",
-  "devicesWaitingHoursMinutes": "{h} h {m} min",
+  "devicesWaitingHoursMinutes": "{h} h y {m} min",
   "devicesBatteryHistoryTitle": "Batería, últimos 7 días",
   "devicesBatteryHistory7d": "Hace 7 días",
   "devicesBatteryHistoryNow": "Ahora",
