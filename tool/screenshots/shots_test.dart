@@ -24,6 +24,8 @@ import 'package:openstrap_edge/sync/paired_device.dart';
 import 'package:openstrap_edge/ui2/activity/day_strain.dart';
 import 'package:openstrap_edge/ui2/onboarding/pairing.dart'
     show PairPhase, PairingView;
+import 'package:openstrap_edge/ui2/profile/devices.dart'
+    show DeviceDetailView, HealthSource, SourceTier;
 import 'package:openstrap_edge/ui2/screens/body_screen.dart'
     show BodyData, BodyTrendCard, FitnessAgeCard;
 import 'package:openstrap_edge/ui2/screens/store_cards.dart' show BodyCard;
@@ -99,7 +101,35 @@ Map<String, Widget Function()> _screens() {
       ],
     },
   );
+  // Club 1964: a week of band battery, one point an hour: a steady drain,
+  // two charges, and an evening with no report.
+  final battery = <double?>[];
+  var pct = 64.0;
+  for (var h = 0; h < 168; h++) {
+    if (h == 52 || h == 53 || h == 124 || h == 125) {
+      pct = (pct + 38).clamp(0, 100).toDouble();
+    } else {
+      pct = (pct - .55).clamp(0, 100).toDouble();
+    }
+    battery.add(h >= 90 && h < 96 ? null : pct);
+  }
   return {
+    'band-detail': () => DeviceDetailView(
+          HealthSource(
+            name: 'WHOOP 4.0',
+            kind: 'WHOOP',
+            tier: SourceTier.wristOptical,
+            icon: Icons.watch,
+            isBand: true,
+            connected: true,
+            batteryPct: battery.last,
+            bandFirmware: '41.17.6.0',
+            lastData: DateTime.now().subtract(const Duration(minutes: 3)),
+          ),
+          batteryHistory: battery,
+          waitingSec: 2 * 3600 + 15 * 60,
+          onFind: () {},
+        ),
     'body-analysis': () => SafeArea(
           child: ListView(
             padding: const EdgeInsets.all(S.x4),
@@ -144,6 +174,19 @@ Map<String, Widget Function()> _screens() {
             caloriesTotal: _m(2310),
             resp: _m(15.2),
             spo2: _m(97),
+          ),
+        ),
+    'today-reconnect': () => HomeScreen(
+          data: HomeData(
+            name: 'Alex',
+            dayId: _id(_today),
+            recoveryState: 'final',
+            readiness: _m(78),
+            sleepMin: _m(452),
+            sleepNeedMin: _m(470),
+            strain: _m(11.4),
+            rhr: _m(54),
+            hrv: _m(71),
           ),
         ),
     'health': () => HealthScreen(
@@ -254,12 +297,22 @@ void main() {
     testWidgets('screenshot ${e.key}', (t) async {
       // The pairing and body screens scroll; show them whole.
       final tall = e.key.startsWith('pairing') || e.key == 'body-analysis';
-      t.view.physicalSize = Size(390 * 3, (tall ? 1400 : 844) * 3.0);
+      final height = e.key == 'band-detail' ? 1700 : (tall ? 1400 : 844);
+      t.view.physicalSize = Size(390 * 3, height * 3.0);
       t.view.devicePixelRatio = 3;
       addTearDown(t.view.reset);
       // ignore: invalid_use_of_visible_for_testing_member
       final app = AppState.forTesting();
       addTearDown(app.dispose);
+      if (e.key == 'today-reconnect') {
+        // Club 1964: a paired band that has dropped: the card offers a tap.
+        app.paired = PairedDevice('shot', null, generation: 'gen4');
+        app.device
+          ..generation = 'gen4'
+          ..connection = 'disconnected'
+          ..batteryPct = 64
+          ..charging = false;
+      }
       if (e.key == 'today') {
         // A connected band, so the band card shows what a user sees.
         app.paired = PairedDevice('shot', null, generation: 'gen4');
