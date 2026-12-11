@@ -1292,9 +1292,6 @@ Future<void> connectHealthStore(BuildContext c) async {
   // without the HealthKit entitlement): ask it why instead of guessing.
   final why = res == null ? await appleHealthRefusal() : null;
   messenger.showSnackBar(SnackBar(
-      duration: why == null
-          ? const Duration(milliseconds: 4000)
-          : const Duration(seconds: 12),
       content: Text(res == null
           ? connectRefusalText(
               denied: l?.profileHealthSyncDenied(storeName) ??
