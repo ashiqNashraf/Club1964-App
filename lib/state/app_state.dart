@@ -7448,10 +7448,10 @@ class AppState extends ChangeNotifier {
       final target = plan.targetWake;
       final iosBackgrounded = _background && Platform.isIOS;
       final req = BandPromptPolicy.plan(
-        // Club 1964: only with an alarm armed. A history-only plan had the
-        // band prompting every minute for ~2 h every night, a real cost on
-        // the band's battery for data the next offload brings anyway.
-        smartWake: plan.shouldEnable && target != null && armed != null
+        // Club 1964: also without an alarm. The pre-wake prompts pull the
+        // night in before you wake, so the morning's sleep is scored before
+        // the app is opened; gating them on an alarm left it unscored.
+        smartWake: plan.shouldEnable && target != null
             ? BandPromptRequest.smartWake(
                 target: target,
                 // Use the extended lease (preSyncAt → targetWake) so the band
