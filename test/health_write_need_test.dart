@@ -44,4 +44,29 @@ void main() {
     expect(need(true, const {'sleep': n}, apple: false), HealthWriteNeed.none);
     expect(need(false, const {}, apple: false), HealthWriteNeed.connect);
   });
+
+  group('connect refusal line', () {
+    const denied = 'Apple Health did not allow any reads.';
+    const noEnt = 'Installed without Apple Health access.';
+    test('no HealthKit error: the plain line', () {
+      expect(connectRefusalText(denied: denied, noEntitlement: noEnt),
+          denied);
+    });
+    test('missing entitlement: say so, with HealthKit\'s words', () {
+      expect(
+          connectRefusalText(
+              denied: denied,
+              noEntitlement: noEnt,
+              why: (entitlement: true, detail: 'Missing entitlement')),
+          '$noEnt\nMissing entitlement');
+    });
+    test('any other HealthKit error is shown, not hidden', () {
+      expect(
+          connectRefusalText(
+              denied: denied,
+              noEntitlement: noEnt,
+              why: (entitlement: false, detail: 'Authorization failed')),
+          '$denied\nAuthorization failed');
+    });
+  });
 }

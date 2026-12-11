@@ -24,6 +24,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../health/auto_health_sync.dart';
 import '../../health/health_import_state.dart' show storeName;
+import '../../health/health_permission_status.dart'
+    show appleHealthRefusal, connectRefusalText;
 import '../../l10n/app_localizations.dart';
 import '../../state/app_state.dart';
 import '../../state/locale_controller.dart';
@@ -1286,10 +1288,23 @@ Future<void> connectHealthStore(BuildContext c) async {
   } else {
     await app.requestHealth();
   }
+  // A refusal on iPhone is HealthKit's own error (most often a copy installed
+  // without the HealthKit entitlement): ask it why instead of guessing.
+  final why = res == null ? await appleHealthRefusal() : null;
   messenger.showSnackBar(SnackBar(
+      duration: why == null
+          ? const Duration(milliseconds: 4000)
+          : const Duration(seconds: 12),
       content: Text(res == null
-          ? (l?.profileHealthSyncDenied(storeName) ??
-              '$storeName did not allow any reads. Nothing was brought in.')
+          ? connectRefusalText(
+              denied: l?.profileHealthSyncDenied(storeName) ??
+                  '$storeName did not allow any reads. Nothing was brought in.',
+              noEntitlement: l?.healthNoEntitlement ??
+                  'This copy of Club 1964 was installed without Apple Health '
+                      'access, so the iPhone cannot ask you for it. It comes '
+                      'back only when the app is installed again with '
+                      'HealthKit allowed.',
+              why: why)
           : (l?.profileHealthSyncDone(storeName, res.workouts, res.readings) ??
               'Connected to $storeName: ${res.workouts} workouts and '
                   '${res.readings} readings. New data now comes in by itself.'))));

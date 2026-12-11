@@ -131,6 +131,18 @@ HealthWriteNeed healthWriteNeed({
   return HealthWriteNeed.none;
 }
 
+/// Club 1964: the Connect tap's refusal line. PURE. On iPhone a refusal is
+/// never the user's "Don't Allow" (HealthKit hides read denial and reports
+/// success), so it is HealthKit's own error: say it, in HealthKit's words.
+String connectRefusalText({
+  required String denied,
+  required String noEntitlement,
+  ({bool entitlement, String detail})? why,
+}) {
+  if (why == null) return denied;
+  return '${why.entitlement ? noEntitlement : denied}\n${why.detail}';
+}
+
 /// Club 1964: why Apple Health refused a request. [entitlement] is true when
 /// HealthKit says this copy of the app carries no HealthKit entitlement (the
 /// installer removed it), so no sheet can ever appear; [detail] is
