@@ -4494,5 +4494,7 @@
   "devicesBatteryHistoryNow": "Maintenant",
   "devicesBatteryHistoryFootnote": "Un point par heure, d’après les propres relevés du bracelet. Un trou est une heure sans relevé.",
   "homeBandReconnecting": "Reconnexion…",
-  "homeBandTapToReconnect": "Touchez pour reconnecter"
+  "homeBandTapToReconnect": "Touchez pour reconnecter",
+  "homeHealthSleepDeniedTitle": "Le sommeil n’arrive pas dans {store}",
+  "homeHealthSleepDeniedBody": "{store} est réglé pour refuser le sommeil de Club 1964. Ouvrez Santé, touchez votre profil, Apps, Club 1964, puis activez Sommeil."
 }

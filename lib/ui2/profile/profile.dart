@@ -1278,7 +1278,14 @@ Future<void> connectHealthStore(BuildContext c) async {
   final messenger = ScaffoldMessenger.of(c);
   final app = c.read<AppState>();
   final res = await AutoHealthSync.connect();
-  if (!app.healthSyncEnabled) await app.setHealthSync(true);
+  // Export already on (a restored backup carries the switch, not iOS's grant,
+  // which belongs to this install): still ask, or the sheet never comes and
+  // every write is dropped. HealthKit only asks for types not yet decided.
+  if (!app.healthSyncEnabled) {
+    await app.setHealthSync(true);
+  } else {
+    await app.requestHealth();
+  }
   messenger.showSnackBar(SnackBar(
       content: Text(res == null
           ? (l?.profileHealthSyncDenied(storeName) ??

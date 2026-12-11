@@ -4494,5 +4494,7 @@
   "devicesBatteryHistoryNow": "Jetzt",
   "devicesBatteryHistoryFootnote": "Ein Punkt pro Stunde aus den eigenen Meldungen des Bands. Eine Lücke ist eine Stunde ohne Meldung.",
   "homeBandReconnecting": "Verbinde neu…",
-  "homeBandTapToReconnect": "Tippen zum Neuverbinden"
+  "homeBandTapToReconnect": "Tippen zum Neuverbinden",
+  "homeHealthSleepDeniedTitle": "Schlaf kommt nicht in {store} an",
+  "homeHealthSleepDeniedBody": "{store} nimmt keinen Schlaf von Club 1964 an. Öffne Health, tippe auf dein Profil, Apps, Club 1964 und aktiviere Schlaf."
 }

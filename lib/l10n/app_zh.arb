@@ -4494,5 +4494,7 @@
   "devicesBatteryHistoryNow": "现在",
   "devicesBatteryHistoryFootnote": "每小时一个点，来自手环自身的报告。空缺表示那一小时没有报告。",
   "homeBandReconnecting": "正在重新连接…",
-  "homeBandTapToReconnect": "点按重新连接"
+  "homeBandTapToReconnect": "点按重新连接",
+  "homeHealthSleepDeniedTitle": "睡眠数据没有进入{store}",
+  "homeHealthSleepDeniedBody": "{store}设置为不接受 Club 1964 的睡眠数据。打开“健康”，轻点你的头像、App、Club 1964，然后打开“睡眠”。"
 }

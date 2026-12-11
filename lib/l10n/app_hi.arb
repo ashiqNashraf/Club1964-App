@@ -4494,5 +4494,7 @@
   "devicesBatteryHistoryNow": "अभी",
   "devicesBatteryHistoryFootnote": "बैंड की अपनी रिपोर्टों से हर घंटे एक बिंदु। खाली जगह का मतलब है उस घंटे कोई रिपोर्ट नहीं।",
   "homeBandReconnecting": "फिर से कनेक्ट हो रहा है…",
-  "homeBandTapToReconnect": "फिर से कनेक्ट करने के लिए टैप करें"
+  "homeBandTapToReconnect": "फिर से कनेक्ट करने के लिए टैप करें",
+  "homeHealthSleepDeniedTitle": "नींद {store} तक नहीं पहुँच रही",
+  "homeHealthSleepDeniedBody": "{store} में Club 1964 से नींद लेना बंद है। Health खोलें, अपनी प्रोफ़ाइल, Apps, Club 1964 पर टैप करें और Sleep चालू करें।"
 }

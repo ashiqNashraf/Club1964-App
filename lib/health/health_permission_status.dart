@@ -97,6 +97,40 @@ class HealthPermissionSummary {
   bool get allAuthorized => total > 0 && authorized == total;
 }
 
+/// Club 1964: what the Today screen must offer about writing to the store.
+enum HealthWriteNeed {
+  /// Writing works, or nothing readable says otherwise.
+  none,
+
+  /// Export is off, or on but iOS was never asked for some type: one tap
+  /// (Connect) brings up the grant sheet.
+  connect,
+
+  /// Sleep writing was refused. No sheet will ever appear again; only the
+  /// Health app's own settings can turn it back on.
+  sleepDenied,
+}
+
+/// PURE. A new install (a new app as far as iOS is concerned, even with a
+/// restored backup that turns export on) starts with every type not asked;
+/// before this, the Connect card hid as soon as export was on, so the grant
+/// sheet never came and every sleep write was silently dropped.
+HealthWriteNeed healthWriteNeed({
+  required bool enabled,
+  required bool apple,
+  required Map<String, HealthWriteAuth> perms,
+}) {
+  if (!enabled) return HealthWriteNeed.connect;
+  if (!apple) return HealthWriteNeed.none;
+  if (perms.values.contains(HealthWriteAuth.notDetermined)) {
+    return HealthWriteNeed.connect;
+  }
+  if (perms[HealthPermType.sleep.key] == HealthWriteAuth.denied) {
+    return HealthWriteNeed.sleepDenied;
+  }
+  return HealthWriteNeed.none;
+}
+
 /// Club 1964: why Apple Health refused a request. [entitlement] is true when
 /// HealthKit says this copy of the app carries no HealthKit entitlement (the
 /// installer removed it), so no sheet can ever appear; [detail] is

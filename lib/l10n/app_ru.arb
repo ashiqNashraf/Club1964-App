@@ -10458,5 +10458,21 @@
   "devicesBatteryHistoryNow": "Сейчас",
   "devicesBatteryHistoryFootnote": "Одна точка в час по собственным отчётам браслета. Разрыв — час без отчёта.",
   "homeBandReconnecting": "Переподключение…",
-  "homeBandTapToReconnect": "Нажмите, чтобы переподключить"
+  "homeBandTapToReconnect": "Нажмите, чтобы переподключить",
+  "homeHealthSleepDeniedTitle": "Сон не попадает в {store}",
+  "@homeHealthSleepDeniedTitle": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "homeHealthSleepDeniedBody": "{store} настроено не принимать сон от Club 1964. Откройте «Здоровье», нажмите на профиль, «Приложения», Club 1964 и включите «Сон».",
+  "@homeHealthSleepDeniedBody": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -20337,5 +20337,21 @@
   "devicesBatteryHistoryNow": "Now",
   "devicesBatteryHistoryFootnote": "One point an hour from the band’s own reports. A gap is an hour with no report.",
   "homeBandReconnecting": "Reconnecting…",
-  "homeBandTapToReconnect": "Tap to reconnect"
+  "homeBandTapToReconnect": "Tap to reconnect",
+  "homeHealthSleepDeniedTitle": "Sleep is not reaching {store}",
+  "@homeHealthSleepDeniedTitle": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "homeHealthSleepDeniedBody": "{store} is set not to accept sleep from Club 1964. Open Health, tap your profile, Apps, Club 1964, and turn Sleep on.",
+  "@homeHealthSleepDeniedBody": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  }
 }

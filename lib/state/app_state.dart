@@ -666,7 +666,12 @@ class AppState extends ChangeNotifier {
     }
     // Best-effort, no prompt: learn the current health-permission state so the
     // Profile toggle reflects reality on open.
-    if (healthSyncEnabled) unawaited(checkHealth());
+    if (healthSyncEnabled) {
+      unawaited(checkHealth());
+      // Club 1964: on a cold launch too, so Today can offer the grant sheet
+      // when this install was never asked (see healthWriteNeed).
+      unawaited(refreshHealthPermissions());
+    }
   }
 
   // ── companion URL (the ONE backend: announcements, OTA, telemetry, import) ──

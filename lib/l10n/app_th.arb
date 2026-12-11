@@ -18096,5 +18096,7 @@
   "devicesBatteryHistoryNow": "ตอนนี้",
   "devicesBatteryHistoryFootnote": "หนึ่งจุดต่อชั่วโมงจากรายงานของสายรัดเอง ช่องว่างคือชั่วโมงที่ไม่มีรายงาน",
   "homeBandReconnecting": "กำลังเชื่อมต่อใหม่…",
-  "homeBandTapToReconnect": "แตะเพื่อเชื่อมต่อใหม่"
+  "homeBandTapToReconnect": "แตะเพื่อเชื่อมต่อใหม่",
+  "homeHealthSleepDeniedTitle": "ข้อมูลการนอนไม่ไปถึง {store}",
+  "homeHealthSleepDeniedBody": "{store} ตั้งค่าไม่รับข้อมูลการนอนจาก Club 1964 เปิดแอปสุขภาพ แตะโปรไฟล์ของคุณ แอป Club 1964 แล้วเปิดการนอน"
 }

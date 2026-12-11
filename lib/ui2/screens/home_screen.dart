@@ -75,6 +75,9 @@ import '../profile/alarm.dart'
 import '../profile/devices.dart' show RePair, formatDayTime;
 import '../profile/profile.dart';
 import '../../health/health_import_state.dart' show storeName;
+import '../../health/health_permission_status.dart'
+    show HealthWriteNeed, healthWriteNeed;
+import '../profile/health_store.dart' show HealthStoreScreen;
 import '../profile/wearable_numbers.dart'
     show WearableCells, kHomeWearableRows;
 import '../ui2.dart';
@@ -3257,7 +3260,31 @@ class _HomeScreenState extends State<HomeScreen> with RevisionReload {
           const SizedBox(height: S.x3),
           if (isToday) ...[
             if (widget.data == null &&
-                !c.select<AppState, bool>((a) => a.healthSyncEnabled)) ...[
+                c.select<AppState, HealthWriteNeed>((a) => healthWriteNeed(
+                        enabled: a.healthSyncEnabled,
+                        apple: a.healthIsApple,
+                        perms: a.healthPermissions)) ==
+                    HealthWriteNeed.sleepDenied) ...[
+              StatusCard(
+                l?.homeHealthSleepDeniedTitle(storeName) ??
+                    'Sleep is not reaching $storeName',
+                l?.homeHealthSleepDeniedBody(storeName) ??
+                    '$storeName is set not to accept sleep from Club 1964. '
+                        'Open Health, tap your profile, Apps, Club 1964, and '
+                        'turn Sleep on.',
+                fix: l?.settingsHealthOpenSystemTitle ?? 'Open Health app',
+                icon: LucideIcons.bedDouble,
+                tint: C.indigo,
+                onFix: () => go(c, const HealthStoreScreen()),
+              ),
+              const SizedBox(height: S.x3),
+            ],
+            if (widget.data == null &&
+                c.select<AppState, HealthWriteNeed>((a) => healthWriteNeed(
+                        enabled: a.healthSyncEnabled,
+                        apple: a.healthIsApple,
+                        perms: a.healthPermissions)) ==
+                    HealthWriteNeed.connect) ...[
               StatusCard(
                 l?.homeConnectStoreTitle(storeName) ?? 'Connect $storeName',
                 l?.homeConnectStoreBody(storeName) ??

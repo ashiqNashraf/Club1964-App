@@ -4494,5 +4494,7 @@
   "devicesBatteryHistoryNow": "Ahora",
   "devicesBatteryHistoryFootnote": "Un punto por hora a partir de los propios informes de la pulsera. Un hueco es una hora sin informe.",
   "homeBandReconnecting": "Reconectando…",
-  "homeBandTapToReconnect": "Toca para reconectar"
+  "homeBandTapToReconnect": "Toca para reconectar",
+  "homeHealthSleepDeniedTitle": "El sueño no llega a {store}",
+  "homeHealthSleepDeniedBody": "{store} está configurado para no aceptar el sueño de Club 1964. Abre Salud, toca tu perfil, Apps, Club 1964 y activa Sueño."
 }
